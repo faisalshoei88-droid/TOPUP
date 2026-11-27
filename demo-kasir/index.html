@@ -41,13 +41,10 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #
 </style></head><body>
 <header><h1>☕ CAFFE RACKET</h1><p>APLIKASI KASIR — CONTOH</p></header>
 <div class="tabs" id="tabs"></div>
+<div style="padding:10px 12px 0"><div class="mut" style="margin-bottom:6px">🪑 Pilih Meja (yang ada tanda ● = sudah ada transaksi hari ini)</div><div id="mejaGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div></div>
 <div class="grid" id="grid"></div>
 
 <div class="bar">
-  <div class="row"><span>🪑 Meja:</span><select id="meja" style="background:#17110c;color:#e8b566;border:1px solid #c98f3d;border-radius:8px;padding:5px 8px;font-weight:700">
-    <option value="Bungkus">🛍️ Bungkus / Bawa Pulang</option>
-    <option>Meja 1</option><option>Meja 2</option><option>Meja 3</option><option>Meja 4</option><option>Meja 5</option><option>Meja 6</option>
-    <option>Meja 7</option><option>Meja 8</option><option>Meja 9</option><option>Meja 10</option>  </select></div>
   <div class="row"><span id="cnt">0 item</span><span class="tot" id="tot">Rp0</span></div>
   <button class="main" onclick="openSheet()">BAYAR</button>
   <button class="ghost" onclick="openReport()">📊 Penjualan Hari Ini</button>
@@ -85,13 +82,15 @@ const MENU={
  "Makanan":[["Nasi Goreng",18000,"🍛"],["Mie Goreng",15000,"🍜"],["Kentang Goreng",12000,"🍟"],["Roti Bakar",10000,"🍞"],["Indomie Telur",13000,"🍲"],["Pisang Goreng",10000,"🍌"]]
 };
 const fmt=n=>"Rp"+n.toLocaleString("id-ID");
-let cat="Kopi", cart={}, pay="Tunai";
+let cat="Kopi", cart={}, pay="Tunai", mejaSel="Bungkus";
+const MEJAS=["Bungkus","Meja 1","Meja 2","Meja 3","Meja 4","Meja 5","Meja 6","Meja 7","Meja 8","Meja 9","Meja 10"];
+function renderMeja(){const key="kasir-"+new Date().toISOString().slice(0,10);const log=JSON.parse(localStorage.getItem(key)||"[]");const used={};log.forEach(x=>{if(x.meja)used[x.meja]=(used[x.meja]||0)+1});document.getElementById("mejaGrid").innerHTML=MEJAS.map(m=>`<button onclick="mejaSel='${m}';renderMeja()" style="padding:10px 4px;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;border:1px solid ${m===mejaSel?"#c98f3d":"#4a3823"};background:${m===mejaSel?"#c98f3d":"#241a10"};color:${m===mejaSel?"#17110c":"#e8dcc4"}">${m==="Bungkus"?"🛍️ Bungkus":m}${used[m]?" ●":""}</button>`).join("")}
 const tabs=document.getElementById("tabs"), grid=document.getElementById("grid");
 Object.keys(MENU).forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{cat=c;render()};b.id="tab-"+c;tabs.appendChild(b)});
 function render(){
  Object.keys(MENU).forEach(c=>document.getElementById("tab-"+c).classList.toggle("on",c===cat));
  grid.innerHTML=MENU[cat].map(([n,p,e],i)=>`<div class="prod" onclick="add('${cat}',${i})"><span class="em">${e}</span><button class="add">+</button><b>${n}</b><span>${fmt(p)}</span></div>`).join("");
- updBar();
+ updBar();renderMeja();
 }
 function add(c,i){const k=c+"|"+i;cart[k]=(cart[k]||0)+1;updBar()}
 function items(){return Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const[c,i]=k.split("|");const[n,p]=MENU[c][+i];return{n,p,q}})}
@@ -113,7 +112,7 @@ function selesai(){
  if(pay==="Tunai"){const c=+document.getElementById("cash").value||0;if(c<t){alert("Uang diterima kurang dari total.");return}}
  const key="kasir-"+new Date().toISOString().slice(0,10);
  const log=JSON.parse(localStorage.getItem(key)||"[]");
- const mj=document.getElementById("meja").value;log.push({jam:new Date().toLocaleTimeString("id-ID"),meja:mj,items:items().map(x=>x.q+"x "+x.n).join(", "),total:t,pay});
+ const mj=mejaSel;log.push({jam:new Date().toLocaleTimeString("id-ID"),meja:mj,items:items().map(x=>x.q+"x "+x.n).join(", "),total:t,pay});
  localStorage.setItem(key,JSON.stringify(log));
  cart={};document.getElementById("cash").value="";updBar();closeSheet();
  alert("✔ Penjualan tersimpan. "+mj+" — Total "+fmt(t)+" ("+pay+")");
