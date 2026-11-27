@@ -102,10 +102,6 @@ const CONFIG={
   <button class="btn" id="buy" disabled>Beli Sekarang</button>
  </section>
 
- <section class="view" id="v-talent">
-  <h2>Talent</h2><div class="grid tal" id="tal" style="grid-template-columns:1fr 1fr 1fr"></div>
- </section>
-
  <section class="view" id="v-transaksi">
   <h2>Transaksi</h2>
   <div class="box"><b>Cara cek status pesanan:</b>
@@ -126,7 +122,6 @@ const CONFIG={
 
 <nav id="nav">
  <a href="#beranda" data-v="beranda"><i>🏠</i>Beranda</a>
- <a href="#talent" data-v="talent"><i>🎤</i>Talent</a>
  <a href="#transaksi" data-v="transaksi"><i>🧾</i>Transaksi</a>
  <a href="#kontak" data-v="kontak"><i>💬</i>Kontak</a>
 </nav>
@@ -149,7 +144,6 @@ $("#hero").innerHTML=(CONFIG.heroImage?`<img src="${CONFIG.heroImage}" style="wi
 
 // Apps
 $("#apps").innerHTML=CONFIG.apps.map(a=>`<div class="card"><div class="ai">${a.icon}</div><h3>${a.name}</h3><p>${a.desc}</p><button class="btn" onclick="openTopup('${a.id}')">Mulai Top up</button></div>`).join("");
-$("#tal").innerHTML=CONFIG.talents.map(t=>`<div class="card tal"><div class="av">${t.name.trim()[0]}</div><b style="font-size:13px">${t.name}</b></div>`).join("");
 
 // Top up
 $("#pk").innerHTML=CONFIG.packages.map((p,i)=>`<div class="card pk" data-i="${i}"><div class="stack">🪙</div><b>${nf(p[0])}</b><span>${rp(p[1])}</span></div>`).join("");
