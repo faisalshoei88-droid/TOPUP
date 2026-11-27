@@ -44,6 +44,11 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #
 <div class="grid" id="grid"></div>
 
 <div class="bar">
+  <div class="row"><span>🪑 Meja:</span><select id="meja" style="background:#17110c;color:#e8b566;border:1px solid #c98f3d;border-radius:8px;padding:5px 8px;font-weight:700">
+    <option value="Bungkus">🛍️ Bungkus / Bawa Pulang</option>
+    <option>Meja 1</option><option>Meja 2</option><option>Meja 3</option><option>Meja 4</option><option>Meja 5</option><option>Meja 6</option>
+    <option>Meja 7</option><option>Meja 8</option><option>Meja 9</option><option>Meja 10</option><option>Meja 11</option><option>Meja 12</option>
+  </select></div>
   <div class="row"><span id="cnt">0 item</span><span class="tot" id="tot">Rp0</span></div>
   <button class="main" onclick="openSheet()">BAYAR</button>
   <button class="ghost" onclick="openReport()">📊 Penjualan Hari Ini</button>
@@ -109,16 +114,16 @@ function selesai(){
  if(pay==="Tunai"){const c=+document.getElementById("cash").value||0;if(c<t){alert("Uang diterima kurang dari total.");return}}
  const key="kasir-"+new Date().toISOString().slice(0,10);
  const log=JSON.parse(localStorage.getItem(key)||"[]");
- log.push({jam:new Date().toLocaleTimeString("id-ID"),items:items().map(x=>x.q+"x "+x.n).join(", "),total:t,pay});
+ const mj=document.getElementById("meja").value;log.push({jam:new Date().toLocaleTimeString("id-ID"),meja:mj,items:items().map(x=>x.q+"x "+x.n).join(", "),total:t,pay});
  localStorage.setItem(key,JSON.stringify(log));
  cart={};document.getElementById("cash").value="";updBar();closeSheet();
- alert("✔ Penjualan tersimpan. Total "+fmt(t)+" ("+pay+")");
+ alert("✔ Penjualan tersimpan. "+mj+" — Total "+fmt(t)+" ("+pay+")");
 }
 function openReport(){
  const key="kasir-"+new Date().toISOString().slice(0,10);
  const log=JSON.parse(localStorage.getItem(key)||"[]");
  const tot=log.reduce((s,x)=>s+x.total,0);
- document.getElementById("repBody").innerHTML=(log.length?log.map(x=>`<div class="line"><span>${x.jam} — ${x.items}<br><span class="mut">${x.pay}</span></span><b>${fmt(x.total)}</b></div>`).join(""):'<p class="mut">Belum ada penjualan hari ini.</p>')+`<div class="line" style="border:none;font-weight:800"><span>Omzet hari ini (${log.length} transaksi)</span><span>${fmt(tot)}</span></div>`;
+ document.getElementById("repBody").innerHTML=(log.length?log.map(x=>`<div class="line"><span>${x.jam} — <b>${x.meja||"Bungkus"}</b> — ${x.items}<br><span class="mut">${x.pay}</span></span><b>${fmt(x.total)}</b></div>`).join(""):'<p class="mut">Belum ada penjualan hari ini.</p>')+`<div class="line" style="border:none;font-weight:800"><span>Omzet hari ini (${log.length} transaksi)</span><span>${fmt(tot)}</span></div>`;
  document.getElementById("repWrap").classList.add("open");
 }
 render();
