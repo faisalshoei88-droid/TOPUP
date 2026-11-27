@@ -3,41 +3,41 @@
 <title>KASIR — CAFFE RACKET</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background:#17110c;color:#f3e9dc;max-width:480px;margin:0 auto;padding-bottom:190px}
-header{background:linear-gradient(135deg,#241a10,#3a2413);padding:16px;text-align:center;border-bottom:2px solid #c98f3d}
-header h1{font-size:1.25rem;letter-spacing:.12em;color:#e8b566}
-header p{font-size:.8rem;color:#cbb694;margin-top:2px}
+body{background:#faf5ec;color:#3a2a18;max-width:480px;margin:0 auto;padding-bottom:190px}
+header{background:linear-gradient(135deg,#fff8ec,#f3e3c2);padding:16px;text-align:center;border-bottom:2px solid #c98f3d}
+header h1{font-size:1.25rem;letter-spacing:.12em;color:#8a5a17}
+header p{font-size:.8rem;color:#8a7350;margin-top:2px}
 .tabs{display:flex;gap:6px;padding:10px 12px 0;flex-wrap:wrap}
-.tabs button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid #4a3823;background:#241a10;color:#e8dcc4;font-weight:600;font-size:.82rem;cursor:pointer}
-.tabs button.on{background:#c98f3d;color:#17110c;border-color:#c98f3d}
+.tabs button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid #d9c39a;background:#ffffff;color:#5a4126;font-weight:600;font-size:.82rem;cursor:pointer}
+.tabs button.on{background:#c98f3d;color:#ffffff;border-color:#c98f3d}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.prod{background:#241a10;border:1px solid #4a3823;border-radius:14px;padding:12px;cursor:pointer}
+.prod{background:#ffffff;border:1px solid #e3d3ae;box-shadow:0 1px 3px rgba(120,85,20,.08);border-radius:14px;padding:12px;cursor:pointer}
 .prod:active{border-color:#c98f3d}
 .prod .em{font-size:1.6rem}
 .prod b{display:block;margin:6px 0 2px;font-size:.92rem}
-.prod span{color:#e8b566;font-weight:700;font-size:.9rem}
-.prod .add{float:right;background:#c98f3d;color:#17110c;border:none;border-radius:8px;width:30px;height:30px;font-size:1.1rem;font-weight:800;cursor:pointer}
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:#241a10;border-top:2px solid #c98f3d;padding:12px 14px}
+.prod span{color:#b57e22;font-weight:700;font-size:.9rem}
+.prod .add{float:right;background:#c98f3d;color:#ffffff;border:none;border-radius:8px;width:30px;height:30px;font-size:1.1rem;font-weight:800;cursor:pointer}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:#fff8ec;border-top:2px solid #c98f3d;padding:12px 14px}
 .bar .row{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:4px}
-.bar .tot{font-size:1.15rem;font-weight:800;color:#e8b566}
-.bar button.main{width:100%;padding:13px;border:none;border-radius:12px;background:#c98f3d;color:#17110c;font-size:1rem;font-weight:800;cursor:pointer;margin-top:6px}
-.bar button.ghost{width:100%;padding:9px;border:1px solid #4a3823;border-radius:12px;background:transparent;color:#cbb694;font-size:.85rem;cursor:pointer;margin-top:6px}
+.bar .tot{font-size:1.15rem;font-weight:800;color:#b57e22}
+.bar button.main{width:100%;padding:13px;border:none;border-radius:12px;background:#c98f3d;color:#ffffff;font-size:1rem;font-weight:800;cursor:pointer;margin-top:6px}
+.bar button.ghost{width:100%;padding:9px;border:1px solid #d9c39a;border-radius:12px;background:transparent;color:#8a7350;font-size:.85rem;cursor:pointer;margin-top:6px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .modal.open{display:flex}
-.sheet{background:#20160d;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
-.sheet h2{font-size:1.05rem;margin-bottom:10px;color:#e8b566}
-.line{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #4a3823;font-size:.92rem}
+.sheet{background:#fffaf1;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
+.sheet h2{font-size:1.05rem;margin-bottom:10px;color:#8a5a17}
+.line{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #d9c39a;font-size:.92rem}
 .qty{display:flex;gap:8px;align-items:center}
-.qty button{width:26px;height:26px;border-radius:7px;border:1px solid #c98f3d;background:transparent;color:#e8b566;font-weight:800;cursor:pointer}
+.qty button{width:26px;height:26px;border-radius:7px;border:1px solid #c98f3d;background:transparent;color:#b57e22;font-weight:800;cursor:pointer}
 .pay{display:flex;gap:8px;margin:12px 0}
-.pay button{flex:1;padding:11px;border-radius:10px;border:1px solid #4a3823;background:#241a10;color:#e8dcc4;font-weight:700;cursor:pointer}
-.pay button.on{background:#c98f3d;color:#17110c}
-input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #4a3823;background:#17110c;color:#fff;font-size:1.05rem}
-.kemb{font-size:1.1rem;font-weight:800;color:#9ed08a;margin-top:8px}
-.sheet button.main{width:100%;padding:13px;border:none;border-radius:12px;background:#c98f3d;color:#17110c;font-weight:800;font-size:1rem;cursor:pointer;margin-top:12px}
-.sheet button.ghost{width:100%;padding:9px;border:1px solid #4a3823;border-radius:12px;background:transparent;color:#cbb694;cursor:pointer;margin-top:8px}
+.pay button{flex:1;padding:11px;border-radius:10px;border:1px solid #d9c39a;background:#ffffff;color:#5a4126;font-weight:700;cursor:pointer}
+.pay button.on{background:#c98f3d;color:#ffffff}
+input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #d9c39a;background:#ffffff;color:#3a2a18;font-size:1.05rem}
+.kemb{font-size:1.1rem;font-weight:800;color:#3e8e2f;margin-top:8px}
+.sheet button.main{width:100%;padding:13px;border:none;border-radius:12px;background:#c98f3d;color:#ffffff;font-weight:800;font-size:1rem;cursor:pointer;margin-top:12px}
+.sheet button.ghost{width:100%;padding:9px;border:1px solid #d9c39a;border-radius:12px;background:transparent;color:#8a7350;cursor:pointer;margin-top:8px}
 .qrisimg{width:100%;border-radius:12px;margin-top:8px}
-.mut{color:#cbb694;font-size:.82rem}
+.mut{color:#8a7350;font-size:.82rem}
 </style></head><body>
 <header><h1>☕ CAFFE RACKET</h1><p>APLIKASI KASIR — CONTOH</p></header>
 <div class="tabs" id="tabs"></div>
@@ -84,7 +84,7 @@ const MENU={
 const fmt=n=>"Rp"+n.toLocaleString("id-ID");
 let cat="Kopi", cart={}, pay="Tunai", mejaSel="Bungkus";
 const MEJAS=["Bungkus","Meja 1","Meja 2","Meja 3","Meja 4","Meja 5","Meja 6","Meja 7","Meja 8","Meja 9","Meja 10"];
-function renderMeja(){const key="kasir-"+new Date().toISOString().slice(0,10);const log=JSON.parse(localStorage.getItem(key)||"[]");const used={};log.forEach(x=>{if(x.meja)used[x.meja]=(used[x.meja]||0)+1});document.getElementById("mejaGrid").innerHTML=MEJAS.map(m=>`<button onclick="mejaSel='${m}';renderMeja()" style="padding:10px 4px;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;border:1px solid ${m===mejaSel?"#c98f3d":"#4a3823"};background:${m===mejaSel?"#c98f3d":"#241a10"};color:${m===mejaSel?"#17110c":"#e8dcc4"}">${m==="Bungkus"?"🛍️ Bungkus":m}${used[m]?" ●":""}</button>`).join("")}
+function renderMeja(){const key="kasir-"+new Date().toISOString().slice(0,10);const log=JSON.parse(localStorage.getItem(key)||"[]");const used={};log.forEach(x=>{if(x.meja)used[x.meja]=(used[x.meja]||0)+1});document.getElementById("mejaGrid").innerHTML=MEJAS.map(m=>`<button onclick="mejaSel='${m}';renderMeja()" style="padding:10px 4px;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;border:1px solid ${m===mejaSel?"#c98f3d":"#d9c39a"};background:${m===mejaSel?"#c98f3d":"#ffffff"};color:${m===mejaSel?"#ffffff":"#5a4126"}">${m==="Bungkus"?"🛍️ Bungkus":m}${used[m]?" ●":""}</button>`).join("")}
 const tabs=document.getElementById("tabs"), grid=document.getElementById("grid");
 Object.keys(MENU).forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{cat=c;render()};b.id="tab-"+c;tabs.appendChild(b)});
 function render(){
