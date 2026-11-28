@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AV RESELER — Top Up Coin Mimi Live</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:#0d0b09;color:#f5ead2;max-width:480px;margin:0 auto;padding-bottom:26px}
+.hero{text-align:center;padding:26px 16px 14px;background:radial-gradient(120% 100% at 50% 0%,#2a1f0e 0%,#0d0b09 70%);border-bottom:2px solid #c9a227}
+.hero .ava{font-size:2rem}
+.hero h1{font-size:1.9rem;letter-spacing:.14em;background:linear-gradient(180deg,#ffe98a,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:4px}
+.hero .sub{color:#e8cf8f;letter-spacing:.28em;font-size:.72rem;margin-top:4px}
+.hero p{color:#cbbfa5;font-size:.88rem;margin-top:10px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.badges span{border:1px solid #6b5518;border-radius:999px;padding:5px 10px;font-size:.72rem;color:#e8cf8f}
+.sec{padding:16px}
+.step{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.06em;margin-bottom:10px}
+.step i{width:26px;height:26px;border-radius:50%;background:#c9a227;color:#171106;display:grid;place-items:center;font-style:normal}
+input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid #6b5518;background:#171208;color:#fff;font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#171208;border:1px solid #4a3a12;border-radius:14px;padding:12px;cursor:pointer}
+.card.on{border-color:#ffe98a;background:#241a08;box-shadow:0 0 0 1px #ffe98a inset}
+.card .coin{font-size:1.12rem;font-weight:800;color:#ffe98a}
+.card .coin small{font-size:.72rem;color:#cbbfa5;font-weight:600}
+.card .price{color:#f5ead2;font-weight:700;margin-top:2px}
+.pay{background:#171208;border:1px solid #4a3a12;border-radius:14px;padding:13px;margin-bottom:10px;cursor:pointer}
+.pay.on{border-color:#ffe98a;background:#241a08;box-shadow:0 0 0 1px #ffe98a inset}
+.pay b{font-size:1rem}
+.pay .num{color:#e8cf8f;font-weight:700;margin-top:3px;display:block}
+.pay .cp{float:right;background:#c9a227;color:#171106;border:none;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer}
+.sum{background:#171208;border:1px solid #6b5518;border-radius:14px;padding:14px}
+.sum .row{display:flex;justify-content:space-between;padding:5px 0;font-size:.94rem}
+.sum .row.tot{border-top:1px dashed #6b5518;margin-top:6px;padding-top:10px;font-weight:800;font-size:1.05rem;color:#ffe98a}
+.buy{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(180deg,#e8c33c,#c9a227);color:#171106;font-size:1.05rem;font-weight:900;cursor:pointer;margin-top:12px}
+.note{color:#a08c5f;font-size:.78rem;text-align:center;margin-top:10px;line-height:1.5}
+footer{text-align:center;color:#a08c5f;font-size:.8rem;padding:8px 16px 20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#241a08;border:1px solid #c9a227;color:#ffe98a;padding:10px 16px;border-radius:999px;font-weight:700;transition:.3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style></head><body>
+<header class="hero">
+  <div class="ava">🏹</div>
+  <h1>AV RESELER</h1>
+  <div class="sub">AV TOP UP — MIMI LIVE</div>
+  <p>Top up coin <b>Mimi Live</b> harga reseller — resmi, cepat, langsung masuk ke ID kamu.</p>
+  <div class="badges"><span>LEGAL 100%</span><span>PROSES CEPAT</span><span>AMANAH</span><span>ONLINE 24 JAM</span></div>
+</header>
+
+<section class="sec">
+  <div class="step"><i>1</i> MASUKKAN ID MIMI LIVE</div>
+  <input type="text" id="uid" placeholder="Contoh: 12345678" autocomplete="off">
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="step"><i>2</i> PILIH PAKET COIN</div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="step"><i>3</i> METODE PEMBAYARAN</div>
+  <div class="pay" data-pay="Transfer BCA">
+    <button class="cp" data-copy="8990439291">Salin</button>
+    <b>🏦 Transfer BCA</b>
+    <span class="num">8990439291</span>
+  </div>
+  <div class="pay" data-pay="OVO"><b>🟣 OVO</b><span class="num">Nomor tujuan diinfokan admin via WhatsApp</span></div>
+  <div class="pay" data-pay="ShopeePay"><b>🟠 ShopeePay</b><span class="num">Nomor tujuan diinfokan admin via WhatsApp</span></div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="step"><i>4</i> RINGKASAN PESANAN</div>
+  <div class="sum">
+    <div class="row"><span>ID Mimi Live</span><b id="sId">–</b></div>
+    <div class="row"><span>Coin</span><b id="sCoin">–</b></div>
+    <div class="row"><span>Pembayaran</span><b id="sPay">–</b></div>
+    <div class="row tot"><span>Total Bayar</span><span id="sTot">–</span></div>
+  </div>
+  <button class="buy" id="buyBtn">🛒 Beli Sekarang via WhatsApp</button>
+  <p class="note">Periksa kembali ID kamu — kesalahan ID di luar tanggung jawab penjual.<br>Proses 1–10 menit setelah pembayaran terkonfirmasi.</p>
+</section>
+
+<footer>AV RESELER — AV Top Up<br>WhatsApp Admin: 0857 8228 8105<br>© AV Agency Live Streaming</footer>
+<div class="toast" id="toast">Nomor tersalin ✔</div>
+
+<script>
+const CONFIG={shop:"AV RESELER",app:"Mimi Live",wa:"6285782288105"};
+const PRICES=[{"price": 10000, "coin": 9000}, {"price": 15000, "coin": 13600}, {"price": 20000, "coin": 18100}, {"price": 25000, "coin": 22700}, {"price": 30000, "coin": 27200}, {"price": 35000, "coin": 31800}, {"price": 40000, "coin": 36300}, {"price": 45000, "coin": 40400}, {"price": 50000, "coin": 45300}, {"price": 100000, "coin": 90900}, {"price": 150000, "coin": 136300}, {"price": 200000, "coin": 181800}, {"price": 200000, "coin": 227700}, {"price": 300000, "coin": 272400}, {"price": 350000, "coin": 318500}, {"price": 400000, "coin": 366500}, {"price": 450000, "coin": 495500}, {"price": 500000, "coin": 545500}, {"price": 550000, "coin": 500500}, {"price": 600000, "coin": 545900}, {"price": 650000, "coin": 590000}, {"price": 700000, "coin": 663800}, {"price": 750000, "coin": 681800}, {"price": 800000, "coin": 772200}, {"price": 850000, "coin": 772100}, {"price": 900000, "coin": 818100}, {"price": 950000, "coin": 863500}, {"price": 1000000, "coin": 909000}, {"price": 1100000, "coin": 1004400}, {"price": 1150000, "coin": 1045400}, {"price": 1200000, "coin": 1186900}, {"price": 1250000, "coin": 1186300}, {"price": 1300000, "coin": 1181800}, {"price": 1350000, "coin": 1227200}, {"price": 1450000, "coin": 1372100}, {"price": 1450000, "coin": 1318100}, {"price": 1550000, "coin": 1366600}, {"price": 1550000, "coin": 1443500}, {"price": 1660000, "coin": 1454500}, {"price": 1650000, "coin": 1500000}, {"price": 1700000, "coin": 1590000}, {"price": 1750000, "coin": 1545400}, {"price": 1850000, "coin": 1581800}, {"price": 1850000, "coin": 1636300}, {"price": 1900000, "coin": 1722700}, {"price": 1950000, "coin": 1777700}, {"price": 2000000, "coin": 1818100}, {"price": 2100000, "coin": 1900000}, {"price": 2200000, "coin": 2000000}, {"price": 2300000, "coin": 2090100}, {"price": 2400000, "coin": 2181800}, {"price": 2500000, "coin": 2272700}, {"price": 2600000, "coin": 2363600}, {"price": 2700000, "coin": 2454500}];
+const fmt=n=>n.toLocaleString("id-ID");
+let sel=null, pay=null;
+const grid=document.getElementById("grid");
+grid.innerHTML=PRICES.map((x,i)=>`<div class="card" data-i="${i}"><div class="coin">🪙 ${fmt(x.coin)} <small>coin</small></div><div class="price">Rp ${fmt(x.price)}</div></div>`).join("");
+grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;document.querySelectorAll(".card").forEach(x=>x.classList.remove("on"));c.classList.add("on");sel=PRICES[+c.dataset.i];render()});
+document.querySelectorAll(".pay").forEach(p=>p.addEventListener("click",e=>{if(e.target.classList.contains("cp"))return;document.querySelectorAll(".pay").forEach(x=>x.classList.remove("on"));p.classList.add("on");pay=p.dataset.pay;render()}));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(b.dataset.copy)}catch(_){const t=document.createElement("textarea");t.value=b.dataset.copy;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}const ts=document.getElementById("toast");ts.classList.add("show");setTimeout(()=>ts.classList.remove("show"),1500)}));
+const uid=document.getElementById("uid");uid.addEventListener("input",render);
+function render(){document.getElementById("sId").textContent=uid.value.trim()||"–";document.getElementById("sCoin").textContent=sel?fmt(sel.coin)+" coin":"–";document.getElementById("sPay").textContent=pay||"–";document.getElementById("sTot").textContent=sel?"Rp "+fmt(sel.price):"–"}
+document.getElementById("buyBtn").onclick=()=>{
+ const id=uid.value.trim();
+ if(!id){alert("Isi dulu ID Mimi Live kamu.");uid.focus();return}
+ if(!sel){alert("Pilih dulu paket coin-nya.");return}
+ if(!pay){alert("Pilih dulu metode pembayarannya — ketuk salah satu baris pembayaran.");return}
+ const msg=["*AV RESELER — AV TOP UP*","Top Up Coin Mimi Live","━━━━━━━━━━━━━━","ID Mimi Live : "+id,"Coin : "+fmt(sel.coin),"Harga : Rp "+fmt(sel.price),"Pembayaran : "+pay,"━━━━━━━━━━━━━━","Mohon diproses ya. Terima kasih 🙏"].join("\n");
+ window.open("https://wa.me/"+CONFIG.wa+"?text="+encodeURIComponent(msg),"_blank","noopener");
+};
+render();
+</script></body></html>
