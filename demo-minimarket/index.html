@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BERKAH MART — Demo Minimarket Online</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:#f4f7f2;color:#22301f;max-width:480px;margin:0 auto;padding-bottom:96px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#1e7a3c,#14532a);color:#fff;padding:16px 16px 12px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(20,83,42,.25)}
+header h1{font-size:1.35rem;letter-spacing:.04em}
+header p{font-size:.8rem;opacity:.9;margin-top:2px}
+.search{margin-top:11px;display:flex;gap:8px}
+.search input{flex:1;padding:11px 13px;border:none;border-radius:11px;font-size:.95rem;outline:none}
+.cats{display:flex;gap:7px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;border:1px solid #bcd8c0;background:#fff;color:#1e7a3c;border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:700;cursor:pointer}
+.cats button.on{background:#1e7a3c;color:#fff;border-color:#1e7a3c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px}
+.card{background:#fff;border:1px solid #e0ead9;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.card .nm{font-weight:700;font-size:.92rem;line-height:1.3}
+.card .un{color:#7a8a74;font-size:.75rem}
+.card .pr{color:#1e7a3c;font-weight:800;margin-top:2px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #1e7a3c;background:#fff;color:#1e7a3c;font-size:1.05rem;font-weight:800;cursor:pointer;line-height:1}
+.qty button.plus{background:#1e7a3c;color:#fff}
+.qty b{min-width:18px;text-align:center}
+.empty{text-align:center;color:#7a8a74;padding:26px 16px;font-size:.9rem}
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(448px,calc(100% - 24px));background:#14532a;color:#fff;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 22px rgba(20,83,42,.35);cursor:pointer;z-index:6}
+.cartbar .t b{font-size:1.02rem}
+.cartbar .go{background:#ffd23e;color:#3a2c00;font-weight:900;border-radius:10px;padding:9px 13px;font-size:.86rem}
+.sheet{position:fixed;inset:0;background:rgba(15,30,18,.55);display:none;z-index:9}
+.sheet.open{display:block}
+.panel{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:82vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:18px 16px 22px}
+.panel h2{font-size:1.05rem;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #dfe8d8;font-size:.9rem}
+.line span{color:#5c6e57}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:1.05rem;padding:12px 0 4px;color:#14532a}
+.wa{width:100%;padding:14px;border:none;border-radius:12px;background:#25d366;color:#08340f;font-size:1rem;font-weight:900;cursor:pointer;margin-top:10px}
+.x{width:100%;padding:11px;border:1px solid #c9d6c2;border-radius:12px;background:#fff;font-weight:700;cursor:pointer;margin-top:8px}
+footer{text-align:center;color:#8a9a84;font-size:.76rem;padding:4px 16px 8px;line-height:1.6}
+</style></head><body>
+<header>
+  <h1>🛒 BERKAH MART</h1>
+  <p>Demo toko minimarket online — belanja tinggal ketuk, pesanan masuk WhatsApp.</p>
+  <div class="search"><input type="text" id="q" placeholder="Cari barang… contoh: beras, gula, sabun"></div>
+</header>
+<nav class="cats" id="cats"></nav>
+<main class="grid" id="grid"></main>
+<div class="empty" id="empty" style="display:none">Barang tidak ditemukan. Coba kata lain.</div>
+<footer>BERKAH MART — halaman demo.<br>Nama toko, daftar barang, harga, dan nomor WhatsApp diganti dengan milik penjual.</footer>
+
+<div class="cartbar" id="cartbar" style="display:none">
+  <div class="t"><span id="cnt">0 barang</span><br><b id="tot">Rp 0</b></div>
+  <div class="go">Lihat Keranjang →</div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="panel">
+    <h2>🧾 Keranjang Belanja</h2>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span id="ptot">Rp 0</span></div>
+    <button class="wa" id="waBtn">Pesan via WhatsApp</button>
+    <button class="x" id="xBtn">Kembali Belanja</button>
+  </div>
+</div>
+
+<script>
+// ======== DATA TOKO (ganti di sini) ========
+const TOKO={nama:"BERKAH MART", wa:"6283175571524"};
+// ======== DAFTAR BARANG (ganti dengan daftar asli penjual) ========
+const BARANG=[
+ ["Beras Premium 5 kg","Sembako","5 kg",68000],["Beras Medium 5 kg","Sembako","5 kg",58000],
+ ["Gula Pasir 1 kg","Sembako","1 kg",17500],["Minyak Goreng 1 L","Sembako","1 L",19500],
+ ["Minyak Goreng 2 L","Sembako","2 L",37500],["Tepung Terigu 1 kg","Sembako","1 kg",12500],
+ ["Telur Ayam 1 kg","Sembako","1 kg",28000],["Mie Instan Goreng","Sembako","1 pcs",2500],
+ ["Mie Instan Kuah","Sembako","1 pcs",2400],["Garam Dapur 500 g","Sembako","500 g",4000],
+ ["Kecap Manis 300 ml","Sembako","300 ml",11500],["Saos Sambal 340 ml","Sembako","340 ml",10500],
+ ["Kopi Sachet isi 10","Sembako","1 pak",12000],["Teh Celup isi 25","Sembako","1 pak",7500],
+ ["Air Mineral 600 ml","Minuman","600 ml",3500],["Teh Botol 450 ml","Minuman","450 ml",5000],
+ ["Kopi Susu Kaleng","Minuman","1 kaleng",6000],["Susu UHT 1 L","Minuman","1 L",18500],
+ ["Minuman Soda 1,5 L","Minuman","1,5 L",12000],["Jus Kotak 250 ml","Minuman","250 ml",5500],
+ ["Biskuit Kaleng Kecil","Snack","1 kaleng",15500],["Wafer Coklat","Snack","1 pcs",6500],
+ ["Keripik Singkong","Snack","1 bungkus",8500],["Kacang Atom","Snack","1 bungkus",9000],
+ ["Permen 1 Pak","Snack","1 pak",6000],["Coklat Batang","Snack","1 pcs",12500],
+ ["Roti Sobek","Snack","1 bungkus",15000],
+ ["Sabun Cuci Piring 800 ml","Rumah Tangga","800 ml",13500],["Deterjen 800 g","Rumah Tangga","800 g",16500],
+ ["Pewangi Pakaian 900 ml","Rumah Tangga","900 ml",14500],["Pembersih Lantai 800 ml","Rumah Tangga","800 ml",12500],
+ ["Tisu 250 Lembar","Rumah Tangga","1 pak",11500],
+ ["Sabun Mandi Cair 450 ml","Perawatan","450 ml",21000],["Pasta Gigi 190 g","Perawatan","190 g",14500],
+ ["Sampo 340 ml","Perawatan","340 ml",23500]
+];
+const fmt=n=>"Rp "+n.toLocaleString("id-ID");
+const cart=new Map();
+const KATS=["Semua",...new Set(BARANG.map(b=>b[1]))];
+let kat="Semua";
+const catsEl=document.getElementById("cats"), grid=document.getElementById("grid");
+catsEl.innerHTML=KATS.map(k=>`<button data-k="${k}" class="${k==="Semua"?"on":""}">${k}</button>`).join("");
+catsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kat=b.dataset.k;catsEl.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render()});
+function render(){
+ const q=document.getElementById("q").value.trim().toLowerCase();
+ const list=BARANG.map((b,i)=>({b,i})).filter(({b})=>(kat==="Semua"||b[1]===kat)&&(!q||b[0].toLowerCase().includes(q)));
+ grid.innerHTML=list.map(({b,i})=>{const n=cart.get(i)||0;return `<div class="card"><div class="nm">${b[0]}</div><div class="un">per ${b[2]}</div><div class="pr">${fmt(b[3])}</div><div class="qty"><button data-a="-" data-i="${i}">−</button><b>${n}</b><button class="plus" data-a="+" data-i="${i}">+</button></div></div>`}).join("");
+ document.getElementById("empty").style.display=list.length?"none":"block";
+ let c=0,t=0;cart.forEach((n,i)=>{c+=n;t+=n*BARANG[i][3]});
+ const bar=document.getElementById("cartbar");
+ bar.style.display=c?"flex":"none";
+ document.getElementById("cnt").textContent=c+" barang";
+ document.getElementById("tot").textContent=fmt(t);
+}
+grid.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const i=+b.dataset.i;let n=(cart.get(i)||0)+(b.dataset.a==="+"?1:-1);if(n<=0)cart.delete(i);else cart.set(i,n);render()});
+document.getElementById("q").addEventListener("input",render);
+const sheet=document.getElementById("sheet");
+document.getElementById("cartbar").addEventListener("click",()=>{
+ let h="",t=0;cart.forEach((n,i)=>{const b=BARANG[i];t+=n*b[3];h+=`<div class="line"><div>${b[0]}<br><span>${n} × ${fmt(b[3])}</span></div><b>${fmt(n*b[3])}</b></div>`});
+ document.getElementById("lines").innerHTML=h;document.getElementById("ptot").textContent=fmt(t);
+ sheet.classList.add("open");
+});
+document.getElementById("xBtn").onclick=()=>sheet.classList.remove("open");
+sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.classList.remove("open")});
+document.getElementById("waBtn").onclick=()=>{
+ let rows=[],t=0;cart.forEach((n,i)=>{const b=BARANG[i];t+=n*b[3];rows.push("• "+b[0]+" × "+n+" = "+fmt(n*b[3]))});
+ const msg=["*PESANAN — "+TOKO.nama+"*","━━━━━━━━━━━━━━",...rows,"━━━━━━━━━━━━━━","Total: "+fmt(t),"","Mohon diproses ya. Terima kasih 🙏"].join("\n");
+ window.open("https://wa.me/"+TOKO.wa+"?text="+encodeURIComponent(msg),"_blank","noopener");
+};
+render();
+</script></body></html>
