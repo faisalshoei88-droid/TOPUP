@@ -28,6 +28,7 @@ header p{font-size:.72rem;color:#8fa1c2}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .prod{background:#0d1830;border:1.5px solid #22335a;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:#e8ecf4;padding:0;width:100%}
 .prod.sel{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.35)}
+.prod .art.ungu{background:linear-gradient(150deg,#a855f7,#7c3aed 60%,#5b21b6)}
 .prod .art{background:linear-gradient(150deg,#fbbf24,#f59e0b 60%,#d97706);padding:12px 8px 10px;text-align:center;color:#7c2d12}
 .prod .art .tk{font-weight:900;font-size:.8rem;letter-spacing:1px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .prod .art .emo{font-size:2.1rem;line-height:1.2}
@@ -131,10 +132,27 @@ const PRODUK = [
  ["Tukar Kartu","10B Kartu Emas","10 KARTU ZEUS","⚡",650000,560000,"6.395"],
  ["Tukar Kartu","20B Kartu Emas","20 KARTU ZEUS","⚡",1300000,1120000,"3.456"],
  ["Tukar Kartu","30B Kartu Emas","30 KARTU ZEUS","⚡",1950000,1680000,"1.629"],
- ["Kartu Ungu MD","1B Kartu Ungu MD","KARTU UNGU MD","🟣",75000,65000,"8.120"],
- ["Kartu Ungu MD","2B Kartu Ungu MD","KARTU UNGU MD","🟣",150000,130000,"5.340"],
- ["Kartu Ungu MD","5B Kartu Ungu MD","KARTU UNGU MD","🟣",375000,325000,"2.115"],
- ["Kartu Ungu MD","10B Kartu Ungu MD","KARTU UNGU MD","🟣",750000,650000,"940"],
+ ["Kartu Ungu MD","Kartu Ungu 200M","2 KARTU HU","🀄",14000,12000,"44.243"],
+ ["Kartu Ungu MD","Kartu Ungu 300M","3 KARTU HU","🀄",21000,18000,"39.563"],
+ ["Kartu Ungu MD","Kartu Ungu 400M","4 KARTU HU","🀄",28000,24000,"24.694"],
+ ["Kartu Ungu MD","Kartu Ungu 500M","1 KARTU CAT","🐱",35000,30000,"63.387"],
+ ["Kartu Ungu MD","Kartu Ungu 600M","6 KARTU HU","🀄",42000,36000,"8.651"],
+ ["Kartu Ungu MD","Kartu Ungu 700M","7 KARTU HU","🀄",49000,42000,"9.183"],
+ ["Kartu Ungu MD","Kartu Ungu 800M","8 KARTU HU","🀄",56000,48000,"13.363"],
+ ["Kartu Ungu MD","Kartu Ungu 900M","9 KARTU HU","🀄",63000,54000,"7.123"],
+ ["Kartu Ungu MD","Kartu Ungu 1B","1 KARTU ZEUS","⚡",70000,58000,"54.752"],
+ ["Kartu Ungu MD","Kartu Ungu 1.5B","3 KARTU CAT","🐱",108000,87000,"17.488"],
+ ["Kartu Ungu MD","Kartu Ungu 2B","2 KARTU ZEUS","⚡",140000,116000,"29.477"],
+ ["Kartu Ungu MD","Kartu Ungu 3B","3 KARTU ZEUS","⚡",210000,174000,"17.279"],
+ ["Kartu Ungu MD","Kartu Ungu 4B","4 KARTU ZEUS","⚡",280000,232000,"7.381"],
+ ["Kartu Ungu MD","Kartu Ungu 5B","5 KARTU ZEUS","⚡",350000,290000,"8.408"],
+ ["Kartu Ungu MD","Kartu Ungu 6B","6 KARTU ZEUS","⚡",420000,348000,"5.386"],
+ ["Kartu Ungu MD","Kartu Ungu 7B","7 KARTU ZEUS","⚡",490000,406000,"1.506"],
+ ["Kartu Ungu MD","Kartu Ungu 8B","8 KARTU ZEUS","⚡",560000,464000,"1.675"],
+ ["Kartu Ungu MD","Kartu Ungu 9B","9 KARTU ZEUS","⚡",630000,522000,"1.383"],
+ ["Kartu Ungu MD","Kartu Ungu 10B","10 KARTU ZEUS","⚡",700000,580000,"4.123"],
+ ["Kartu Ungu MD","Kartu Ungu 15B","15 KARTU ZEUS","⚡",1050000,870000,"1.325"],
+ ["Kartu Ungu MD","Kartu Ungu 20B","20 KARTU ZEUS","⚡",1400000,1160000,"2.052"],
  ["Koin Ungu MD","1B Koin Ungu MD","KOIN UNGU MD","🪙",72000,62000,"9.480"],
  ["Koin Ungu MD","2B Koin Ungu MD","KOIN UNGU MD","🪙",144000,124000,"6.025"],
  ["Koin Ungu MD","5B Koin Ungu MD","KOIN UNGU MD","🪙",360000,310000,"1.870"],
@@ -161,7 +179,9 @@ function gambar() {
     if (tab !== "Semua" && p[0] !== tab) return;
     const disc = Math.round((1 - p[5] / p[4]) * 100);
     const b = document.createElement("button"); b.className = "prod" + (i === terpilih ? " sel" : "");
-    b.innerHTML = `<div class="art"><div class="tk">TUKAR KARTU</div><div class="emo">${p[3]}</div><div class="lbl">${p[2]}</div></div>
+    const judul = p[0] === "Kartu Ungu MD" ? "KARTU UNGU" : (p[0] === "Koin Ungu MD" ? "KOIN UNGU" : "TUKAR KARTU");
+    const cls = p[0] === "Tukar Kartu" ? "art" : "art ungu";
+    b.innerHTML = `<div class="${cls}"><div class="tk">${judul}</div><div class="emo">${p[3]}</div><div class="lbl">${p[2]}</div></div>
       <div class="isi"><div class="nm">${p[1]}</div>
       <div><span class="coret">${rp(p[4])}</span><span class="disc">${disc}%</span></div>
       <div class="hrg">${rp(p[5])}</div>
