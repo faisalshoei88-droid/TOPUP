@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOKO CHIP HGI — Top Up Chip Higgs Domino</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:#0d1526;color:#e8ecf4;max-width:480px;margin:0 auto;padding-bottom:170px}
+header{position:sticky;top:0;z-index:6;background:#0d1526;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1d2a45}
+header .logo{font-size:1.5rem}
+header h1{font-size:1.1rem;letter-spacing:.4px}
+header h1 span{color:#f59e0b}
+header p{font-size:.72rem;color:#8fa1c2}
+.banner{margin:12px;border-radius:16px;padding:20px 16px;background:linear-gradient(120deg,#f59e0b,#ea580c 55%,#7c2d12);color:#fff;box-shadow:0 6px 18px rgba(234,88,12,.35)}
+.banner .frog{font-size:2.4rem}
+.banner h2{font-size:1.35rem;line-height:1.15;margin-top:4px;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.banner p{display:inline-block;margin-top:8px;background:#dc2626;padding:3px 10px;border-radius:6px;font-size:.72rem;font-weight:700;letter-spacing:.5px}
+.card{background:#131f38;border:1px solid #22335a;border-radius:16px;margin:12px;padding:16px}
+.card h3{font-size:1.02rem;margin-bottom:12px}
+.langkah{display:flex;align-items:center;gap:12px;background:#0d1830;border-radius:12px;padding:11px 12px;margin-top:8px;font-size:.92rem}
+.langkah .no{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:#f59e0b;color:#1a1206;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.langkah small{display:block;color:#8fa1c2;font-size:.78rem}
+.idrow{display:flex;gap:8px}
+.idrow input{flex:1;background:#0d1830;border:1.5px solid #2b3d63;border-radius:10px;padding:12px;color:#fff;font-size:.95rem;outline:none;min-width:0}
+.idrow button{background:#f59e0b;color:#1a1206;border:0;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer}
+#idStatus{font-size:.8rem;margin-top:8px;color:#34d399;min-height:1em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1.5px solid #2b3d63;background:#0d1830;color:#c6d2e8;border-radius:10px;padding:8px 14px;font-size:.86rem;font-weight:700;cursor:pointer}
+.tabs button.on{background:#f59e0b;border-color:#f59e0b;color:#1a1206}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prod{background:#0d1830;border:1.5px solid #22335a;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:#e8ecf4;padding:0;width:100%}
+.prod.sel{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.35)}
+.prod .art{background:linear-gradient(150deg,#fbbf24,#f59e0b 60%,#d97706);padding:12px 8px 10px;text-align:center;color:#7c2d12}
+.prod .art .tk{font-weight:900;font-size:.8rem;letter-spacing:1px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.prod .art .emo{font-size:2.1rem;line-height:1.2}
+.prod .art .lbl{font-weight:900;font-size:.92rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.prod .isi{padding:10px}
+.prod .nm{font-size:.88rem;font-weight:600}
+.prod .coret{font-size:.78rem;color:#7d8db0;text-decoration:line-through;margin-top:3px}
+.prod .disc{display:inline-block;background:#dc2626;color:#fff;font-size:.68rem;font-weight:800;border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px;text-decoration:none}
+.prod .hrg{color:#34d399;font-weight:800;font-size:1rem;margin-top:1px}
+.prod .meta{font-size:.72rem;color:#f59e0b;margin-top:5px;line-height:1.5}
+.prod .meta .tj{color:#fb923c}
+.bongkar{margin:12px;background:linear-gradient(120deg,#1e3a8a,#1d4ed8);border-radius:16px;padding:16px;color:#fff}
+.bongkar h3{font-size:1rem}
+.bongkar p{font-size:.84rem;opacity:.92;margin:4px 0 10px}
+.bongkar a{display:inline-block;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:9px;font-size:.88rem}
+.co{position:fixed;left:50%;transform:translateX(-50%);bottom:56px;width:100%;max-width:480px;background:#131f38;border-top:1px solid #22335a;padding:10px 14px;z-index:5}
+.co .pilih{font-size:.8rem;color:#8fa1c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.co .pilih b{color:#fff}
+.bayar-pil{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.bayar-pil button{flex:0 0 auto;border:1.5px solid #2b3d63;background:#0d1830;color:#c6d2e8;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700;cursor:pointer}
+.bayar-pil button.on{border-color:#f59e0b;background:#f59e0b;color:#1a1206}
+.co .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.co .nominal{font-size:1.1rem;font-weight:800;color:#34d399}
+.co button.beli{background:#f59e0b;color:#1a1206;border:0;border-radius:10px;padding:11px 16px;font-weight:800;font-size:.92rem;cursor:pointer}
+.co button.beli:disabled{background:#334155;color:#7d8db0;cursor:not-allowed}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;height:56px;background:#0a1120;border-top:1px solid #1d2a45;display:flex;z-index:6}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#7d8db0;text-decoration:none;font-size:.7rem}
+nav a.on{color:#f59e0b}
+nav a .ic{font-size:1.15rem}
+</style></head>
+<body>
+<header><div class="logo">🎮</div><div><h1>TOKO CHIP <span>HGI</span></h1><p>Top Up Chip Higgs Domino — Cepat &amp; Aman</p></div></header>
+
+<div class="banner"><div class="frog">🐸</div><h2>BELI &amp; BONGKAR<br>JADI LEBIH MUDAH!</h2><br><p>SEMUA TERSEDIA DI SINI</p></div>
+
+<div class="card"><h3>🔥 Cara Order</h3>
+  <div class="langkah"><div class="no">1</div><div>Masukkan <b>User ID</b></div></div>
+  <div class="langkah"><div class="no">2</div><div>Pilih <b>Layanan</b><small>(Tukar Kartu / Kartu Ungu / Koin Ungu)</small></div></div>
+  <div class="langkah"><div class="no">3</div><div>Pilih <b>Nominal</b> yang diinginkan</div></div>
+  <div class="langkah"><div class="no">4</div><div>Klik <b>Bayar Sekarang</b></div></div>
+</div>
+
+<div class="card"><h3><span style="background:#f59e0b;color:#1a1206;border-radius:50%;display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;font-size:.85rem;vertical-align:-6px">1</span> Masukkan User ID</h3>
+  <p style="font-size:.82rem;color:#8fa1c2;margin-bottom:10px">Masukkan ID Higgs Domino kamu</p>
+  <div class="idrow"><input id="uid" inputmode="numeric" placeholder="Masukkan User ID"><button id="cek">🔍 Cek ID</button></div>
+  <div id="idStatus"></div>
+</div>
+
+<div class="card"><h3><span style="background:#f59e0b;color:#1a1206;border-radius:50%;display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;font-size:.85rem;vertical-align:-6px">2</span> Pilih Layanan</h3>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="bongkar"><h3>💰 Terima Bongkar Chip HGI</h3><p>Rate contoh Rp50.000 / B — proses cepat, aman &amp; terpercaya, 24 jam.</p><a id="waBongkar" target="_blank" rel="noopener">💬 Bongkar via WhatsApp</a></div>
+
+<div class="co">
+  <div class="pilih" id="coPilih">Belum ada produk dipilih</div>
+  <div class="bayar-pil" id="bayarPil"></div>
+  <div class="row"><div class="nominal" id="coTot">Rp0</div><button class="beli" id="coBtn" disabled>Bayar Sekarang</button></div>
+</div>
+
+<nav><a href="#" onclick="return false"> <span class="ic">🕘</span>Transaksi</a><a href="#" class="on" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span class="ic">🏠</span>Beranda</a><a id="navBantuan" target="_blank" rel="noopener"><span class="ic">💬</span>Bantuan</a></nav>
+
+<script>
+// ===== DATA TOKO: ganti nama & nomor WA admin di sini =====
+const TOKO = { nama: "TOKO CHIP HGI", wa: "628811473169" };
+// ===== PRODUK: [layanan, nama, label kartu, emoji, harga coret, harga jual, terjual] =====
+const PRODUK = [
+ ["Tukar Kartu","200M Kartu Emas","2 KARTU HU","🀄",14000,11900,"75.035"],
+ ["Tukar Kartu","300M Kartu Emas","3 KARTU HU","🀄",21000,17800,"66.820"],
+ ["Tukar Kartu","400M Kartu Emas","4 KARTU HU","🀄",28000,23700,"52.410"],
+ ["Tukar Kartu","500M Kartu Emas","1 KARTU CAT","🐱",35000,29600,"48.930"],
+ ["Tukar Kartu","600M Kartu Emas","6 KARTU HU","🀄",42000,35500,"19.378"],
+ ["Tukar Kartu","700M Kartu Emas","7 KARTU HU","🀄",49000,41400,"19.643"],
+ ["Tukar Kartu","800M Kartu Emas","8 KARTU HU","🀄",56000,47300,"28.132"],
+ ["Tukar Kartu","900M Kartu Emas","9 KARTU HU","🀄",63000,53200,"17.602"],
+ ["Tukar Kartu","1B Kartu Emas","1 KARTU ZEUS","⚡",65000,57000,"122.225"],
+ ["Tukar Kartu","1.5B Kartu Emas","3 KARTU CAT","🐱",97500,85500,"31.657"],
+ ["Tukar Kartu","2B Kartu Emas","2 KARTU ZEUS","⚡",130000,114000,"64.562"],
+ ["Tukar Kartu","2.5B Kartu Emas","5 KARTU CAT","🐱",162500,142500,"2.864"],
+ ["Tukar Kartu","4B Kartu Emas","4 KARTU ZEUS","⚡",260000,228000,"10.945"],
+ ["Tukar Kartu","4.5B Kartu Emas","9 KARTU CAT","🐱",292500,256500,"619"],
+ ["Tukar Kartu","5B Kartu Emas","5 KARTU ZEUS","⚡",325000,285000,"12.340"],
+ ["Tukar Kartu","6B Kartu Emas","6 KARTU ZEUS","⚡",390000,342000,"2.077"],
+ ["Tukar Kartu","9B Kartu Emas","9 KARTU ZEUS","⚡",585000,513000,"1.299"],
+ ["Tukar Kartu","10B Kartu Emas","10 KARTU ZEUS","⚡",650000,560000,"6.395"],
+ ["Tukar Kartu","20B Kartu Emas","20 KARTU ZEUS","⚡",1300000,1120000,"3.456"],
+ ["Tukar Kartu","30B Kartu Emas","30 KARTU ZEUS","⚡",1950000,1680000,"1.629"],
+ ["Kartu Ungu MD","1B Kartu Ungu MD","KARTU UNGU MD","🟣",75000,65000,"8.120"],
+ ["Kartu Ungu MD","2B Kartu Ungu MD","KARTU UNGU MD","🟣",150000,130000,"5.340"],
+ ["Kartu Ungu MD","5B Kartu Ungu MD","KARTU UNGU MD","🟣",375000,325000,"2.115"],
+ ["Kartu Ungu MD","10B Kartu Ungu MD","KARTU UNGU MD","🟣",750000,650000,"940"],
+ ["Koin Ungu MD","1B Koin Ungu MD","KOIN UNGU MD","🪙",72000,62000,"9.480"],
+ ["Koin Ungu MD","2B Koin Ungu MD","KOIN UNGU MD","🪙",144000,124000,"6.025"],
+ ["Koin Ungu MD","5B Koin Ungu MD","KOIN UNGU MD","🪙",360000,310000,"1.870"],
+ ["Koin Ungu MD","10B Koin Ungu MD","KOIN UNGU MD","🪙",720000,620000,"755"]
+];
+const BAYAR = ["QRIS","GoPay","DANA","OVO","Transfer BCA"];
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+let tab = "Semua", terpilih = -1, metode = "QRIS";
+const tabsEl = document.getElementById("tabs"), gridEl = document.getElementById("grid");
+["Semua","Tukar Kartu","Kartu Ungu MD","Koin Ungu MD"].forEach(t => {
+  const b = document.createElement("button"); b.textContent = t; if (t === "Semua") b.className = "on";
+  b.onclick = () => { tab = t; tabsEl.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.textContent === t)); gambar(); };
+  tabsEl.appendChild(b);
+});
+const pilEl = document.getElementById("bayarPil");
+BAYAR.forEach(m => {
+  const b = document.createElement("button"); b.textContent = m; if (m === metode) b.className = "on";
+  b.onclick = () => { metode = m; pilEl.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.textContent === m)); };
+  pilEl.appendChild(b);
+});
+function gambar() {
+  gridEl.innerHTML = "";
+  PRODUK.forEach((p, i) => {
+    if (tab !== "Semua" && p[0] !== tab) return;
+    const disc = Math.round((1 - p[5] / p[4]) * 100);
+    const b = document.createElement("button"); b.className = "prod" + (i === terpilih ? " sel" : "");
+    b.innerHTML = `<div class="art"><div class="tk">TUKAR KARTU</div><div class="emo">${p[3]}</div><div class="lbl">${p[2]}</div></div>
+      <div class="isi"><div class="nm">${p[1]}</div>
+      <div><span class="coret">${rp(p[4])}</span><span class="disc">${disc}%</span></div>
+      <div class="hrg">${rp(p[5])}</div>
+      <div class="meta">⚡ Pengiriman <b>INSTAN</b><br><span class="tj">🔥 ${p[6]} Terjual</span></div></div>`;
+    b.onclick = () => { terpilih = i; gambar(); ringkas(); };
+    gridEl.appendChild(b);
+  });
+}
+function ringkas() {
+  const btn = document.getElementById("coBtn");
+  if (terpilih < 0) { document.getElementById("coPilih").textContent = "Belum ada produk dipilih"; document.getElementById("coTot").textContent = "Rp0"; btn.disabled = true; return; }
+  const p = PRODUK[terpilih];
+  document.getElementById("coPilih").innerHTML = `Dipilih: <b>${p[1]}</b> (${p[0]})`;
+  document.getElementById("coTot").textContent = rp(p[5]);
+  btn.disabled = false;
+}
+document.getElementById("cek").onclick = () => {
+  const v = document.getElementById("uid").value.trim();
+  document.getElementById("idStatus").textContent = v ? `✅ ID ${v} tercatat — tinggal pilih produk & bayar.` : "⚠️ Isi dulu User ID-nya ya.";
+  document.getElementById("idStatus").style.color = v ? "#34d399" : "#fb923c";
+};
+document.getElementById("coBtn").onclick = () => {
+  const uid = document.getElementById("uid").value.trim();
+  if (!uid) { document.getElementById("uid").focus(); document.getElementById("idStatus").textContent = "⚠️ Isi dulu User ID-nya ya."; document.getElementById("idStatus").style.color = "#fb923c"; window.scrollTo({top: 300, behavior: "smooth"}); return; }
+  const p = PRODUK[terpilih];
+  const msg = [`Halo ${TOKO.nama}, saya mau top up chip HGI:`, `User ID: ${uid}`, `Layanan: ${p[0]}`, `Produk: ${p[1]}`, `Harga: ${rp(p[5])}`, `Pembayaran: ${metode}`, "Terima kasih 🙏"].join("\n");
+  window.open("https://wa.me/" + TOKO.wa + "?text=" + encodeURIComponent(msg), "_blank");
+};
+const waTanya = "https://wa.me/" + TOKO.wa + "?text=" + encodeURIComponent(`Halo ${TOKO.nama}, saya mau tanya-tanya dulu 🙏`);
+document.getElementById("navBantuan").href = waTanya;
+document.getElementById("waBongkar").href = "https://wa.me/" + TOKO.wa + "?text=" + encodeURIComponent(`Halo ${TOKO.nama}, saya mau bongkar chip HGI. ID saya: `);
+gambar(); ringkas();
+</script>
+</body></html>
