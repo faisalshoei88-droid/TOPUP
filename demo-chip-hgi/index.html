@@ -167,7 +167,7 @@ const BANNER = {
 };
 const rp = n => "Rp" + n.toLocaleString("id-ID");
 let tab = "emas", terpilih = -1, metode = "QRIS";
-const layEl = document.getElementById("layanan");
+const layEl = document.getElementById("layanan"), gridEl = document.getElementById("grid");
 [["emas","CHIP EMAS","Tukar Kartu"],["md","MD UNGU","Kartu Ungu MD"]].forEach(([kode, label, kat]) => {
   const b = document.createElement("button"); if (kode === "emas") b.className = "on";
   b.innerHTML = `<img alt="${label}"><span>${label}</span>`;
