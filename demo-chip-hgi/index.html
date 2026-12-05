@@ -219,6 +219,6 @@ const waTanya = "https://wa.me/" + TOKO.wa + "?text=" + encodeURIComponent(`Halo
 document.getElementById("navBantuan").href = waTanya;
 document.getElementById("waBongkar").href = "https://wa.me/" + TOKO.wa + "?text=" + encodeURIComponent(`Halo ${TOKO.nama}, saya mau bongkar chip HGI. ID saya: `);
 gambar(); ringkas();
-
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
 </script>
 </body></html>
