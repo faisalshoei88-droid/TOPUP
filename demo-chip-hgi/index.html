@@ -178,13 +178,19 @@ BAYAR.forEach(m => {
   pilEl.appendChild(b);
 });
 function gambar() {
-  b.innerHTML = `<div class="art"><img alt="" src="${BANNER[p[0]]}"><div class="lbl">${p[2]}</div></div>
+  const judul = { "Tukar Kartu": "🟡 Tukar Kartu — Chip Emas", "Kartu Ungu MD": "🟣 Kartu Ungu MD", "Koin Ungu MD": "🟣 Koin Ungu MD" };
+  document.getElementById("judulKat").textContent = judul[tab] || "";
+  gridEl.innerHTML = "";
+  PRODUK.forEach((p, i) => {
+    if (p[0] !== tab) return;
+    const disc = Math.round((1 - p[5] / p[4]) * 100);
+    const b = document.createElement("button"); b.className = "prod" + (i === terpilih ? " sel" : "");
+    b.innerHTML = `<div class="art"><img alt="" src="${BANNER[p[0]]}"><div class="lbl">${p[2]}</div></div>
       <div class="isi"><div class="nm">${p[1]}</div>
       <div><span class="coret">${rp(p[4])}</span><span class="disc">${disc}%</span></div>
       <div class="hrg">${rp(p[5])}</div>
       <div class="meta">⚡ Pengiriman <b>INSTAN</b><br><span class="tj">🔥 ${p[6]} Terjual</span></div></div>`;
-    b.onclick = () => { terpilih = i; gambar(); ringkas();
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); } };
+    b.onclick = () => { terpilih = i; gambar(); ringkas(); };
     gridEl.appendChild(b);
   });
 }
@@ -213,6 +219,6 @@ const waTanya = "https://wa.me/" + TOKO.wa + "?text=" + encodeURIComponent(`Halo
 document.getElementById("navBantuan").href = waTanya;
 document.getElementById("waBongkar").href = "https://wa.me/" + TOKO.wa + "?text=" + encodeURIComponent(`Halo ${TOKO.nama}, saya mau bongkar chip HGI. ID saya: `);
 gambar(); ringkas();
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+
 </script>
 </body></html>
