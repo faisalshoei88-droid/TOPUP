@@ -87,6 +87,7 @@ nav a .ic{font-size:1.15rem}
 
 <div class="card"><h3><span style="background:#f59e0b;color:#1a1206;border-radius:50%;display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;font-size:.85rem;vertical-align:-6px">2</span> Pilih Layanan</h3>
   <div class="tabs" id="tabs"></div>
+  <h3 id="judulKat" style="font-size:1rem;margin-bottom:10px"></h3>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -160,10 +161,10 @@ const PRODUK = [
 ];
 const BAYAR = ["QRIS","GoPay","DANA","OVO","Transfer BCA"];
 const rp = n => "Rp" + n.toLocaleString("id-ID");
-let tab = "Semua", terpilih = -1, metode = "QRIS";
+let tab = "Tukar Kartu", terpilih = -1, metode = "QRIS";
 const tabsEl = document.getElementById("tabs"), gridEl = document.getElementById("grid");
-["Semua","Tukar Kartu","Kartu Ungu MD","Koin Ungu MD"].forEach(t => {
-  const b = document.createElement("button"); b.textContent = t; if (t === "Semua") b.className = "on";
+["Tukar Kartu","Kartu Ungu MD","Koin Ungu MD"].forEach(t => {
+  const b = document.createElement("button"); b.textContent = t; if (t === "Tukar Kartu") b.className = "on";
   b.onclick = () => { tab = t; tabsEl.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.textContent === t)); gambar(); };
   tabsEl.appendChild(b);
 });
@@ -174,9 +175,11 @@ BAYAR.forEach(m => {
   pilEl.appendChild(b);
 });
 function gambar() {
+  const judul = { "Tukar Kartu": "🟡 Tukar Kartu — Chip Emas", "Kartu Ungu MD": "🟣 Kartu Ungu MD", "Koin Ungu MD": "🟣 Koin Ungu MD" };
+  document.getElementById("judulKat").textContent = judul[tab] || "";
   gridEl.innerHTML = "";
   PRODUK.forEach((p, i) => {
-    if (tab !== "Semua" && p[0] !== tab) return;
+    if (p[0] !== tab) return;
     const disc = Math.round((1 - p[5] / p[4]) * 100);
     const b = document.createElement("button"); b.className = "prod" + (i === terpilih ? " sel" : "");
     const judul = p[0] === "Kartu Ungu MD" ? "KARTU UNGU" : (p[0] === "Koin Ungu MD" ? "KOIN UNGU" : "TUKAR KARTU");
