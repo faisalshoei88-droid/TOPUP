@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toko Sembako — Belanja Kebutuhan Pokok Online</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:#f6f4ec;color:#2b2b1f;max-width:480px;margin:0 auto;padding-bottom:110px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#b45309,#92400e);color:#fff;padding:18px 16px 14px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(146,64,14,.28)}
+header h1{font-size:1.45rem;letter-spacing:.3px}
+header p{font-size:.82rem;opacity:.92;margin-top:2px}
+.cari{margin-top:12px;display:flex;gap:8px}
+.cari input{flex:1;border:0;border-radius:10px;padding:10px 12px;font-size:.95rem;outline:none}
+.kat{display:flex;gap:8px;overflow-x:auto;padding:12px 12px 4px;scrollbar-width:none}
+.kat button{flex:0 0 auto;border:1.5px solid #b45309;background:#fff;color:#92400e;border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;cursor:pointer}
+.kat button.on{background:#b45309;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:4px}
+.card .emo{font-size:2rem}
+.card h3{font-size:.92rem;line-height:1.25}
+.card .sat{font-size:.75rem;color:#8a8570}
+.card .hrg{font-weight:700;color:#b45309;margin-top:2px}
+.qty{margin-top:8px;display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:#f59e0b;color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;line-height:1}
+.qty button.min{background:#e7e2d0;color:#6b675a}
+.qty b{min-width:20px;text-align:center}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:#fff;border-top:1px solid #e8e2cf;padding:12px 14px;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.bar .row{display:flex;justify-content:space-between;align-items:center}
+.bar .tot{font-size:.8rem;color:#8a8570}
+.bar .nominal{font-size:1.15rem;font-weight:800;color:#92400e}
+.bar button{background:#25d366;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:.95rem;cursor:pointer}
+.bar button:disabled{background:#c9c4ae;cursor:not-allowed}
+.kosong{text-align:center;color:#8a8570;padding:28px 12px;font-size:.9rem}
+footer{text-align:center;color:#a39d86;font-size:.75rem;padding:6px 12px 0}
+</style></head>
+<body>
+<header>
+  <h1>🛒 Toko Sembako</h1>
+  <p>Kebutuhan pokok harian — pesan online, bayar di tempat / transfer</p>
+  <div class="cari"><input id="q" type="search" placeholder="Cari barang… mis. beras, minyak, telur"></div>
+</header>
+<div class="kat" id="kat"></div>
+<div class="grid" id="grid"></div>
+<div class="kosong" id="kosong" style="display:none">Barang tidak ditemukan. Coba kata kunci lain ya.</div>
+<footer>Demo — nama barang &amp; harga contoh, bisa diganti sesuai toko Anda.</footer>
+<div class="bar"><div class="row">
+  <div><div class="tot">Total belanja (<span id="jml">0</span> barang)</div><div class="nominal" id="tot">Rp0</div></div>
+  <button id="co" disabled>Checkout WhatsApp</button>
+</div></div>
+<script>
+// ===== DATA TOKO: ganti nomor WA di sini =====
+const TOKO = { nama: "Toko Sembako", wa: "628811473169" };
+// ===== DATA BARANG: [nama, satuan, harga, kategori, emoji] — ganti sesuai stok toko =====
+const BARANG = [
+ ["Beras Premium 5 kg","5 kg",74000,"Beras & Tepung","🍚"],
+ ["Beras Medium 5 kg","5 kg",65000,"Beras & Tepung","🍚"],
+ ["Beras Pulen 10 kg","10 kg",145000,"Beras & Tepung","🍚"],
+ ["Tepung Terigu 1 kg","1 kg",13000,"Beras & Tepung","🌾"],
+ ["Tepung Beras 500 g","500 g",8000,"Beras & Tepung","🌾"],
+ ["Maizena 300 g","300 g",9000,"Beras & Tepung","🌽"],
+ ["Minyak Goreng 2 L","2 L",42000,"Minyak & Gula","🫙"],
+ ["Minyak Goreng 1 L","1 L",21500,"Minyak & Gula","🫙"],
+ ["Gula Pasir 1 kg","1 kg",18500,"Minyak & Gula","🍬"],
+ ["Gula Merah 500 g","500 g",12000,"Minyak & Gula","🟤"],
+ ["Margarin 200 g","200 g",7500,"Minyak & Gula","🧈"],
+ ["Telur Ayam 1 kg","1 kg",29000,"Telur & Lauk","🥚"],
+ ["Telur Bebek 1 kg","1 kg",38000,"Telur & Lauk","🥚"],
+ ["Ikan Asin 250 g","250 g",15000,"Telur & Lauk","🐟"],
+ ["Teri Medan 100 g","100 g",18000,"Telur & Lauk","🐠"],
+ ["Abon Sapi 100 g","100 g",25000,"Telur & Lauk","🥩"],
+ ["Garam Dapur 500 g","500 g",5000,"Bumbu Dapur","🧂"],
+ ["Kecap Manis 600 ml","600 ml",22000,"Bumbu Dapur","🍶"],
+ ["Saus Sambal 340 ml","340 ml",12500,"Bumbu Dapur","🌶️"],
+ ["Bawang Merah 500 g","500 g",22000,"Bumbu Dapur","🧅"],
+ ["Bawang Putih 500 g","500 g",20000,"Bumbu Dapur","🧄"],
+ ["Cabai Merah 250 g","250 g",15000,"Bumbu Dapur","🌶️"],
+ ["Kemiri 100 g","100 g",8000,"Bumbu Dapur","🌰"],
+ ["Lada Bubuk 50 g","50 g",10000,"Bumbu Dapur","🧂"],
+ ["Kopi Bubuk 200 g","200 g",15000,"Minuman & Lainnya","☕"],
+ ["Teh Celup isi 25","25 pcs",8500,"Minuman & Lainnya","🍵"],
+ ["Susu Kental Manis 370 g","370 g",13500,"Minuman & Lainnya","🥛"],
+ ["Mie Instan Goreng","per pcs",4000,"Minuman & Lainnya","🍜"],
+ ["Mie Instan Kuah","per pcs",3500,"Minuman & Lainnya","🍜"],
+ ["Kerupuk 250 g","250 g",10000,"Minuman & Lainnya","🍘"]
+];
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const keranjang = new Map();
+let katAktif = "Semua";
+const kats = ["Semua", ...new Set(BARANG.map(b => b[3]))];
+const elKat = document.getElementById("kat"), elGrid = document.getElementById("grid");
+kats.forEach(k => {
+  const b = document.createElement("button");
+  b.textContent = k; if (k === "Semua") b.className = "on";
+  b.onclick = () => { katAktif = k; document.querySelectorAll(".kat button").forEach(x => x.classList.toggle("on", x.textContent === k)); gambar(); };
+  elKat.appendChild(b);
+});
+function gambar() {
+  const q = document.getElementById("q").value.toLowerCase();
+  elGrid.innerHTML = ""; let n = 0;
+  BARANG.forEach((b, i) => {
+    if (katAktif !== "Semua" && b[3] !== katAktif) return;
+    if (q && !b[0].toLowerCase().includes(q)) return;
+    n++;
+    const j = keranjang.get(i) || 0;
+    const d = document.createElement("div"); d.className = "card";
+    d.innerHTML = `<div class="emo">${b[4]}</div><h3>${b[0]}</h3><div class="sat">per ${b[1]}</div><div class="hrg">${rp(b[2])}</div>
+      <div class="qty"><button class="min" data-a="min" data-i="${i}">−</button><b>${j}</b><button data-a="plus" data-i="${i}">+</button></div>`;
+    elGrid.appendChild(d);
+  });
+  document.getElementById("kosong").style.display = n ? "none" : "block";
+  let tot = 0, jml = 0;
+  keranjang.forEach((j, i) => { tot += j * BARANG[i][2]; jml += j; });
+  document.getElementById("tot").textContent = rp(tot);
+  document.getElementById("jml").textContent = jml;
+  document.getElementById("co").disabled = !jml;
+}
+elGrid.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i, j = keranjang.get(i) || 0;
+  if (b.dataset.a === "plus") keranjang.set(i, j + 1);
+  else { j <= 1 ? keranjang.delete(i) : keranjang.set(i, j - 1); }
+  gambar();
+});
+document.getElementById("q").addEventListener("input", gambar);
+document.getElementById("co").onclick = () => {
+  let tot = 0; const baris = [`Halo ${TOKO.nama}, saya mau pesan:`];
+  keranjang.forEach((j, i) => { const b = BARANG[i]; baris.push(`• ${b[0]} x${j} = ${rp(j * b[2])}`); tot += j * b[2]; });
+  baris.push(`Total: ${rp(tot)}`, "Terima kasih 🙏");
+  window.open("https://wa.me/" + TOKO.wa + "?text=" + encodeURIComponent(baris.join("\n")), "_blank");
+};
+gambar();
+</script>
+</body></html>
