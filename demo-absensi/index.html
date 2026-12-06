@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absensi Sekolah — Demo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e7a5f">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#eef6f3;color:#17352c;padding-bottom:96px}
+header{background:linear-gradient(135deg,#0e7a5f,#0a5c47);color:#fff;padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+header h1{font-size:1.35rem;letter-spacing:.5px}
+header p{font-size:.82rem;opacity:.9;margin-top:2px}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(10,60,45,.08);margin-bottom:12px}
+.card h3{font-size:.95rem;margin-bottom:10px;color:#0a5c47}
+label{font-size:.8rem;color:#4a6a5f;display:block;margin-bottom:4px}
+input[type=date],input[type=month],input[type=text]{width:100%;padding:10px;border:1.5px solid #cfe3db;border-radius:10px;font-size:.95rem;background:#fbfefd}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:11px 4px;border:none;border-radius:11px;background:#dcebe4;color:#0a5c47;font-weight:700;font-size:.86rem;cursor:pointer}
+.tabs button.on{background:#0e7a5f;color:#fff}
+.grup{display:flex;gap:8px;margin-bottom:12px}
+.grup button{flex:1;padding:12px;border-radius:12px;border:2px solid #0e7a5f;background:#fff;color:#0a5c47;font-weight:800;font-size:.95rem;cursor:pointer}
+.grup button.on{background:#0e7a5f;color:#fff}
+.row{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #eef3f0}
+.row:last-child{border-bottom:none}
+.no{width:26px;height:26px;flex:none;border-radius:50%;background:#e3f0ea;color:#0a5c47;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.nm{flex:1;font-size:.92rem;font-weight:600}
+.st{display:flex;gap:4px}
+.st button{width:34px;height:34px;border-radius:9px;border:1.5px solid #d5e5dd;background:#fff;font-weight:800;font-size:.82rem;cursor:pointer;color:#5b7a6e}
+.st button.h.on{background:#1d9e75;border-color:#1d9e75;color:#fff}
+.st button.s.on{background:#e8a13a;border-color:#e8a13a;color:#fff}
+.st button.i.on{background:#4a7dd4;border-color:#4a7dd4;color:#fff}
+.st button.a.on{background:#d9534f;border-color:#d9534f;color:#fff}
+.btn{width:100%;padding:12px;border:none;border-radius:11px;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:8px}
+.btn-main{background:#0e7a5f;color:#fff}
+.btn-ghost{background:#e3f0ea;color:#0a5c47}
+.btn-wa{background:#25d366;color:#06300f}
+.sum{display:flex;gap:6px;text-align:center}
+.sum div{flex:1;background:#f2f8f5;border-radius:10px;padding:8px 2px}
+.sum b{display:block;font-size:1.1rem}
+.sum span{font-size:.68rem;color:#4a6a5f}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{padding:7px 5px;border-bottom:1px solid #eef3f0;text-align:center}
+th{background:#f2f8f5;color:#0a5c47}
+td.nm2,th.nm2{text-align:left}
+.del{background:#fdeceb;color:#c0392b;border:none;border-radius:8px;padding:5px 9px;font-size:.75rem;font-weight:700;cursor:pointer}
+.note{font-size:.75rem;color:#7a948a;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>📋 ABSENSI SEKOLAH</h1>
+<p>SDN Contoh 01 — Demo Siswa &amp; Guru</p>
+</header>
+<div class="wrap">
+<div class="grup">
+<button id="grupSiswa" class="on" onclick="gantiGrup('siswa')">👧 Siswa</button>
+<button id="grupGuru" onclick="gantiGrup('guru')">👩‍🏫 Guru</button>
+</div>
+<div class="tabs">
+<button id="tabAbsen" class="on" onclick="gantiTab('absen')">✍️ Absen</button>
+<button id="tabRekap" onclick="gantiTab('rekap')">📊 Rekap</button>
+<button id="tabData" onclick="gantiTab('data')">📝 Data</button>
+</div>
+
+<div id="viewAbsen">
+<div class="card">
+<label>Tanggal absensi</label>
+<input type="date" id="tgl" onchange="muatAbsen()">
+<div class="sum" style="margin-top:12px">
+<div><b id="cH" style="color:#1d9e75">0</b><span>Hadir</span></div>
+<div><b id="cS" style="color:#e8a13a">0</b><span>Sakit</span></div>
+<div><b id="cI" style="color:#4a7dd4">0</b><span>Izin</span></div>
+<div><b id="cA" style="color:#d9534f">0</b><span>Alpa</span></div>
+<div><b id="cB">0</b><span>Belum</span></div>
+</div>
+<button class="btn btn-ghost" onclick="semuaHadir()">✅ Tandai Semua Hadir</button>
+</div>
+<div class="card">
+<h3 id="judulList">Daftar Siswa — Kelas 5A</h3>
+<div id="listAbsen"></div>
+</div>
+<button class="btn btn-wa" onclick="kirimWA()">📲 Kirim Rekap Hari Ini ke WhatsApp</button>
+<p class="note">Absensi tersimpan otomatis di HP ini per tanggal.</p>
+</div>
+
+<div id="viewRekap" style="display:none">
+<div class="card">
+<label>Pilih bulan</label>
+<input type="month" id="bln" onchange="muatRekap()">
+<div style="overflow-x:auto;margin-top:10px">
+<table>
+<thead><tr><th class="nm2">Nama</th><th>H</th><th>S</th><th>I</th><th>A</th></tr></thead>
+<tbody id="listRekap"></tbody>
+</table>
+</div>
+<p class="note">H = Hadir · S = Sakit · I = Izin · A = Alpa</p>
+</div>
+</div>
+
+<div id="viewData" style="display:none">
+<div class="card">
+<h3 id="judulTambah">Tambah Siswa</h3>
+<input type="text" id="namaBaru" placeholder="Ketik nama…">
+<button class="btn btn-main" onclick="tambahNama()">➕ Tambah</button>
+</div>
+<div class="card">
+<h3 id="judulData">Daftar Siswa (<span id="jml">0</span>)</h3>
+<div id="listData"></div>
+<p class="note">Nama-nama di demo ini contoh karangan. Nanti tinggal diganti data asli sekolah.</p>
+</div>
+</div>
+</div>
+
+<script>
+var AWAL={
+siswa:["Ahmad Rizky Pratama","Aisyah Nur Ramadhani","Budi Santoso","Citra Dewi Lestari","Dimas Aditya Putra","Eka Putri Maharani","Fajar Ramadhan","Fitri Handayani","Galih Permana","Hana Kusuma Wardani","Ilham Saputra","Joko Prasetyo","Kartika Sari","Lukman Hakim","Maya Anggraini","Nanda Puspita Sari","Putra Mahesa","Rina Marlina","Siti Nurhaliza","Yoga Firmansyah"],
+guru:["Dra. Hj. Aminah, M.Pd.","Budi Hartono, S.Pd.","Siti Rahayu, S.Pd.","Agus Wijaya, S.Pd.","Dewi Anggraini, S.Pd.","Rina Susanti, S.Pd.","Joko Santoso, S.Pd.","Fitri Rahmawati, S.Pd.","Andi Kurniawan, S.Pd.","Sri Wahyuni, S.Pd."]};
+var LABEL={siswa:'Siswa — Kelas 5A',guru:'Guru & Staf'};
+var grup='siswa',tab='absen';
+function ambil(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function simpan(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function daftar(){return ambil('abs_list_'+grup,AWAL[grup].slice())}
+function dataAbsen(){return ambil('abs_data_'+grup,{})}
+function hariIni(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function gantiGrup(g){grup=g;
+document.getElementById('grupSiswa').classList.toggle('on',g=='siswa');
+document.getElementById('grupGuru').classList.toggle('on',g=='guru');
+document.getElementById('judulList').textContent='Daftar '+LABEL[g];
+document.getElementById('judulTambah').textContent=g=='siswa'?'Tambah Siswa':'Tambah Guru';
+document.getElementById('judulData').innerHTML=(g=='siswa'?'Daftar Siswa':'Daftar Guru')+' (<span id="jml">0</span>)';
+muatAbsen();muatRekap();muatData();}
+function gantiTab(t){tab=t;
+['Absen','Rekap','Data'].forEach(function(x){document.getElementById('tab'+x).classList.remove('on')});
+document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('on');
+document.getElementById('viewAbsen').style.display=t=='absen'?'':'none';
+document.getElementById('viewRekap').style.display=t=='rekap'?'':'none';
+document.getElementById('viewData').style.display=t=='data'?'':'none';
+if(t=='rekap')muatRekap(); if(t=='data')muatData();}
+function tglPilih(){return document.getElementById('tgl').value||hariIni()}
+function muatAbsen(){
+var t=tglPilih(),data=dataAbsen()[t]||{},list=daftar(),h='';
+list.forEach(function(n,i){
+var v=data[n]||'';
+h+='<div class="row"><div class="no">'+(i+1)+'</div><div class="nm">'+n+'</div><div class="st">'
++['H','S','I','A'].map(function(s){return '<button class="'+s.toLowerCase()+(v==s?' on':'')+'" onclick="setAbsen('+i+',\''+s+'\')">'+s+'</button>'}).join('')
++'</div></div>';});
+document.getElementById('listAbsen').innerHTML=h||'<p class="note">Belum ada data.</p>';
+var c={H:0,S:0,I:0,A:0,B:0};
+list.forEach(function(n){var v=data[n];if(v&&c[v]!=null)c[v]++;else c.B++});
+document.getElementById('cH').textContent=c.H;
+document.getElementById('cS').textContent=c.S;
+document.getElementById('cI').textContent=c.I;
+document.getElementById('cA').textContent=c.A;
+document.getElementById('cB').textContent=c.B;}
+function setAbsen(i,s){
+var t=tglPilih(),all=dataAbsen(),list=daftar(),n=list[i];
+if(!all[t])all[t]={};
+if(all[t][n]==s)delete all[t][n]; else all[t][n]=s;
+simpan('abs_data_'+grup,all); muatAbsen();}
+function semuaHadir(){
+var t=tglPilih(),all=dataAbsen();
+if(!all[t])all[t]={};
+daftar().forEach(function(n){all[t][n]='H'});
+simpan('abs_data_'+grup,all); muatAbsen();}
+function kirimWA(){
+var t=tglPilih(),data=dataAbsen()[t]||{},list=daftar();
+var c={H:0,S:0,I:0,A:0},detail=[];
+list.forEach(function(n){var v=data[n];if(v){c[v]++;if(v!='H')detail.push('- '+n+': '+(v=='S'?'Sakit':v=='I'?'Izin':'Alpa'))}});
+var teks='*Rekap Absensi '+(grup=='siswa'?'Siswa Kelas 5A':'Guru & Staf')+'*\nTanggal: '+t+'\n\nHadir: '+c.H+'\nSakit: '+c.S+'\nIzin: '+c.I+'\nAlpa: '+c.A+'\nTotal: '+list.length+(detail.length?'\n\nTidak hadir:\n'+detail.join('\n'):'\n\nSemua hadir ✅');
+window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank');}
+function muatRekap(){
+var b=document.getElementById('bln').value; if(!b)return;
+var all=dataAbsen(),tot={};
+daftar().forEach(function(n){tot[n]={H:0,S:0,I:0,A:0}});
+Object.keys(all).forEach(function(t){
+if(t.indexOf(b)==0){var d=all[t];Object.keys(d).forEach(function(n){if(tot[n]&&tot[n][d[n]]!=null)tot[n][d[n]]++})}});
+document.getElementById('listRekap').innerHTML=daftar().map(function(n){
+var x=tot[n];return '<tr><td class="nm2">'+n+'</td><td>'+x.H+'</td><td>'+x.S+'</td><td>'+x.I+'</td><td>'+x.A+'</td></tr>'}).join('');}
+function muatData(){
+var list=daftar(),j=document.getElementById('jml'); if(j)j.textContent=list.length;
+document.getElementById('listData').innerHTML=list.map(function(n,i){
+return '<div class="row"><div class="no">'+(i+1)+'</div><div class="nm">'+n+'</div><button class="del" onclick="hapusNama('+i+')">Hapus</button></div>'}).join('');}
+function tambahNama(){
+var v=document.getElementById('namaBaru').value.trim(); if(!v)return;
+var list=daftar(); list.push(v); simpan('abs_list_'+grup,list);
+document.getElementById('namaBaru').value=''; muatData(); muatAbsen();}
+function hapusNama(i){var list=daftar(); list.splice(i,1); simpan('abs_list_'+grup,list); muatData(); muatAbsen();}
+document.getElementById('tgl').value=hariIni();
+var d=new Date();
+document.getElementById('bln').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+muatAbsen();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
