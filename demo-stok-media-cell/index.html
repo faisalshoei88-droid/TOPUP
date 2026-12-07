@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#084c38" />
+    <title>Stok Barang — MEDIA CELL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f2f5f2;
+        --surface: #ffffff;
+        --surface-2: #e9efea;
+        --ink: #13211a;
+        --muted: #5d7166;
+        --line: #d8e0d9;
+        --brand: #0b6b4f;
+        --brand-strong: #084c38;
+        --brand-soft: #e2f2ea;
+        --on-brand: #ffffff;
+        --warn-bg: #fdf0d5;
+        --warn-ink: #8a5a00;
+        --danger-bg: #fbe3e0;
+        --danger-ink: #a02c1e;
+        --danger: #b3372a;
+        --shadow: 0 1px 2px rgba(10, 40, 28, .06), 0 6px 18px rgba(10, 40, 28, .06);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b130f;
+          --surface: #14211a;
+          --surface-2: #1b2c23;
+          --ink: #e9f1ec;
+          --muted: #9db3a6;
+          --line: #2a3d33;
+          --brand: #2fbf8f;
+          --brand-strong: #7fe0bd;
+          --brand-soft: #173528;
+          --on-brand: #06231a;
+          --warn-bg: #3a2c10;
+          --warn-ink: #f2c96b;
+          --danger-bg: #3d1d18;
+          --danger-ink: #f0957f;
+          --danger: #e06a55;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.45;
+      }
+      button, input, select { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px 56px; }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--brand-strong);
+        color: #fff;
+        margin: 0 -16px;
+        padding: 22px 16px 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        header { background: #0e2a20; }
+      }
+      .header-in { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+      .logo {
+        flex: 0 0 auto; width: 52px; height: 52px; border-radius: 13px;
+        background: #0b6b4f; display: grid; place-items: center;
+        border: 1px solid rgba(255,255,255,.25);
+      }
+      .logo svg { width: 30px; height: 30px; }
+      .brand-name { font-size: 1.55rem; font-weight: 800; letter-spacing: .06em; line-height: 1.1; }
+      .brand-sub { font-size: .92rem; opacity: .85; font-weight: 500; }
+      .demo-chip {
+        margin-left: auto; flex: 0 0 auto;
+        background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+        color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+        padding: 7px 12px; border-radius: 999px; text-transform: uppercase;
+      }
+
+      /* ---------- Stats ---------- */
+      .stats {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+        margin-top: 20px;
+      }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px 16px; box-shadow: var(--shadow);
+      }
+      .stat .num { font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+      .stat .lbl { font-size: .8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+      .stat.alert .num { color: var(--danger); }
+      @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+      .demo-note { color: var(--muted); font-size: .85rem; margin: 12px 2px 0; }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; align-items: stretch;
+      }
+      .search {
+        flex: 1 1 240px; display: flex; align-items: center; gap: 8px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 0 14px; min-height: 48px;
+      }
+      .search svg { flex: 0 0 auto; opacity: .55; }
+      .search input { border: 0; outline: 0; background: transparent; width: 100%; min-height: 46px; }
+      .btn {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 12px; padding: 10px 18px; min-height: 48px;
+        font-weight: 700; display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+      .btn-primary:hover { filter: brightness(1.06); }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 8px 14px; min-height: 40px; font-weight: 600; font-size: .9rem;
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .chip .cnt { font-size: .78rem; color: var(--muted); font-weight: 700; }
+      .chip.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+      .chip.active .cnt { color: inherit; opacity: .8; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+
+      /* ---------- Form ---------- */
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px; margin-top: 20px;
+      }
+      .panel h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; }
+      .panel .hint { margin: 0 0 14px; color: var(--muted); font-size: .88rem; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .form-grid .full { grid-column: 1 / -1; }
+      @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+      label.field { display: block; }
+      label.field span { display: block; font-size: .83rem; font-weight: 700; margin-bottom: 6px; }
+      label.field span i { color: var(--danger); font-style: normal; }
+      .field input, .field select {
+        width: 100%; min-height: 46px; padding: 10px 12px;
+        border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+        outline: none;
+      }
+      .field input:focus, .field select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+      .form-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+      .hidden { display: none !important; }
+
+      /* ---------- Item grid ---------- */
+      .grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 14px; margin-top: 20px;
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .card-top { display: flex; align-items: flex-start; gap: 10px; }
+      .badge {
+        font-size: .74rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+        background: var(--brand-soft); color: var(--brand-strong);
+        padding: 5px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+        white-space: nowrap;
+      }
+      .status { margin-left: auto; font-size: .76rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+      .status.low { background: var(--warn-bg); color: var(--warn-ink); }
+      .status.out { background: var(--danger-bg); color: var(--danger-ink); }
+      .card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+      .for { color: var(--muted); font-size: .87rem; margin-top: -6px; }
+      .prices { display: flex; gap: 18px; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); padding: 9px 0; }
+      .prices div { display: flex; flex-direction: column; }
+      .prices .pl { font-size: .74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+      .prices .pv { font-weight: 800; font-size: .98rem; }
+      .prices .pv.sell { color: var(--brand-strong); }
+      .stock-row { display: flex; align-items: center; gap: 10px; margin-top: auto; }
+      .stock-row .sl { font-size: .83rem; font-weight: 700; color: var(--muted); }
+      .stepper { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .step-btn {
+        width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--line);
+        background: var(--surface-2); font-size: 1.25rem; font-weight: 800; line-height: 1;
+        display: grid; place-items: center;
+      }
+      .step-btn:disabled { opacity: .35; cursor: not-allowed; }
+      .step-btn.plus { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+      .stock-num { min-width: 52px; text-align: center; font-size: 1.3rem; font-weight: 800; }
+      .stock-num small { display: block; font-size: .68rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+      .card-actions { display: flex; gap: 8px; }
+      .mini-btn {
+        flex: 1; min-height: 40px; border-radius: 10px; border: 1px solid var(--line);
+        background: transparent; font-weight: 700; font-size: .88rem; padding: 8px 10px;
+      }
+      .mini-btn.danger { color: var(--danger); border-color: var(--danger); }
+      .mini-btn.confirm { background: var(--danger); border-color: var(--danger); color: #fff; flex: 2; }
+
+      .empty {
+        margin-top: 20px; text-align: center; padding: 44px 20px;
+        background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius);
+        color: var(--muted);
+      }
+      .empty strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
+
+      footer { margin-top: 34px; color: var(--muted); font-size: .82rem; text-align: center; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 12px;
+        font-weight: 600; font-size: .92rem; opacity: 0; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease; z-index: 50; max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        .toast { transition: none; }
+        .btn:active { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="header-in">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2.5" width="10" height="19" rx="2.2"/>
+              <line x1="10.5" y1="18.6" x2="13.5" y2="18.6"/>
+              <path d="M10 6.2h4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">MEDIA CELL</div>
+            <div class="brand-sub">Stok Barang &amp; Sparepart HP</div>
+          </div>
+          <div class="demo-chip">Demo</div>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Ringkasan stok">
+        <div class="stat"><div class="num" id="stJenis">0</div><div class="lbl">Jenis Barang</div></div>
+        <div class="stat"><div class="num" id="stUnit">0</div><div class="lbl">Total Unit</div></div>
+        <div class="stat"><div class="num" id="stNilai">Rp0</div><div class="lbl">Nilai Stok (Modal)</div></div>
+        <div class="stat alert"><div class="num" id="stMenipis">0</div><div class="lbl">Stok Menipis / Habis</div></div>
+      </section>
+      <p class="demo-note">Ini versi demo — nama barang, jumlah stok, dan harga di bawah masih contoh. Daftar barang dan harga asli menyusul.</p>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari barang… cth: LCD Samsung, baterai, anti gores" aria-label="Cari barang" />
+        </div>
+        <button class="btn btn-primary" id="toggleFormBtn" type="button">+ Tambah Barang</button>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+
+      <section class="panel hidden" id="formPanel" aria-label="Formulir barang">
+        <h2 id="formTitle">Tambah Barang</h2>
+        <p class="hint">Isi data barangnya. Yang bertanda <i style="color:var(--danger)">*</i> wajib diisi.</p>
+        <form id="itemForm" novalidate>
+          <div class="form-grid">
+            <label class="field full"><span>Nama Barang <i>*</i></span>
+              <input id="fNama" type="text" placeholder="cth: LCD Samsung Galaxy A15" autocomplete="off" />
+            </label>
+            <label class="field"><span>Kategori <i>*</i></span>
+              <select id="fKategori"></select>
+            </label>
+            <label class="field"><span>Untuk HP</span>
+              <input id="fUntuk" type="text" placeholder="cth: Samsung Galaxy A15" autocomplete="off" />
+            </label>
+            <label class="field"><span>Jumlah Stok <i>*</i></span>
+              <input id="fStok" type="number" min="0" step="1" inputmode="numeric" placeholder="0" />
+            </label>
+            <label class="field"><span>Batas Stok Menipis</span>
+              <input id="fBatas" type="number" min="0" step="1" inputmode="numeric" placeholder="3" />
+            </label>
+            <label class="field"><span>Harga Beli (Rp)</span>
+              <input id="fBeli" type="number" min="0" step="500" inputmode="numeric" placeholder="0" />
+            </label>
+            <label class="field"><span>Harga Jual (Rp)</span>
+              <input id="fJual" type="number" min="0" step="500" inputmode="numeric" placeholder="0" />
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submitBtn">Simpan Barang</button>
+            <button class="btn" type="button" id="cancelBtn">Batal</button>
+          </div>
+        </form>
+      </section>
+
+      <main>
+        <div class="grid" id="grid"></div>
+        <div class="empty hidden" id="emptyState">
+          <strong>Tidak ada barang yang cocok</strong>
+          Coba kata kunci atau kategori lain — atau tambah barang baru lewat tombol “+ Tambah Barang”.
+        </div>
+      </main>
+
+      <footer>MEDIA CELL — Stok Barang · Data tersimpan otomatis di HP ini.</footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      var CATEGORIES = [
+        { id: "lcd",       label: "LCD",            color: "#0b6b4f" },
+        { id: "antigores", label: "Anti Gores",     color: "#2563eb" },
+        { id: "baterai",   label: "Baterai",        color: "#d97706" },
+        { id: "charger",   label: "Charger & Kabel",color: "#7c3aed" },
+        { id: "casing",    label: "Casing",         color: "#db2777" },
+        { id: "lainnya",   label: "Lainnya",        color: "#64748b" }
+      ];
+      function catById(id) {
+        for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i];
+        return CATEGORIES[CATEGORIES.length - 1];
+      }
+
+      var seed = [
+        { nama: "LCD Samsung Galaxy A15",        kat: "lcd",       untuk: "Samsung Galaxy A15",   stok: 4,  batas: 3, beli: 385000, jual: 550000 },
+        { nama: "LCD Xiaomi Redmi Note 12",      kat: "lcd",       untuk: "Xiaomi Redmi Note 12", stok: 6,  batas: 3, beli: 340000, jual: 500000 },
+        { nama: "LCD Oppo A18",                  kat: "lcd",       untuk: "Oppo A18",             stok: 2,  batas: 3, beli: 310000, jual: 475000 },
+        { nama: "LCD Vivo Y17s",                 kat: "lcd",       untuk: "Vivo Y17s",            stok: 5,  batas: 3, beli: 295000, jual: 450000 },
+        { nama: "LCD iPhone 11",                 kat: "lcd",       untuk: "iPhone 11",            stok: 3,  batas: 3, beli: 650000, jual: 900000 },
+        { nama: "Anti Gores Tempered Glass A15", kat: "antigores", untuk: "Samsung Galaxy A15",   stok: 25, batas: 5, beli: 8000,   jual: 25000 },
+        { nama: "Anti Gores Tempered Glass Note 12", kat: "antigores", untuk: "Xiaomi Redmi Note 12", stok: 18, batas: 5, beli: 8000, jual: 25000 },
+        { nama: "Anti Gores Ceramic Matte",      kat: "antigores", untuk: "Universal",            stok: 0,  batas: 5, beli: 10000,  jual: 30000 },
+        { nama: "Anti Gores iPhone 13",          kat: "antigores", untuk: "iPhone 13",            stok: 12, batas: 5, beli: 12000,  jual: 35000 },
+        { nama: "Baterai Samsung Galaxy A15",    kat: "baterai",   untuk: "Samsung Galaxy A15",   stok: 7,  batas: 3, beli: 95000,  jual: 175000 },
+        { nama: "Baterai Xiaomi Redmi 9",        kat: "baterai",   untuk: "Xiaomi Redmi 9",       stok: 3,  batas: 3, beli: 85000,  jual: 160000 },
+        { nama: "Baterai Oppo A5s",              kat: "baterai",   untuk: "Oppo A5s",             stok: 9,  batas: 3, beli: 80000,  jual: 150000 },
+        { nama: "Baterai iPhone XR",             kat: "baterai",   untuk: "iPhone XR",            stok: 2,  batas: 3, beli: 210000, jual: 350000 },
+        { nama: "Charger Fast Charging 25W Type-C", kat: "charger", untuk: "Semua HP Type-C",     stok: 15, batas: 5, beli: 45000,  jual: 85000 },
+        { nama: "Kabel Data Type-C 3A",          kat: "charger",   untuk: "Semua HP Type-C",      stok: 30, batas: 5, beli: 12000,  jual: 30000 },
+        { nama: "Softcase Samsung Galaxy A15",   kat: "casing",    untuk: "Samsung Galaxy A15",   stok: 20, batas: 5, beli: 15000,  jual: 35000 },
+        { nama: "Headset Bluetooth TWS",         kat: "lainnya",   untuk: "Semua HP",             stok: 8,  batas: 3, beli: 55000,  jual: 110000 },
+        { nama: "Memori MicroSD 32GB",           kat: "lainnya",   untuk: "Semua HP",             stok: 11, batas: 3, beli: 48000,  jual: 85000 }
+      ];
+
+      var items = seed.map(function (s, i) {
+        return { id: i + 1, nama: s.nama, kat: s.kat, untuk: s.untuk, stok: s.stok, batas: s.batas, beli: s.beli, jual: s.jual };
+      });
+      var nextId = items.length + 1;
+      var STORAGE_KEY = "stok-media-cell-v1";
+      function saveItems() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: items, nextId: nextId })); } catch (e) {}
+      }
+      function loadItems() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          var data = JSON.parse(raw);
+          if (!data || !Array.isArray(data.items) || data.items.length === 0) return false;
+          var valid = [];
+          for (var i = 0; i < data.items.length; i++) {
+            var s = data.items[i];
+            if (!s || typeof s.nama !== "string" || !s.nama.trim() || typeof s.stok !== "number" || isNaN(s.stok)) continue;
+            valid.push({
+              id: (typeof s.id === "number" && !isNaN(s.id)) ? s.id : (i + 1),
+              nama: s.nama, kat: (typeof s.kat === "string" && s.kat) ? s.kat : "lainnya",
+              untuk: (typeof s.untuk === "string") ? s.untuk : "",
+              stok: Math.max(0, Math.floor(s.stok)),
+              batas: (typeof s.batas === "number" && !isNaN(s.batas)) ? Math.max(0, Math.floor(s.batas)) : 3,
+              beli: (typeof s.beli === "number" && !isNaN(s.beli)) ? Math.max(0, s.beli) : 0,
+              jual: (typeof s.jual === "number" && !isNaN(s.jual)) ? Math.max(0, s.jual) : 0
+            });
+          }
+          if (valid.length === 0) return false;
+          items = valid;
+          var maxId = 0;
+          valid.forEach(function (it) { if (it.id > maxId) maxId = it.id; });
+          nextId = (typeof data.nextId === "number" && !isNaN(data.nextId) && data.nextId > maxId)
+            ? data.nextId : maxId + 1;
+          return true;
+        } catch (e) { return false; }
+      }
+      if (!loadItems()) saveItems();
+      var activeCat = "semua";
+      var query = "";
+      var editingId = null;
+      var confirmDeleteId = null;
+
+      var grid = document.getElementById("grid");
+      var emptyState = document.getElementById("emptyState");
+      var chipsEl = document.getElementById("chips");
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+
+      var rp = new Intl.NumberFormat("id-ID");
+      function rupiah(n) { return "Rp" + rp.format(n || 0); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+      }
+
+      function renderStats() {
+        var unit = 0, nilai = 0, menipis = 0;
+        items.forEach(function (it) {
+          unit += it.stok;
+          nilai += it.stok * it.beli;
+          if (it.stok <= it.batas) menipis++;
+        });
+        document.getElementById("stJenis").textContent = items.length;
+        document.getElementById("stUnit").textContent = rp.format(unit);
+        document.getElementById("stNilai").textContent = rupiah(nilai);
+        document.getElementById("stMenipis").textContent = menipis;
+      }
+
+      function renderChips() {
+        var html = "";
+        var total = items.length;
+        html += '<button type="button" class="chip' + (activeCat === "semua" ? " active" : "") + '" data-cat="semua">Semua <span class="cnt">' + total + "</span></button>";
+        CATEGORIES.forEach(function (c) {
+          var n = items.filter(function (it) { return it.kat === c.id; }).length;
+          html += '<button type="button" class="chip' + (activeCat === c.id ? " active" : "") + '" data-cat="' + c.id + '">' +
+            '<span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) +
+            ' <span class="cnt">' + n + "</span></button>";
+        });
+        chipsEl.innerHTML = html;
+      }
+
+      function visibleItems() {
+        var q = query.trim().toLowerCase();
+        return items.filter(function (it) {
+          if (activeCat !== "semua" && it.kat !== activeCat) return false;
+          if (!q) return true;
+          return (it.nama + " " + it.untuk + " " + catById(it.kat).label).toLowerCase().indexOf(q) !== -1;
+        });
+      }
+
+      function renderList() {
+        var list = visibleItems();
+        var html = "";
+        list.forEach(function (it) {
+          var c = catById(it.kat);
+          var status = "";
+          if (it.stok === 0) status = '<span class="status out">Habis</span>';
+          else if (it.stok <= it.batas) status = '<span class="status low">Menipis</span>';
+          var confirming = confirmDeleteId === it.id;
+          html += '<article class="card">' +
+            '<div class="card-top"><span class="badge"><span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) + "</span>" + status + "</div>" +
+            "<h3>" + esc(it.nama) + "</h3>" +
+            (it.untuk ? '<div class="for">Untuk: ' + esc(it.untuk) + "</div>" : "") +
+            '<div class="prices">' +
+              '<div><span class="pl">Harga Beli</span><span class="pv">' + rupiah(it.beli) + "</span></div>" +
+              '<div><span class="pl">Harga Jual</span><span class="pv sell">' + rupiah(it.jual) + "</span></div>" +
+            "</div>" +
+            '<div class="stock-row"><span class="sl">Stok</span>' +
+              '<div class="stepper">' +
+                '<button type="button" class="step-btn" data-act="minus" data-id="' + it.id + '"' + (it.stok === 0 ? " disabled" : "") + ' aria-label="Kurangi stok ' + esc(it.nama) + '">−</button>' +
+                '<div class="stock-num">' + it.stok + "<small>unit</small></div>" +
+                '<button type="button" class="step-btn plus" data-act="plus" data-id="' + it.id + '" aria-label="Tambah stok ' + esc(it.nama) + '">+</button>' +
+              "</div>" +
+            "</div>" +
+            '<div class="card-actions">' +
+              (confirming
+                ? '<button type="button" class="mini-btn confirm" data-act="del-yes" data-id="' + it.id + '">Yakin hapus?</button>' +
+                  '<button type="button" class="mini-btn" data-act="del-no">Batal</button>'
+                : '<button type="button" class="mini-btn" data-act="edit" data-id="' + it.id + '">Ubah</button>' +
+                  '<button type="button" class="mini-btn danger" data-act="del" data-id="' + it.id + '">Hapus</button>') +
+            "</div>" +
+          "</article>";
+        });
+        grid.innerHTML = html;
+        emptyState.classList.toggle("hidden", list.length > 0);
+        grid.classList.toggle("hidden", list.length === 0);
+      }
+
+      function renderAll() { saveItems(); renderStats(); renderChips(); renderList(); }
+
+      /* ---------- Filter & cari ---------- */
+      chipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        activeCat = btn.getAttribute("data-cat");
+        confirmDeleteId = null;
+        renderChips(); renderList();
+      });
+      document.getElementById("searchInput").addEventListener("input", function (e) {
+        query = e.target.value;
+        renderList();
+      });
+
+      /* ---------- Aksi kartu ---------- */
+      grid.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        var act = btn.getAttribute("data-act");
+        var id = parseInt(btn.getAttribute("data-id"), 10);
+        var it = null;
+        for (var i = 0; i < items.length; i++) if (items[i].id === id) it = items[i];
+
+        if (act === "plus" && it) { it.stok++; confirmDeleteId = null; renderAll(); }
+        else if (act === "minus" && it) { if (it.stok > 0) it.stok--; confirmDeleteId = null; renderAll(); }
+        else if (act === "del") { confirmDeleteId = id; renderList(); }
+        else if (act === "del-no") { confirmDeleteId = null; renderList(); }
+        else if (act === "del-yes") {
+          items = items.filter(function (x) { return x.id !== id; });
+          confirmDeleteId = null;
+          if (editingId === id) closeForm();
+          renderAll();
+          toast("Barang dihapus.");
+        }
+        else if (act === "edit" && it) { openForm(it); }
+      });
+
+      /* ---------- Formulir ---------- */
+      var formPanel = document.getElementById("formPanel");
+      var form = document.getElementById("itemForm");
+      var fKategori = document.getElementById("fKategori");
+      fKategori.innerHTML = CATEGORIES.map(function (c) {
+        return '<option value="' + c.id + '">' + esc(c.label) + "</option>";
+      }).join("");
+
+      function openForm(it) {
+        editingId = it ? it.id : null;
+        document.getElementById("formTitle").textContent = it ? "Ubah Barang" : "Tambah Barang";
+        document.getElementById("submitBtn").textContent = it ? "Simpan Perubahan" : "Simpan Barang";
+        document.getElementById("fNama").value = it ? it.nama : "";
+        fKategori.value = it ? it.kat : (activeCat !== "semua" ? activeCat : "lcd");
+        document.getElementById("fUntuk").value = it ? it.untuk : "";
+        document.getElementById("fStok").value = it ? it.stok : "";
+        document.getElementById("fBatas").value = it ? it.batas : 3;
+        document.getElementById("fBeli").value = it ? it.beli : "";
+        document.getElementById("fJual").value = it ? it.jual : "";
+        formPanel.classList.remove("hidden");
+        formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("fNama").focus({ preventScroll: true });
+      }
+      function closeForm() {
+        editingId = null;
+        formPanel.classList.add("hidden");
+        form.reset();
+      }
+      document.getElementById("toggleFormBtn").addEventListener("click", function () {
+        if (formPanel.classList.contains("hidden")) openForm(null);
+        else closeForm();
+      });
+      document.getElementById("cancelBtn").addEventListener("click", closeForm);
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nama = document.getElementById("fNama").value.trim();
+        var stokRaw = document.getElementById("fStok").value;
+        if (!nama) { toast("Nama barang wajib diisi."); document.getElementById("fNama").focus(); return; }
+        if (stokRaw === "" || isNaN(parseInt(stokRaw, 10)) || parseInt(stokRaw, 10) < 0) {
+          toast("Jumlah stok wajib diisi (0 atau lebih)."); document.getElementById("fStok").focus(); return;
+        }
+        var data = {
+          nama: nama,
+          kat: fKategori.value,
+          untuk: document.getElementById("fUntuk").value.trim(),
+          stok: parseInt(stokRaw, 10),
+          batas: Math.max(0, parseInt(document.getElementById("fBatas").value, 10) || 0),
+          beli: Math.max(0, parseInt(document.getElementById("fBeli").value, 10) || 0),
+          jual: Math.max(0, parseInt(document.getElementById("fJual").value, 10) || 0)
+        };
+        if (editingId) {
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].id === editingId) { for (var k in data) items[i][k] = data[k]; }
+          }
+          toast("Barang diperbarui.");
+        } else {
+          data.id = nextId++;
+          items.unshift(data);
+          toast("Barang ditambahkan.");
+        }
+        closeForm();
+        renderAll();
+      });
+
+      renderAll();
+    </script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
