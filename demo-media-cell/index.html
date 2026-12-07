@@ -256,6 +256,15 @@
       }
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+      /* ---------- Pembayaran ---------- */
+      .pay h2 { font-size: 1.15rem; margin: 0 0 4px; }
+      .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .pay-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+      .pay-item h3 { margin: 0 0 8px; font-size: .95rem; }
+      .pay-acct { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: .04em; word-break: break-all; }
+      .pay-name { margin: 2px 0 10px; color: var(--muted); font-size: .9rem; }
+      .pay-cash { margin: 0; font-size: .95rem; }
+
       @media (max-width: 560px) {
         .stats { grid-template-columns: repeat(2, 1fr); }
         .form-grid { grid-template-columns: 1fr; }
@@ -333,6 +342,13 @@
             <label class="f"><span>Estimasi Biaya (Rp)</span>
               <input id="fCost" class="field-input" type="number" min="0" step="1000" inputmode="numeric" placeholder="cth: 350000" />
             </label>
+            <label class="f"><span>Cara Bayar</span>
+              <select id="fPay" class="field-input">
+                <option value="">— Pilih —</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </label>
             <label class="f"><span>Status</span>
               <select id="fStatus" class="field-input">
                 <option value="diterima">Diterima</option>
@@ -363,6 +379,24 @@
         <strong>Tidak ada yang cocok</strong>
         Coba kata kunci atau saringan status yang lain.
       </div>
+
+      <!-- Info pembayaran -->
+      <section class="panel pay" aria-label="Info pembayaran">
+        <h2>Pembayaran</h2>
+        <p class="hint">Pelanggan bisa bayar dengan transfer bank atau tunai di konter.</p>
+        <div class="pay-grid">
+          <div class="pay-item">
+            <h3>Transfer BCA</h3>
+            <p class="pay-acct">8890477314</p>
+            <p class="pay-name">a.n. Yulius</p>
+            <button id="btnCopyBca" class="btn small" type="button">Salin Nomor Rekening</button>
+          </div>
+          <div class="pay-item">
+            <h3>Cash</h3>
+            <p class="pay-cash">Cash — bayar tunai di konter.</p>
+          </div>
+        </div>
+      </section>
 
       <!-- Cadangan data -->
       <section class="panel backup">
@@ -494,6 +528,7 @@
             "Masuk: " + fmtDate(job.dateIn),
             job.dateEst ? "Estimasi selesai: " + fmtDate(job.dateEst) : "",
             job.cost ? "Estimasi biaya: " + fmtRupiah(job.cost) : "",
+            job.pay ? "Cara bayar: " + job.pay : "",
             "Status: " + STATUSES[job.status].label
           ];
           return lines.filter(function (l) { return l !== ""; }).join("\n");
@@ -534,6 +569,7 @@
           html += "<div><dt>Masuk: </dt><dd>" + fmtDate(job.dateIn) + "</dd></div>";
           html += "<div><dt>Estimasi selesai: </dt><dd>" + fmtDate(job.dateEst) + "</dd></div>";
           html += "<div><dt>Estimasi biaya: </dt><dd>" + fmtRupiah(job.cost) + "</dd></div>";
+          html += "<div><dt>Cara bayar: </dt><dd>" + esc(job.pay || "—") + "</dd></div>";
           html += "</dl>";
           if (overdue) html += '<p class="late-note">Sudah lewat estimasi selesai (' + fmtDate(job.dateEst) + ")</p>";
           if (job.notes) html += '<p class="job-notes">' + esc(job.notes) + "</p>";
@@ -590,6 +626,7 @@
             $("fOwner").value = job.owner;
             $("fWa").value = job.wa;
             $("fCost").value = job.cost === null || job.cost === "" ? "" : job.cost;
+            $("fPay").value = job.pay || "";
             $("fStatus").value = job.status;
             $("fNotes").value = job.notes || "";
           }
@@ -638,6 +675,7 @@
             owner: owner,
             wa: wa,
             cost: costRaw === "" ? null : Number(costRaw),
+            pay: $("fPay").value,
             status: $("fStatus").value,
             notes: $("fNotes").value.trim()
           };
@@ -728,6 +766,15 @@
           });
         });
 
+        /* ---------- salin nomor rekening BCA ---------- */
+        $("btnCopyBca").addEventListener("click", function () {
+          var num = "8890477314";
+          function done() { toast("Nomor rekening disalin \u2713"); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(num).then(done, function () { fallbackCopy(num); done(); });
+          } else { fallbackCopy(num); done(); }
+        });
+
         /* ---------- backup: export / import ---------- */
         $("btnExport").addEventListener("click", function () {
           if (!jobs.length) { toast("Belum ada data untuk dicadangkan"); return; }
@@ -763,6 +810,7 @@
                   dateIn: j.dateIn || todayISO(), dateEst: j.dateEst || "",
                   owner: String(j.owner), wa: String(j.wa),
                   cost: (j.cost === null || j.cost === undefined || j.cost === "") ? null : Number(j.cost),
+                  pay: (j.pay === "Transfer" || j.pay === "Cash") ? j.pay : "",
                   status: j.status, notes: String(j.notes || ""),
                   createdAt: Number(j.createdAt) || Date.now()
                 };
