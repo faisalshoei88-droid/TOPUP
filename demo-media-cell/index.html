@@ -391,6 +391,21 @@
         var SHOP = "MEDIA CELL";
 
         var jobs = [];
+        var LS_KEY = "media-cell-jobs-v1";
+        function saveJobs() {
+          try { localStorage.setItem(LS_KEY, JSON.stringify(jobs)); } catch (e) { /* penyimpanan tidak tersedia */ }
+        }
+        function loadJobs() {
+          try {
+            var saved = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+            if (Array.isArray(saved)) {
+              jobs = saved.filter(function (j) {
+                return j && j.brand && j.damage && j.owner && j.wa && STATUSES[j.status];
+              });
+            }
+          } catch (e) { jobs = []; }
+        }
+        loadJobs();
         var filter = "semua";
         var query = "";
         var deleteArm = {}; // id -> true while the confirm state is showing
@@ -544,6 +559,7 @@
         }
 
         function render() {
+          saveJobs();
           renderStats();
           var visible = jobs.filter(matches);
           // Active jobs first (newest entry first), picked-up jobs last.
