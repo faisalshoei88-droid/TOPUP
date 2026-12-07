@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b3d31" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MEDIA CELL" />
+    <link rel="icon" href="data:image/png;base64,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" type="image/png" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+    <link rel="manifest" href="./manifest.json" />
+    <title>MEDIA CELL</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #eef3f1;
+        --surface: #ffffff;
+        --surface-2: #f4f8f6;
+        --ink: #14201c;
+        --muted: #5c6d67;
+        --line: #d7e0dc;
+        --brand: #0b6e56;
+        --brand-deep: #0b3d31;
+        --brand-ink: #ffffff;
+        --amber: #b97a08;
+        --amber-bg: #fdf3dd;
+        --red: #b3261e;
+        --red-bg: #fdecea;
+        --green: #177245;
+        --green-bg: #e6f4ec;
+        --blue: #1d5fae;
+        --blue-bg: #e8f1fb;
+        --gray-bg: #eceff0;
+        --shadow: 0 1px 2px rgba(11, 61, 49, .08), 0 4px 14px rgba(11, 61, 49, .06);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0d1512;
+          --surface: #16211d;
+          --surface-2: #1b2924;
+          --ink: #e9f2ee;
+          --muted: #9db3ab;
+          --line: #2b3d36;
+          --brand: #2fae8c;
+          --brand-deep: #0b3d31;
+          --amber: #f0b84e;
+          --amber-bg: #3a2f14;
+          --red: #ff8a80;
+          --red-bg: #3d1d1a;
+          --green: #6fce9c;
+          --green-bg: #143527;
+          --blue: #82b6f0;
+          --blue-bg: #16283d;
+          --gray-bg: #242e2a;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.45;
+      }
+      button, [role="button"], select, summary,
+      input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font: inherit; cursor: pointer; }
+      input, select, textarea { font: inherit; color: var(--ink); }
+
+      /* ---------- Header ---------- */
+      header {
+        background: var(--brand-deep);
+        color: #fff;
+        padding: 18px 16px 16px;
+      }
+      .head-wrap { max-width: 880px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+      .head-wrap img { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+      .head-titles { min-width: 0; }
+      h1 {
+        margin: 0;
+        font-size: 1.65rem;
+        letter-spacing: .14em;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .head-sub { margin: 2px 0 0; font-size: .86rem; color: #bfe3d7; }
+      .head-date { margin-left: auto; text-align: right; font-size: .8rem; color: #bfe3d7; flex: none; }
+      .head-date strong { display: block; color: #fff; font-size: .95rem; }
+
+      main { max-width: 880px; margin: 0 auto; padding: 14px 14px 40px; }
+
+      /* ---------- Stats ---------- */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 10px 8px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .stat b { display: block; font-size: 1.45rem; line-height: 1.1; }
+      .stat span { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+      .stat.warn b { color: var(--red); }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 8px 14px;
+        font-weight: 600;
+        text-decoration: none;
+        min-height: 2.5rem;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+      .btn.wa { background: #1faa55; border-color: #1faa55; color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.wa { background: #177a3e; border-color: #177a3e; } }
+      .btn.danger { color: var(--red); border-color: var(--line); background: var(--surface); }
+      .btn.small { min-height: 2.25rem; padding: 5px 11px; font-size: .88rem; }
+      .btn.block { width: 100%; }
+      .btn svg { flex: none; }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .toolbar .grow { flex: 1 1 180px; }
+      .field-input {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 10px;
+        padding: 8px 12px;
+        min-height: 2.5rem;
+      }
+      textarea.field-input { min-height: 3.2rem; resize: vertical; }
+      select.field-input { appearance: auto; }
+      .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: .88rem;
+        font-weight: 600;
+        min-height: 2.25rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+
+      /* ---------- Form panel ---------- */
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .panel h2 { margin: 0 0 4px; font-size: 1.15rem; }
+      .panel .hint { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .form-grid .full { grid-column: 1 / -1; }
+      label.f { display: block; font-size: .85rem; font-weight: 600; }
+      label.f span { display: block; margin-bottom: 4px; }
+      label.f .req { color: var(--red); }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .form-error {
+        display: none;
+        background: var(--red-bg); color: var(--red);
+        border-radius: 10px; padding: 9px 12px; font-size: .9rem; margin-top: 12px;
+      }
+      .form-error.show { display: block; }
+      [hidden] { display: none !important; }
+
+      /* ---------- Job cards ---------- */
+      .jobs { display: grid; gap: 10px; }
+      .job {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 14px;
+      }
+      .job.overdue { border-color: var(--red); }
+      .job-top { display: flex; align-items: flex-start; gap: 10px; }
+      .job-title { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.25; }
+      .job-owner { margin: 1px 0 0; color: var(--muted); font-size: .9rem; }
+      .badge {
+        flex: none; margin-left: auto;
+        font-size: .76rem; font-weight: 700;
+        border-radius: 999px; padding: 4px 10px;
+        white-space: nowrap;
+      }
+      .badge.diterima { background: var(--blue-bg); color: var(--blue); }
+      .badge.dikerjakan { background: var(--amber-bg); color: var(--amber); }
+      .badge.selesai { background: var(--green-bg); color: var(--green); }
+      .badge.diambil { background: var(--gray-bg); color: var(--muted); }
+      .job-damage { margin: 8px 0 0; }
+      .job-meta {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px;
+        margin: 10px 0 0; font-size: .88rem;
+      }
+      .job-meta dt { color: var(--muted); display: inline; }
+      .job-meta dd { display: inline; margin: 0; font-weight: 600; }
+      .job-meta > div { min-width: 0; }
+      .late-note { margin: 8px 0 0; color: var(--red); font-weight: 700; font-size: .88rem; }
+      .job-notes { margin: 8px 0 0; color: var(--muted); font-size: .9rem; white-space: pre-wrap; }
+      .job-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+      .job-actions .spacer { flex: 1; }
+      .ticket {
+        margin-top: 12px;
+        background: var(--surface-2);
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: .9rem;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .empty {
+        text-align: center; color: var(--muted);
+        background: var(--surface);
+        border: 1px dashed var(--line);
+        border-radius: var(--radius);
+        padding: 30px 18px;
+      }
+      .empty strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
+
+      /* ---------- Backup ---------- */
+      .backup { margin-top: 22px; }
+      .backup h2 { font-size: 1.02rem; margin: 0 0 4px; }
+      .backup p { margin: 0 0 10px; color: var(--muted); font-size: .88rem; }
+      .backup .row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--brand-deep); color: #fff;
+        padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .92rem;
+        opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+        max-width: calc(100vw - 32px); text-align: center; z-index: 50;
+        box-shadow: 0 6px 20px rgba(0,0,0,.25);
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      @media (max-width: 560px) {
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .form-grid { grid-template-columns: 1fr; }
+        .head-date { display: none; }
+        h1 { font-size: 1.4rem; }
+        .job-meta { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="head-wrap">
+        <img src="data:image/png;base64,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" alt="" width="52" height="52" />
+        <div class="head-titles">
+          <h1>MEDIA CELL</h1>
+          <p class="head-sub">Konter Service HP — Catatan HP Masuk</p>
+        </div>
+        <div class="head-date"><strong id="todayLabel">—</strong><span>hari ini</span></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Ringkasan -->
+      <section class="stats" aria-label="Ringkasan antrean">
+        <div class="stat"><b id="stTotal">0</b><span>Total Masuk</span></div>
+        <div class="stat"><b id="stProses">0</b><span>Dalam Proses</span></div>
+        <div class="stat"><b id="stSelesai">0</b><span>Selesai</span></div>
+        <div class="stat warn"><b id="stTelat">0</b><span>Lewat Estimasi</span></div>
+      </section>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="grow">
+          <input id="search" class="field-input" type="search" placeholder="Cari nama pemilik, merek HP, atau kerusakan…" aria-label="Cari catatan service" />
+        </div>
+        <button id="btnNew" class="btn primary" type="button">＋ HP Masuk</button>
+      </div>
+
+      <div class="filters" role="group" aria-label="Saring berdasarkan status">
+        <button class="chip" type="button" data-filter="semua" aria-pressed="true">Semua</button>
+        <button class="chip" type="button" data-filter="diterima" aria-pressed="false">Diterima</button>
+        <button class="chip" type="button" data-filter="dikerjakan" aria-pressed="false">Dikerjakan</button>
+        <button class="chip" type="button" data-filter="selesai" aria-pressed="false">Selesai</button>
+        <button class="chip" type="button" data-filter="diambil" aria-pressed="false">Sudah Diambil</button>
+      </div>
+
+      <!-- Form HP masuk / edit -->
+      <section id="formPanel" class="panel" hidden>
+        <h2 id="formTitle">Catat HP Masuk</h2>
+        <p class="hint">Isi data HP yang baru masuk service. Yang bertanda * wajib diisi.</p>
+        <form id="jobForm" novalidate>
+          <input type="hidden" id="fId" />
+          <div class="form-grid">
+            <label class="f"><span>Merek HP <span class="req">*</span></span>
+              <input id="fBrand" class="field-input" type="text" placeholder="cth: Samsung, Xiaomi, iPhone" autocomplete="off" required />
+            </label>
+            <label class="f"><span>Tipe / Model</span>
+              <input id="fModel" class="field-input" type="text" placeholder="cth: Galaxy A15, Redmi Note 12" autocomplete="off" />
+            </label>
+            <label class="f full"><span>Kerusakan <span class="req">*</span></span>
+              <input id="fDamage" class="field-input" type="text" placeholder="cth: LCD pecah, mati total, ganti baterai" autocomplete="off" required />
+            </label>
+            <label class="f"><span>Tanggal Masuk <span class="req">*</span></span>
+              <input id="fDateIn" class="field-input" type="date" required />
+            </label>
+            <label class="f"><span>Estimasi Selesai</span>
+              <input id="fDateEst" class="field-input" type="date" />
+            </label>
+            <label class="f"><span>Nama Pemilik <span class="req">*</span></span>
+              <input id="fOwner" class="field-input" type="text" placeholder="Nama pemilik HP" autocomplete="off" required />
+            </label>
+            <label class="f"><span>No. WA Pemilik <span class="req">*</span></span>
+              <input id="fWa" class="field-input" type="tel" inputmode="tel" placeholder="cth: 0812xxxxxxx" autocomplete="off" required />
+            </label>
+            <label class="f"><span>Estimasi Biaya (Rp)</span>
+              <input id="fCost" class="field-input" type="number" min="0" step="1000" inputmode="numeric" placeholder="cth: 350000" />
+            </label>
+            <label class="f"><span>Status</span>
+              <select id="fStatus" class="field-input">
+                <option value="diterima">Diterima</option>
+                <option value="dikerjakan">Sedang Dikerjakan</option>
+                <option value="selesai">Selesai</option>
+                <option value="diambil">Sudah Diambil</option>
+              </select>
+            </label>
+            <label class="f full"><span>Catatan</span>
+              <textarea id="fNotes" class="field-input" placeholder="Kelengkapan (charger, casing), pola kunci, kondisi awal, dll."></textarea>
+            </label>
+          </div>
+          <div id="formError" class="form-error" role="alert"></div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="btnSave">Simpan</button>
+            <button class="btn" type="button" id="btnCancel">Batal</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Daftar HP -->
+      <section id="jobList" class="jobs" aria-label="Daftar HP yang masuk service"></section>
+      <div id="emptyState" class="empty" hidden>
+        <strong>Belum ada HP yang tercatat</strong>
+        Ketuk tombol <b>＋ HP Masuk</b> di atas untuk mencatat HP pertama yang masuk service.
+      </div>
+      <div id="noResult" class="empty" hidden>
+        <strong>Tidak ada yang cocok</strong>
+        Coba kata kunci atau saringan status yang lain.
+      </div>
+
+      <!-- Cadangan data -->
+      <section class="panel backup">
+        <h2>Cadangan Data</h2>
+        <p>Simpan salinan semua catatan service sebagai file, supaya bisa dipindah ke HP lain atau dibuka lagi nanti lewat tombol Muat Cadangan.</p>
+        <div class="row">
+          <button id="btnExport" class="btn" type="button">Unduh Cadangan</button>
+          <button id="btnImport" class="btn" type="button">Muat Cadangan</button>
+          <input id="fileImport" type="file" accept="application/json,.json" hidden />
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var STATUSES = {
+          diterima:   { label: "Diterima",         next: "dikerjakan", nextLabel: "Mulai Kerjakan" },
+          dikerjakan: { label: "Sedang Dikerjakan", next: "selesai",   nextLabel: "Tandai Selesai" },
+          selesai:    { label: "Selesai",           next: "diambil",   nextLabel: "Sudah Diambil" },
+          diambil:    { label: "Sudah Diambil",     next: null,        nextLabel: null }
+        };
+        var SHOP = "MEDIA CELL";
+
+        var jobs = [];
+        var filter = "semua";
+        var query = "";
+        var deleteArm = {}; // id -> true while the confirm state is showing
+
+        var $ = function (id) { return document.getElementById(id); };
+        var listEl = $("jobList"), emptyEl = $("emptyState"), noResEl = $("noResult");
+        var formPanel = $("formPanel"), form = $("jobForm");
+
+        /* ---------- helpers ---------- */
+        function todayISO() {
+          var d = new Date();
+          var m = String(d.getMonth() + 1).padStart(2, "0");
+          var day = String(d.getDate()).padStart(2, "0");
+          return d.getFullYear() + "-" + m + "-" + day;
+        }
+        function fmtDate(iso) {
+          if (!iso) return "—";
+          var p = iso.split("-");
+          var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+          return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+        }
+        function fmtRupiah(n) {
+          if (n === null || n === undefined || n === "" || isNaN(Number(n))) return "—";
+          return "Rp" + Number(n).toLocaleString("id-ID");
+        }
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+        function waNumber(raw) {
+          var d = String(raw || "").replace(/\D/g, "");
+          if (d.charAt(0) === "0") d = "62" + d.slice(1);
+          else if (d.indexOf("62") !== 0 && d.charAt(0) === "8") d = "62" + d;
+          return d;
+        }
+        function isOverdue(job) {
+          if (!job.dateEst) return false;
+          if (job.status === "selesai" || job.status === "diambil") return false;
+          return job.dateEst < todayISO();
+        }
+        function toast(msg) {
+          var t = $("toast");
+          t.textContent = msg;
+          t.classList.add("show");
+          clearTimeout(toast._timer);
+          toast._timer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+        }
+
+        /* ---------- WA message ---------- */
+        function waMessage(job) {
+          var hp = (job.brand + " " + (job.model || "")).trim();
+          var lines;
+          if (job.status === "selesai") {
+            lines = [
+              "Halo " + job.owner + ", ini dari *" + SHOP + "*.",
+              "HP " + hp + " (" + job.damage + ") sudah *SELESAI* diservice dan bisa diambil di konter.",
+              job.cost ? "Biaya service: " + fmtRupiah(job.cost) + "." : "",
+              "Terima kasih 🙏"
+            ];
+          } else if (job.status === "diambil") {
+            lines = [
+              "Halo " + job.owner + ", ini dari *" + SHOP + "*.",
+              "Terima kasih sudah service HP " + hp + " di tempat kami. Semoga awet ya 🙏"
+            ];
+          } else {
+            lines = [
+              "Halo " + job.owner + ", ini dari *" + SHOP + "*.",
+              "HP " + hp + " (" + job.damage + ") sudah kami terima tanggal " + fmtDate(job.dateIn) + " dan sedang kami proses.",
+              job.dateEst ? "Estimasi selesai: " + fmtDate(job.dateEst) + "." : "",
+              "Nanti kami kabari lagi kalau sudah selesai. Terima kasih 🙏"
+            ];
+          }
+          return lines.filter(function (l) { return l !== ""; }).join("\n");
+        }
+        function waLink(job) {
+          return "https://wa.me/" + waNumber(job.wa) + "?text=" + encodeURIComponent(waMessage(job));
+        }
+        function ticketText(job) {
+          var hp = (job.brand + " " + (job.model || "")).trim();
+          var lines = [
+            "🔧 *" + SHOP + "* — Tanda Terima Service",
+            "HP: " + hp,
+            "Kerusakan: " + job.damage,
+            "Pemilik: " + job.owner,
+            "Masuk: " + fmtDate(job.dateIn),
+            job.dateEst ? "Estimasi selesai: " + fmtDate(job.dateEst) : "",
+            job.cost ? "Estimasi biaya: " + fmtRupiah(job.cost) : "",
+            "Status: " + STATUSES[job.status].label
+          ];
+          return lines.filter(function (l) { return l !== ""; }).join("\n");
+        }
+
+        /* ---------- rendering ---------- */
+        function renderStats() {
+          var proses = 0, selesai = 0, telat = 0;
+          jobs.forEach(function (j) {
+            if (j.status === "diterima" || j.status === "dikerjakan") proses++;
+            if (j.status === "selesai") selesai++;
+            if (isOverdue(j)) telat++;
+          });
+          $("stTotal").textContent = jobs.length;
+          $("stProses").textContent = proses;
+          $("stSelesai").textContent = selesai;
+          $("stTelat").textContent = telat;
+        }
+
+        function matches(job) {
+          if (filter !== "semua" && job.status !== filter) return false;
+          if (!query) return true;
+          var hay = (job.brand + " " + (job.model || "") + " " + job.owner + " " + job.damage + " " + job.wa).toLowerCase();
+          return hay.indexOf(query) !== -1;
+        }
+
+        function jobCard(job) {
+          var st = STATUSES[job.status];
+          var overdue = isOverdue(job);
+          var hp = esc(job.brand + (job.model ? " " + job.model : ""));
+          var html = "";
+          html += '<article class="job' + (overdue ? " overdue" : "") + '" data-id="' + job.id + '">';
+          html += '<div class="job-top"><div><h3 class="job-title">' + hp + '</h3>';
+          html += '<p class="job-owner">' + esc(job.owner) + " · " + esc(job.wa) + "</p></div>";
+          html += '<span class="badge ' + job.status + '">' + st.label + "</span></div>";
+          html += '<p class="job-damage"><strong>Kerusakan:</strong> ' + esc(job.damage) + "</p>";
+          html += '<dl class="job-meta">';
+          html += "<div><dt>Masuk: </dt><dd>" + fmtDate(job.dateIn) + "</dd></div>";
+          html += "<div><dt>Estimasi selesai: </dt><dd>" + fmtDate(job.dateEst) + "</dd></div>";
+          html += "<div><dt>Estimasi biaya: </dt><dd>" + fmtRupiah(job.cost) + "</dd></div>";
+          html += "</dl>";
+          if (overdue) html += '<p class="late-note">Sudah lewat estimasi selesai (' + fmtDate(job.dateEst) + ")</p>";
+          if (job.notes) html += '<p class="job-notes">' + esc(job.notes) + "</p>";
+          html += '<div class="job-actions">';
+          html += '<a class="btn wa small" target="_blank" rel="noopener" href="' + waLink(job) + '">Chat WA</a>';
+          if (st.next) {
+            html += '<button class="btn primary small" type="button" data-act="advance">' + st.nextLabel + "</button>";
+          }
+          html += '<button class="btn small" type="button" data-act="ticket">Tanda Terima</button>';
+          html += '<span class="spacer"></span>';
+          html += '<button class="btn small" type="button" data-act="edit">Ubah</button>';
+          if (deleteArm[job.id]) {
+            html += '<button class="btn danger small" type="button" data-act="del-confirm">Yakin hapus?</button>';
+            html += '<button class="btn small" type="button" data-act="del-cancel">Batal</button>';
+          } else {
+            html += '<button class="btn danger small" type="button" data-act="del">Hapus</button>';
+          }
+          html += "</div>";
+          html += '<div class="ticket" data-ticket hidden>' + esc(ticketText(job)) +
+                  '<div style="margin-top:10px"><button class="btn small" type="button" data-act="copy-ticket">Salin Tanda Terima</button></div></div>';
+          html += "</article>";
+          return html;
+        }
+
+        function render() {
+          renderStats();
+          var visible = jobs.filter(matches);
+          // Active jobs first (newest entry first), picked-up jobs last.
+          visible.sort(function (a, b) {
+            var pa = a.status === "diambil" ? 1 : 0;
+            var pb = b.status === "diambil" ? 1 : 0;
+            if (pa !== pb) return pa - pb;
+            return b.createdAt - a.createdAt;
+          });
+          listEl.innerHTML = visible.map(jobCard).join("");
+          emptyEl.hidden = jobs.length !== 0;
+          noResEl.hidden = !(jobs.length > 0 && visible.length === 0);
+          listEl.hidden = visible.length === 0;
+        }
+
+        /* ---------- form ---------- */
+        function openForm(job) {
+          form.reset();
+          $("fId").value = job ? job.id : "";
+          $("formTitle").textContent = job ? "Ubah Catatan Service" : "Catat HP Masuk";
+          $("btnSave").textContent = job ? "Simpan Perubahan" : "Simpan";
+          $("fDateIn").value = job ? job.dateIn : todayISO();
+          if (job) {
+            $("fBrand").value = job.brand;
+            $("fModel").value = job.model || "";
+            $("fDamage").value = job.damage;
+            $("fDateEst").value = job.dateEst || "";
+            $("fOwner").value = job.owner;
+            $("fWa").value = job.wa;
+            $("fCost").value = job.cost === null || job.cost === "" ? "" : job.cost;
+            $("fStatus").value = job.status;
+            $("fNotes").value = job.notes || "";
+          }
+          $("formError").classList.remove("show");
+          formPanel.hidden = false;
+          formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(function () { $("fBrand").focus({ preventScroll: true }); }, 250);
+        }
+        function closeForm() {
+          formPanel.hidden = true;
+          form.reset();
+        }
+        function showError(msg) {
+          var e = $("formError");
+          e.textContent = msg;
+          e.classList.add("show");
+        }
+
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var brand = $("fBrand").value.trim();
+          var damage = $("fDamage").value.trim();
+          var owner = $("fOwner").value.trim();
+          var wa = $("fWa").value.trim();
+          var dateIn = $("fDateIn").value;
+          var dateEst = $("fDateEst").value;
+          if (!brand || !damage || !owner || !wa || !dateIn) {
+            showError("Merek HP, kerusakan, tanggal masuk, nama pemilik, dan no. WA pemilik wajib diisi semua ya.");
+            return;
+          }
+          if (waNumber(wa).length < 9) {
+            showError("Nomor WA sepertinya belum lengkap — cek lagi digitnya.");
+            return;
+          }
+          if (dateEst && dateEst < dateIn) {
+            showError("Estimasi selesai tidak bisa sebelum tanggal masuk.");
+            return;
+          }
+          var costRaw = $("fCost").value;
+          var data = {
+            brand: brand,
+            model: $("fModel").value.trim(),
+            damage: damage,
+            dateIn: dateIn,
+            dateEst: dateEst || "",
+            owner: owner,
+            wa: wa,
+            cost: costRaw === "" ? null : Number(costRaw),
+            status: $("fStatus").value,
+            notes: $("fNotes").value.trim()
+          };
+          var id = $("fId").value;
+          if (id) {
+            for (var i = 0; i < jobs.length; i++) {
+              if (jobs[i].id === id) { Object.assign(jobs[i], data); break; }
+            }
+            toast("Catatan service diperbarui ✓");
+          } else {
+            data.id = "j" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
+            data.createdAt = Date.now();
+            jobs.push(data);
+            toast("HP " + data.brand + " tercatat masuk ✓");
+          }
+          closeForm();
+          render();
+        });
+
+        $("btnNew").addEventListener("click", function () { openForm(null); });
+        $("btnCancel").addEventListener("click", closeForm);
+
+        /* ---------- list actions (event delegation) ---------- */
+        listEl.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-act]");
+          if (!btn) return;
+          var card = ev.target.closest("[data-id]");
+          if (!card) return;
+          var id = card.getAttribute("data-id");
+          var job = null;
+          for (var i = 0; i < jobs.length; i++) if (jobs[i].id === id) job = jobs[i];
+          if (!job) return;
+          var act = btn.getAttribute("data-act");
+
+          if (act === "advance") {
+            var nxt = STATUSES[job.status].next;
+            if (nxt) {
+              job.status = nxt;
+              toast("Status: " + STATUSES[nxt].label + " ✓");
+              render();
+            }
+          } else if (act === "edit") {
+            openForm(job);
+          } else if (act === "ticket") {
+            var t = card.querySelector("[data-ticket]");
+            t.hidden = !t.hidden;
+          } else if (act === "copy-ticket") {
+            var text = ticketText(job);
+            function done() { toast("Tanda terima disalin ✓"); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+            } else { fallbackCopy(text); done(); }
+          } else if (act === "del") {
+            deleteArm[job.id] = true;
+            render();
+          } else if (act === "del-cancel") {
+            delete deleteArm[job.id];
+            render();
+          } else if (act === "del-confirm") {
+            jobs = jobs.filter(function (j) { return j.id !== id; });
+            delete deleteArm[id];
+            toast("Catatan dihapus");
+            render();
+          }
+        });
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+          document.body.removeChild(ta);
+        }
+
+        /* ---------- search & filter ---------- */
+        $("search").addEventListener("input", function (ev) {
+          query = ev.target.value.trim().toLowerCase();
+          render();
+        });
+        document.querySelectorAll("[data-filter]").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            filter = chip.getAttribute("data-filter");
+            document.querySelectorAll("[data-filter]").forEach(function (c) {
+              c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+            });
+            render();
+          });
+        });
+
+        /* ---------- backup: export / import ---------- */
+        $("btnExport").addEventListener("click", function () {
+          if (!jobs.length) { toast("Belum ada data untuk dicadangkan"); return; }
+          var payload = JSON.stringify({ app: "MEDIA CELL", version: 1, exportedAt: new Date().toISOString(), jobs: jobs }, null, 2);
+          var blob = new Blob([payload], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "media-cell-cadangan-" + todayISO() + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          toast("File cadangan diunduh ✓");
+        });
+        $("btnImport").addEventListener("click", function () { $("fileImport").click(); });
+        $("fileImport").addEventListener("change", function (ev) {
+          var file = ev.target.files && ev.target.files[0];
+          ev.target.value = "";
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var parsed = JSON.parse(String(reader.result));
+              var incoming = Array.isArray(parsed) ? parsed : parsed.jobs;
+              if (!Array.isArray(incoming)) throw new Error("format");
+              var valid = incoming.filter(function (j) {
+                return j && j.brand && j.damage && j.owner && j.wa && STATUSES[j.status];
+              }).map(function (j) {
+                return {
+                  id: j.id || ("j" + Date.now().toString(36) + Math.floor(Math.random() * 1e5).toString(36)),
+                  brand: String(j.brand), model: String(j.model || ""), damage: String(j.damage),
+                  dateIn: j.dateIn || todayISO(), dateEst: j.dateEst || "",
+                  owner: String(j.owner), wa: String(j.wa),
+                  cost: (j.cost === null || j.cost === undefined || j.cost === "") ? null : Number(j.cost),
+                  status: j.status, notes: String(j.notes || ""),
+                  createdAt: Number(j.createdAt) || Date.now()
+                };
+              });
+              if (!valid.length) { toast("File itu tidak berisi catatan service yang valid"); return; }
+              var seen = {};
+              jobs.forEach(function (j) { seen[j.id] = true; });
+              var added = 0;
+              valid.forEach(function (j) { if (!seen[j.id]) { jobs.push(j); added++; } });
+              render();
+              toast(added ? added + " catatan dimuat ✓" : "Semua catatan di file itu sudah ada");
+            } catch (e) {
+              toast("File cadangan tidak bisa dibaca");
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        /* ---------- init ---------- */
+        $("todayLabel").textContent = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        render();
+      })();
+    </script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+  </body>
+</html>
