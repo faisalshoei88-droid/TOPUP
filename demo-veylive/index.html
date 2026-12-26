@@ -208,7 +208,7 @@
     text-align:center; position:relative;
   }
   .pack .coin-ic{ width:30px; height:30px; margin:0 auto .3rem; display:block; }
-  .pack b{ display:block; font-size:.98rem; }
+  .pack b{ display:block; font-size:.92rem; }
   .pack span{ color:var(--muted); font-size:.78rem; font-weight:700; }
   .pack.on{ border-color:var(--gold); background:rgba(255,182,46,.12); }
   .pack .tag{ position:absolute; top:-9px; left:50%; transform:translateX(-50%); background:var(--pink);
@@ -297,7 +297,7 @@
     <span class="demo-badge">DEMO</span>
     <div class="spacer"></div>
     <button class="coin-pill" id="coinPill" aria-label="Saldo coin, buka top up">
-      <svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">12.500</span>
+      <svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">10.000.000</span>
     </button>
     <button class="icon-btn" id="bellBtn" aria-label="Notifikasi"><svg><use href="#i-bell"/></svg><span class="dot"></span></button>
   </header>
@@ -371,8 +371,8 @@
     <section class="screen" id="screen-topup">
       <div class="balance-card">
         <span>Saldo Coin Kamu</span>
-        <div class="amount"><svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">12.500</span></div>
-        <small>Coin dipakai untuk mengirim gift ke host.</small>
+        <div class="amount"><svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">10.000.000</span></div>
+        <small>Saldo demo awal 10.000.000 coin, cukup untuk mencoba gift terbesar 5.000.000 coin.</small>
       </div>
       <div class="sec-head"><h3>Pilih Paket Coin</h3></div>
       <div class="pack-grid" id="packGrid"></div>
@@ -397,7 +397,7 @@
         <p class="hint" style="text-align:left;margin-top:.55rem">Kirim gift lagi untuk naik ke Lv. 6 dan membuka badge emas.</p>
       </div>
       <div class="stats">
-        <div class="stat"><b class="coin-balance">12.500</b><span>Coin</span></div>
+        <div class="stat"><b class="coin-balance">10.000.000</b><span>Coin</span></div>
         <div class="stat"><b id="statFollow">0</b><span>Host Diikuti</span></div>
         <div class="stat"><b id="statGift">0</b><span>Gift Terkirim</span></div>
       </div>
@@ -406,7 +406,7 @@
           <button class="menu-btn"><svg><use href="#i-wallet"/></svg>Dompet Coin
             <svg class="chev"><use href="#i-chev"/></svg></button>
           <div class="menu-body">
-            <div class="line"><span>Saldo sekarang</span><b><span class="coin-balance">12.500</span> coin</b></div>
+            <div class="line"><span>Saldo sekarang</span><b><span class="coin-balance">10.000.000</span> coin</b></div>
             <div class="line"><span>Total top up demo</span><b id="walletTopup">0 coin</b></div>
             <div class="line"><span>Total gift terkirim</span><b id="walletGift">0 coin</b></div>
             <div class="line"><span>Total menang Gift Lucky</span><b id="walletLucky">0 coin</b></div>
@@ -441,6 +441,7 @@
             <ul>
               <li><b>Coin habis?</b> Top up lewat menu Coin di bawah.</li>
               <li><b>Mau request lagu?</b> Tulis di chat room host musik.</li>
+              <li><b>Gift biasa itu apa?</b> Gift tanpa undian, nilainya 5.000 sampai 5.000.000 coin, langsung terkirim ke host. Makin besar nilainya, makin mewah animasinya di room — gift 1.000.000 coin ke atas tampil layar penuh dengan hujan coin dan confetti.</li>
               <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo bertambah 50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil.</li>
               <li><b>Live beneran kapan?</b> Versi asli butuh server streaming; demo ini untuk melihat tampilannya dulu.</li>
             </ul>
@@ -601,6 +602,76 @@
   .lucky-banner span{ color:#f3e2bb; font-size:.83rem; line-height:1.4; display:block; margin-top:.1rem; }
   .lucky-banner .chev{ margin-left:auto; color:var(--gold); width:20px; height:20px; flex:none; }
   .gift-tray{ max-height:calc(100dvh - 104px); overflow-y:auto; }
+  .gift-tabs{ display:flex; background:rgba(255,255,255,.06); border:1px solid var(--line);
+    border-radius:999px; padding:4px; margin-bottom:.8rem; }
+  .gift-tabs button{ flex:1; border-radius:999px; font-weight:800; color:var(--muted);
+    padding:.55rem .2rem; font-size:.88rem; }
+  .gift-tabs button.on{ background:var(--grad); color:#fff; }
+  .gift-tabs button.on.lucky-tab{ background:linear-gradient(92deg,#e8940a,var(--gold)); color:#4a2c00; }
+  .gift-panel{ display:none; }
+  .gift-panel.on{ display:block; }
+  .gift-panel .panel-note{ margin:0 0 .65rem; color:var(--muted); font-size:.8rem; line-height:1.5; }
+  .gift-item b{ min-height:1.9em; line-height:1.25; }
+  .gift-item.mega-item{ background:linear-gradient(160deg,rgba(255,182,46,.26),rgba(255,46,126,.18));
+    border-color:rgba(255,182,46,.65); }
+  .gift-burst.mega{ background:radial-gradient(circle at 50% 46%,rgba(255,182,46,.34),rgba(8,3,18,.55) 62%); }
+  .gift-burst.mega .burst-inner{ animation:burstMega 2.9s ease forwards; position:relative; }
+  .gift-burst.mega .rays{ position:absolute; left:50%; top:44%; width:340px; height:340px;
+    transform:translate(-50%,-50%); border-radius:50%; z-index:-1;
+    background:repeating-conic-gradient(rgba(255,207,92,.35) 0 9deg, transparent 9deg 22deg);
+    -webkit-mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);
+    mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);
+    animation:raysSpin 7s linear infinite; }
+  @keyframes raysSpin{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
+  .gift-burst.mega svg{ width:196px; height:196px; }
+  .gift-burst.mega b{ font-size:1.5rem; color:#ffdf8a; }
+  .gift-burst .burst-price{ display:block; margin-top:.3rem; font-size:1.05rem; font-weight:800;
+    color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.7); }
+  @keyframes burstMega{
+    0%{ opacity:0; transform:scale(.35) translateY(60px); }
+    16%{ opacity:1; transform:scale(1.12) translateY(0); }
+    26%{ transform:scale(1); }
+    82%{ opacity:1; transform:scale(1.03) translateY(-8px); }
+    100%{ opacity:0; transform:scale(.97) translateY(-34px); }
+  }
+  .room .fall-coin{ position:absolute; top:-40px; z-index:8; pointer-events:none;
+    animation:coinFall linear forwards; }
+  /* animasi gift biasa bertingkat sesuai nilai */
+  .gift-burst.lvl2{ background:radial-gradient(circle at 50% 46%,rgba(255,46,126,.3),transparent 62%); }
+  .gift-burst.lvl2 .burst-inner{ animation:burstMid 2.3s ease forwards; position:relative; }
+  .gift-burst.lvl2 svg{ width:158px; height:158px;
+    filter:drop-shadow(0 0 26px rgba(255,182,46,.75)) drop-shadow(0 16px 30px rgba(0,0,0,.5)); }
+  .gift-burst.lvl2 b{ font-size:1.4rem; }
+  @keyframes burstMid{
+    0%{ opacity:0; transform:scale(.4) translateY(50px); }
+    18%{ opacity:1; transform:scale(1.1) translateY(0); }
+    30%{ transform:scale(1); }
+    80%{ opacity:1; transform:scale(1.02) translateY(-8px); }
+    100%{ opacity:0; transform:scale(.96) translateY(-30px); }
+  }
+  .gift-burst.lvl4{ background:radial-gradient(circle at 50% 44%,rgba(255,207,92,.42),rgba(8,3,18,.72) 68%); }
+  .gift-burst.lvl4 .burst-inner{ animation:burstMega 4.1s ease forwards; }
+  .gift-burst.lvl4 .rays{ width:460px; height:460px; animation-duration:4.5s; }
+  .gift-burst.lvl4 svg{ width:232px; height:232px;
+    filter:drop-shadow(0 0 38px rgba(255,207,92,.9)) drop-shadow(0 20px 36px rgba(0,0,0,.55)); }
+  .gift-burst.lvl4 b{ font-size:1.7rem; }
+  .gift-burst .burst-ribbon{
+    display:inline-block; margin-top:.65rem; padding:.5rem 1.15rem; border-radius:999px;
+    background:linear-gradient(92deg,#e8940a,#ffcf5c,#e8940a); color:#4a2c00;
+    font-weight:800; font-size:1rem; box-shadow:0 12px 30px rgba(255,182,46,.5);
+  }
+  .sparkle{ position:absolute; left:50%; top:44%; z-index:8; pointer-events:none;
+    border-radius:50%; animation:sparkFly 1.5s ease-out forwards; }
+  @keyframes sparkFly{
+    0%{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+    100%{ opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2); }
+  }
+  .confetti{ position:absolute; top:-16px; z-index:8; pointer-events:none; border-radius:2px;
+    animation:confettiFall linear forwards; }
+  @keyframes confettiFall{
+    0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(108dvh) rotate(720deg); opacity:.85; }
+  }
   .lucky-head{ display:flex; align-items:baseline; gap:.5rem; margin:1rem 0 .35rem; }
   .lucky-head b{ font-size:.95rem; color:var(--gold); }
   .lucky-head span{ margin-left:auto; font-size:.78rem; font-weight:800; color:#ffd98a; letter-spacing:.02em; }
@@ -715,14 +786,23 @@
   <div class="gift-tray" id="giftTray">
     <div class="tray-head">
       <svg class="coin-ic"><use href="#i-coin"/></svg>
-      <span class="coin-balance">12.500</span> coin
+      <span class="coin-balance">10.000.000</span> coin
       <div class="spacer"></div>
       <button id="trayTopup">Top Up</button>
     </div>
-    <div class="gift-row" id="giftRow"></div>
-    <div class="lucky-head"><b>Gift Lucky</b><span>10x · 100x · 500x · 1.000x</span></div>
-    <p class="lucky-note">Pilih nilai gift lucky 100 sampai 4.000 coin, undian perkalian langsung jalan. Contoh: gift 100 coin menang 500x, saldo bertambah 100 × 500 = 50.000 coin. Kebanyakan hasil 0x atau kecil — perkalian besar sangat langka.</p>
-    <div class="lucky-row" id="luckyRow"></div>
+    <div class="gift-tabs" role="tablist" aria-label="Jenis gift">
+      <button class="on" id="tabGiftBiasa" role="tab">Gift Biasa</button>
+      <button class="lucky-tab" id="tabGiftLucky" role="tab">Gift Lucky</button>
+    </div>
+    <div class="gift-panel on" id="panelGiftBiasa">
+      <p class="panel-note">Gift biasa tanpa undian, langsung terkirim ke host. Nilainya mulai <b>5.000</b> sampai <b>5.000.000 coin</b> — makin besar, makin meriah animasinya di room.</p>
+      <div class="gift-row" id="giftRow"></div>
+    </div>
+    <div class="gift-panel" id="panelGiftLucky">
+      <div class="lucky-head" style="margin-top:0"><b>Gift Lucky</b><span>10x · 100x · 500x · 1.000x</span></div>
+      <p class="lucky-note">Pilih nilai gift lucky 100 sampai 4.000 coin, undian perkalian langsung jalan. Contoh: gift 100 coin menang 500x, saldo bertambah 100 × 500 = 50.000 coin. Kebanyakan hasil 0x atau kecil — perkalian besar sangat langka.</p>
+      <div class="lucky-row" id="luckyRow"></div>
+    </div>
   </div>
 
   <div class="room-bottom">
@@ -768,12 +848,18 @@
     { name:"sultan_muda99", coin:81500 }, { name:"dewi.lestari", coin:64300 },
     { name:"bagas_aja", coin:51900 }, { name:"putri.ayu", coin:43700 }
   ];
+  /* gift biasa: tanpa undian, 5.000 sampai 5.000.000 coin, makin besar makin mewah */
   var GIFTS = [
-    { name:"Mawar",   price:100,   svg:'<svg viewBox="0 0 64 64"><path d="M32 34c0 10-2 18-6 24" stroke="#2fbf71" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 48c-6 1-10-2-11-8 6-1 10 2 11 8Z" fill="#2fbf71"/><circle cx="32" cy="22" r="13" fill="#ff2e7e"/><path d="M25 18a7 7 0 0 1 12-3M39 26a7 7 0 0 1-12 3" stroke="#c2185b" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="22" r="4" fill="#ff7fab"/></svg>' },
-    { name:"Kopi",    price:300,   svg:'<svg viewBox="0 0 64 64"><path d="M14 26h30v14a12 12 0 0 1-12 12h-6A12 12 0 0 1 14 40V26Z" fill="#fff"/><path d="M44 29h3a7 7 0 0 1 0 14h-4" fill="none" stroke="#fff" stroke-width="4"/><path d="M14 26h30v5H14z" fill="#8a5a2b"/><path d="M24 8c-2 3 2 4 0 8M34 8c-2 3 2 4 0 8" stroke="#ffb62e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M26 38c2-3 6-3 8 0-2 4-6 6-8 7-2-1-6-3-8-7 2-3 6-3 8 0Z" fill="#ff2e7e" transform="translate(2 2) scale(.92)"/></svg>' },
-    { name:"Mahkota", price:1000,  svg:'<svg viewBox="0 0 64 64"><path d="M8 46 12 20l14 12L32 14l6 18 14-12 4 26H8Z" fill="#ffb62e"/><rect x="8" y="46" width="48" height="7" rx="3" fill="#e8940a"/><circle cx="12" cy="17" r="4.5" fill="#ffcf5c"/><circle cx="32" cy="11" r="5" fill="#ffcf5c"/><circle cx="52" cy="17" r="4.5" fill="#ffcf5c"/><circle cx="32" cy="38" r="5" fill="#ff2e7e"/><circle cx="19" cy="40" r="3.6" fill="#22d3c5"/><circle cx="45" cy="40" r="3.6" fill="#7c3aed"/></svg>' },
-    { name:"Roket",   price:5000,  svg:'<svg viewBox="0 0 64 64"><path d="M32 4c9 8 13 18 13 30l-13 8-13-8c0-12 4-22 13-30Z" fill="#e8ecf7"/><path d="M32 4c4 3.6 7 8 9 13H23c2-5 5-9.4 9-13Z" fill="#ff2e7e"/><circle cx="32" cy="26" r="6" fill="#22d3c5" stroke="#9aa7c7" stroke-width="2.4"/><path d="M19 34c-5 3-8 9-8 15l9-4M45 34c5 3 8 9 8 15l-9-4" fill="#ff5c39"/><path d="M27 46c0 6 2 10 5 14 3-4 5-8 5-14l-5 3-5-3Z" fill="#ffb62e"/></svg>' },
-    { name:"Istana",  price:10000, svg:'<svg viewBox="0 0 64 64"><path d="M14 58V30h8V18h6v8h8v-8h6v12h8v28H14Z" fill="#b388ff"/><path d="M11 18h9l-4.5-9L11 18ZM43 18h9l-4.5-9L43 18ZM27 10h10l-5-8-5 8Z" fill="#ff2e7e"/><rect x="27" y="42" width="10" height="16" rx="5" fill="#3a1c71"/><rect x="18" y="34" width="6" height="8" rx="3" fill="#ffcf5c"/><rect x="40" y="34" width="6" height="8" rx="3" fill="#ffcf5c"/><rect x="10" y="56" width="44" height="4" rx="2" fill="#7c3aed"/></svg>' }
+    { name:"Roket",       price:5000,    short:"5 rb",    svg:'<svg viewBox="0 0 64 64"><path d="M32 4c9 8 13 18 13 30l-13 8-13-8c0-12 4-22 13-30Z" fill="#e8ecf7"/><path d="M32 4c4 3.6 7 8 9 13H23c2-5 5-9.4 9-13Z" fill="#ff2e7e"/><circle cx="32" cy="26" r="6" fill="#22d3c5" stroke="#9aa7c7" stroke-width="2.4"/><path d="M19 34c-5 3-8 9-8 15l9-4M45 34c5 3 8 9 8 15l-9-4" fill="#ff5c39"/><path d="M27 46c0 6 2 10 5 14 3-4 5-8 5-14l-5 3-5-3Z" fill="#ffb62e"/></svg>' },
+    { name:"Istana",      price:10000,   short:"10 rb",   svg:'<svg viewBox="0 0 64 64"><path d="M14 58V30h8V18h6v8h8v-8h6v12h8v28H14Z" fill="#b388ff"/><path d="M11 18h9l-4.5-9L11 18ZM43 18h9l-4.5-9L43 18ZM27 10h10l-5-8-5 8Z" fill="#ff2e7e"/><rect x="27" y="42" width="10" height="16" rx="5" fill="#3a1c71"/><rect x="18" y="34" width="6" height="8" rx="3" fill="#ffcf5c"/><rect x="40" y="34" width="6" height="8" rx="3" fill="#ffcf5c"/><rect x="10" y="56" width="44" height="4" rx="2" fill="#7c3aed"/></svg>' },
+    { name:"Mobil Sport", price:25000,   short:"25 rb",   svg:'<svg viewBox="0 0 64 64"><path d="M6 42c1-6 5-9 12-10l7-9c2-2.4 4.6-3.6 8-3.6h6c3.8 0 6.6 1.4 9.2 4.4L54 32c4 .8 6 3.4 6 7v5H6v-2Z" fill="#ff2e7e"/><path d="M25 31l6-7.4c.8-1 2-1.6 3.4-1.6h4c1.8 0 3.2.7 4.4 2L48 31H25Z" fill="#a5f3fc"/><path d="M6 40h54v4H6z" fill="#c2185b"/><circle cx="18" cy="46" r="7" fill="#1f2430"/><circle cx="18" cy="46" r="3.2" fill="#e8ecf7"/><circle cx="47" cy="46" r="7" fill="#1f2430"/><circle cx="47" cy="46" r="3.2" fill="#e8ecf7"/><path d="M8 36h7M51 36h6" stroke="#ffcf5c" stroke-width="3.4" stroke-linecap="round"/></svg>' },
+    { name:"Kapal Pesiar",price:50000,   short:"50 rb",   svg:'<svg viewBox="0 0 64 64"><path d="M10 40h44l-6 12H18L10 40Z" fill="#2563eb"/><path d="M10 40h44l-2.4 4.8H13L10 40Z" fill="#ff2e7e"/><rect x="17" y="30" width="30" height="10" rx="2" fill="#f4f7ff"/><rect x="22" y="21" width="20" height="9" rx="2" fill="#dbeafe"/><rect x="38" y="12" width="6" height="10" rx="2" fill="#ffb62e"/><path d="M20 35h4M28 35h4M36 35h4M25 25.5h4M33 25.5h4" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><path d="M4 57c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 6-2.4 8-.8" fill="none" stroke="#22d3c5" stroke-width="3.6" stroke-linecap="round"/></svg>' },
+    { name:"Jet Pribadi", price:100000,  short:"100 rb",  svg:'<svg viewBox="0 0 64 64"><path d="M4 38c14-2 30-8 44-18 4-2.8 8-4.4 11-4.6 1.8-.1 2.8 1.4 2 3-3.4 7-11 13.6-21 18.4L44 50l-6 2-2-11c-6 2-12 3-18 3l-6 6H6l4-8c-3-.4-5-1.4-6-4Z" fill="#e8ecf7"/><path d="M14 39c10-2 22-7 34-15" stroke="#ff2e7e" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="46" cy="27" r="2.6" fill="#22d3c5"/><circle cx="39" cy="31" r="2.6" fill="#22d3c5"/><circle cx="32" cy="34.4" r="2.6" fill="#22d3c5"/><path d="M8 52c5 2 10 2 15 0M4 58c6 2.4 12 2.4 18 0" stroke="#ffb62e" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>' },
+    { name:"Pulau Tropis",price:250000,  short:"250 rb",  svg:'<svg viewBox="0 0 64 64"><circle cx="48" cy="14" r="8" fill="#ffb62e"/><path d="M30 44c0-10 1-18 5-26" stroke="#8a5a2b" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M35 18c-6-7-15-8-22-3 6 4 14 5 22 3Zm0 0c-1-9 4-15 12-17 0 8-4 14-12 17Zm0 0c6-6 15-7 21-2-6 4-14 4-21 2Z" fill="#2fbf71"/><ellipse cx="32" cy="50" rx="26" ry="8" fill="#f6d68a"/><path d="M8 57c5-3 10-3 15 0s10 3 15 0 10-3 15 0" fill="none" stroke="#22d3c5" stroke-width="3.6" stroke-linecap="round"/></svg>' },
+    { name:"Kastil Raja", price:500000,  short:"500 rb",  svg:'<svg viewBox="0 0 64 64"><path d="M8 58V24h8V14h7v8h18v-8h7v10h8v34H8Z" fill="#ffb62e"/><path d="M6 24h12l-6-10-6 10ZM46 24h12l-6-10-6 10Z" fill="#ff2e7e"/><path d="M32 4v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M32 4l11 3.4L32 11V4Z" fill="#ff2e7e"/><rect x="26" y="40" width="12" height="18" rx="6" fill="#6b3d00"/><rect x="13" y="32" width="7" height="10" rx="3.5" fill="#fff3d6"/><rect x="44" y="32" width="7" height="10" rx="3.5" fill="#fff3d6"/><circle cx="32" cy="31" r="5" fill="#ff2e7e" stroke="#fff3d6" stroke-width="2"/><rect x="4" y="56" width="56" height="4" rx="2" fill="#e8940a"/></svg>' },
+    { name:"Naga Emas",   price:1000000, short:"1 jt",    svg:'<svg viewBox="0 0 64 64"><path d="M14 52c12 6 30 2 38-10 4-6 3-13-2-17" fill="none" stroke="#ffb62e" stroke-width="9" stroke-linecap="round"/><path d="M40 12l14-6-3 12 8 4-13 5c-6 1-10-6-6-15Z" fill="#ffcf5c"/><path d="M44 10l-4-7M50 12l1-8" stroke="#e8940a" stroke-width="3.4" stroke-linecap="round"/><circle cx="47" cy="16" r="2.6" fill="#3a1c00"/><path d="M56 22c4 1 6 3 7 6-3 1-6 0-8-2" fill="#ff5c39"/><path d="M22 44l-9 8M34 46l-4 11" stroke="#e8940a" stroke-width="5" stroke-linecap="round"/><path d="M18 34l-12-8 15-1M30 30l-8-13 14 6" fill="#ff2e7e"/><circle cx="14" cy="52" r="6" fill="#ffcf5c" stroke="#e8940a" stroke-width="2.4"/></svg>' },
+    { name:"Planet VEY",  price:2500000, short:"2,5 jt",  svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="17" fill="#7c3aed"/><path d="M18 26c7 4 20 4 28-1M17 38c8 5 22 5 30-1" stroke="#c084fc" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="29" ry="8.5" fill="none" stroke="#ffb62e" stroke-width="4.4" transform="rotate(-14 32 36)"/><path d="M12 10l1.6 3.8L17.4 15l-3.8 1.6L12 20.4l-1.6-3.8L6.6 15l3.8-1.2L12 10ZM52 6l1.2 3L56 10l-2.8 1.2L52 14l-1.2-2.8L48 10l2.8-1L52 6Z" fill="#ffcf5c"/></svg>' },
+    { name:"Galaksi",     price:5000000, short:"5 jt",    svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="8" fill="#fff3d6"/><path d="M32 24c10-8 24-6 27 3-8 3-18 1-27-3Zm0 16c-10 8-24 6-27-3 8-3 18-1 27 3Zm8-8c8 10 6 24-3 27-3-8-1-18 3-27Zm-16 0c-8-10-6-24 3-27 3 8 1 18-3 27Z" fill="#ff2e7e" opacity=".9"/><path d="M40 24c6-3 13-2 17 2M24 40c-6 3-13 2-17-2" stroke="#22d3c5" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="14" cy="14" r="2.4" fill="#ffcf5c"/><circle cx="52" cy="50" r="2.4" fill="#ffcf5c"/><circle cx="54" cy="12" r="1.8" fill="#fff"/><circle cx="10" cy="52" r="1.8" fill="#fff"/></svg>' }
   ];
   var LUCKY_GIFTS = [
     { name:"Lucky Semanggi", price:100,  svg:'<svg viewBox="0 0 64 64"><path d="M32 36c0 9-2 16-6 22" stroke="#2fbf71" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="24" r="11" fill="#2fbf71"/><circle cx="42" cy="24" r="11" fill="#2fbf71"/><circle cx="22" cy="42" r="11" fill="#25a35e"/><circle cx="42" cy="42" r="11" fill="#25a35e"/><circle cx="32" cy="33" r="6" fill="#7be3a8"/></svg>' },
@@ -794,7 +880,9 @@
   var PACKS = [
     { coin:9000, price:10000 }, { coin:13600, price:15000, tag:"POPULER" },
     { coin:18100, price:20000 }, { coin:45500, price:50000 },
-    { coin:91000, price:100000 }, { coin:182000, price:200000, tag:"TERBAIK" }
+    { coin:91000, price:100000 }, { coin:182000, price:200000 },
+    { coin:910000, price:1000000 }, { coin:2275000, price:2500000, tag:"TERBAIK" },
+    { coin:9100000, price:10000000, tag:"SULTAN" }
   ];
   var PAYS = [
     { name:"QRIS", sub:"Semua e-wallet & m-banking", color:"#c2185b" },
@@ -820,7 +908,7 @@
 
   /* ---------- state ---------- */
   var state = {
-    coin:12500, topupTotal:0, giftTotal:0, giftCount:0, luckyWinTotal:0, luckyBusy:false,
+    coin:10000000, topupTotal:0, giftTotal:0, giftCount:0, luckyWinTotal:0, luckyBusy:false,
     following:{}, history:[], cat:"Semua", query:"",
     pack:1, pay:0, liveCat:"Ngobrol",
     room:null, timers:[], chatIdx:0, startedAt:0, peakViewers:0, earned:0
@@ -1186,17 +1274,92 @@
 
   /* gift */
   $("#giftRow").innerHTML = GIFTS.map(function(g,i){
-    return '<button class="gift-item" data-gift="' + i + '" aria-label="Kirim gift ' + g.name + '">' +
-      g.svg + "<b>" + g.name + '</b><span><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(g.price) + "</span></button>";
+    return '<button class="gift-item' + (g.price >= 100000 ? " mega-item" : "") + '" data-gift="' + i +
+      '" aria-label="Kirim gift biasa ' + g.name + ' ' + fmt(g.price) + ' coin">' +
+      g.svg + "<b>" + g.name + '</b><span><svg class="coin-ic"><use href="#i-coin"/></svg>' + g.short + "</span></button>";
   }).join("");
+  /* tingkat animasi: 1 kecil sederhana, 2 menengah bercahaya+partikel,
+     3 besar layar penuh sinar emas+hujan coin, 4 sultan paling mewah+confetti */
+  function giftLevel(price){
+    if (price >= 1000000) return 4;
+    if (price >= 100000) return 3;
+    if (price >= 25000) return 2;
+    return 1;
+  }
+  function sparkles(count){
+    var room = $("#room");
+    var colors = ["#ffcf5c","#ff2e7e","#22d3c5","#c084fc","#ffffff"];
+    for (var i = 0; i < count; i++){
+      var sp = document.createElement("span");
+      sp.className = "sparkle";
+      var size = 5 + Math.random() * 8;
+      sp.style.width = size + "px"; sp.style.height = size + "px";
+      sp.style.background = colors[Math.floor(Math.random() * colors.length)];
+      var ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 170;
+      sp.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      sp.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+      sp.style.animationDelay = (Math.random() * 0.35) + "s";
+      room.appendChild(sp);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2100); })(sp);
+    }
+  }
+  function confettiRain(count){
+    var room = $("#room");
+    var colors = ["#ff2e7e","#ffb62e","#22d3c5","#7c3aed","#ffcf5c","#ffffff"];
+    for (var i = 0; i < count; i++){
+      var c = document.createElement("span");
+      c.className = "confetti";
+      c.style.width = (6 + Math.random() * 6) + "px";
+      c.style.height = (10 + Math.random() * 10) + "px";
+      c.style.left = (Math.random() * 97) + "%";
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
+      c.style.animationDelay = (Math.random() * 0.9) + "s";
+      room.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 5200); })(c);
+    }
+  }
+  function roomCoinRain(count){
+    var room = $("#room");
+    for (var i = 0; i < count; i++){
+      var c = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      c.innerHTML = '<use href="#i-coin"/>';
+      c.setAttribute("class", "fall-coin");
+      var size = 20 + Math.random() * 26;
+      c.style.width = size + "px"; c.style.height = size + "px";
+      c.style.left = (Math.random() * 94) + "%";
+      c.style.animationDuration = (1.8 + Math.random() * 1.7) + "s";
+      c.style.animationDelay = (Math.random() * 0.8) + "s";
+      room.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 4600); })(c);
+    }
+  }
   function burst(gift, label){
+    var level = giftLevel(gift.price);
     var inner = $("#burstInner");
-    inner.innerHTML = gift.svg + "<b></b>";
+    inner.innerHTML = (level >= 3 ? '<span class="rays"></span>' : "") + gift.svg + "<b></b>" +
+      (level >= 2 ? '<span class="burst-price"></span>' : "") +
+      (level >= 4 ? '<span class="burst-ribbon"></span>' : "");
     inner.querySelector("b").textContent = label;
+    if (level >= 2)
+      inner.querySelector(".burst-price").textContent = gift.name + " · " + fmt(gift.price) + " coin";
+    if (level >= 4)
+      inner.querySelector(".burst-ribbon").textContent = "GIFT SULTAN " + fmt(gift.price) + " COIN";
     var wrap = $("#giftBurst");
-    wrap.classList.remove("show"); void wrap.offsetWidth; wrap.classList.add("show");
-    for (var i = 0; i < 5; i++) setTimeout(spawnHeart, i * 160);
-    setTimeout(function(){ wrap.classList.remove("show"); }, 1650);
+    wrap.className = "gift-burst";
+    void wrap.offsetWidth;
+    wrap.classList.add("show");
+    if (level === 2) wrap.classList.add("lvl2");
+    if (level >= 3) wrap.classList.add("mega");
+    if (level >= 4) wrap.classList.add("lvl4");
+    var hearts = [5, 10, 16, 24][level - 1];
+    for (var i = 0; i < hearts; i++) setTimeout(spawnHeart, i * 140);
+    if (level >= 2) sparkles(level === 2 ? 22 : level === 3 ? 36 : 55);
+    if (level >= 3) roomCoinRain(level === 3 ? 26 : 44);
+    if (level >= 4) confettiRain(60);
+    var dur = [1650, 2350, 2950, 4150][level - 1];
+    clearTimeout(wrap._h);
+    wrap._h = setTimeout(function(){ wrap.className = "gift-burst"; }, dur);
   }
   $$("#giftRow .gift-item").forEach(function(el){
     el.addEventListener("click", function(){
@@ -1214,7 +1377,11 @@
       addMsg("Kamu", "mengirim " + gift.name + " (" + fmt(gift.price) + " coin)", "system");
       setTimeout(function(){
         if (state.room && state.room.host === host)
-          addMsg(host.name, "Makasih banyak gift " + gift.name + "-nya");
+          addMsg(host.name, gift.price >= 1000000
+            ? "YA AMPUN, gift " + gift.name + " " + fmt(gift.price) + " coin! Makasih banyak sultan!"
+            : gift.price >= 100000
+              ? "Wah, gift " + gift.name + " " + fmt(gift.price) + " coin! Makasih banyak ya!"
+              : "Makasih banyak gift " + gift.name + "-nya");
       }, 1900);
     });
   });
@@ -1340,9 +1507,19 @@
   $("#luckyClose").addEventListener("click", function(){ $("#luckyFx").classList.remove("show"); });
   $("#luckyBanner").addEventListener("click", function(){
     openRoom(HOSTS[1]);
+    setGiftTab("lucky");
     $("#giftTray").classList.add("open");
   });
 
+  function setGiftTab(which){
+    var biasa = which === "biasa";
+    $("#tabGiftBiasa").classList.toggle("on", biasa);
+    $("#tabGiftLucky").classList.toggle("on", !biasa);
+    $("#panelGiftBiasa").classList.toggle("on", biasa);
+    $("#panelGiftLucky").classList.toggle("on", !biasa);
+  }
+  $("#tabGiftBiasa").addEventListener("click", function(){ setGiftTab("biasa"); });
+  $("#tabGiftLucky").addEventListener("click", function(){ setGiftTab("lucky"); });
   $("#giftBtn").addEventListener("click", function(){ $("#giftTray").classList.toggle("open"); });
   $("#trayTopup").addEventListener("click", function(){ closeRoom(); go("topup"); });
 
