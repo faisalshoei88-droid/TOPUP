@@ -548,25 +548,27 @@
   .round-btn.heart-btn{ color:#ff5c8a; }
   .round-btn.heart-btn:active{ transform:scale(1.15); }
   .gift-tray{
-    position:absolute; left:.7rem; right:.7rem; z-index:7; display:none;
-    bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    background:rgba(24,12,44,.92); border:1px solid var(--line); border-radius:20px;
-    padding:.85rem .8rem .7rem; backdrop-filter:blur(14px); animation:msgin .25s ease;
+    position:absolute; left:.5rem; right:.5rem; z-index:7; display:none;
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:rgba(24,12,44,.52); border:1px solid rgba(255,255,255,.16); border-radius:16px;
+    padding:.55rem .6rem .5rem; backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+    animation:msgin .25s ease; text-shadow:0 1px 8px rgba(0,0,0,.65);
   }
   .gift-tray.open{ display:block; }
-  .gift-tray .tray-head{ display:flex; align-items:center; gap:.45rem; font-weight:800; font-size:.9rem; margin-bottom:.7rem; }
+  .gift-tray .tray-head{ display:flex; align-items:center; gap:.4rem; font-weight:800; font-size:.84rem; margin-bottom:.45rem; }
+  .gift-tray .tray-head .coin-ic{ width:17px; height:17px; }
   .gift-tray .tray-head .spacer{ flex:1; }
   .gift-tray .tray-head button{ color:var(--gold); font-weight:800; font-size:.85rem; padding:.3rem .2rem; }
-  .gift-row{ display:grid; grid-template-columns:repeat(5,1fr); gap:.45rem; }
+  .gift-row{ display:grid; grid-template-columns:repeat(5,1fr); gap:.38rem; }
   .gift-item{
-    background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:14px;
-    padding:.6rem .15rem .5rem; text-align:center;
+    background:rgba(16,7,34,.42); border:1px solid rgba(255,255,255,.18); border-radius:12px;
+    padding:.42rem .08rem .38rem; text-align:center; min-height:0;
   }
   .gift-item:active{ transform:scale(.94); }
-  .gift-item svg{ width:36px; height:36px; display:block; margin:0 auto .25rem; }
-  .gift-item b{ display:block; font-size:.74rem; }
-  .gift-item span{ display:flex; align-items:center; justify-content:center; gap:.22rem;
-    color:var(--gold); font-size:.72rem; font-weight:800; margin-top:.15rem; }
+  .gift-item svg{ width:26px; height:26px; display:block; margin:0 auto .14rem; }
+  .gift-item b{ display:block; font-size:.67rem; }
+  .gift-item span{ display:flex; align-items:center; justify-content:center; gap:.2rem;
+    color:var(--gold); font-size:.68rem; font-weight:800; margin-top:.1rem; }
   .gift-item span .coin-ic{ width:13px; height:13px; }
   .hearts{ position:absolute; right:1.1rem; bottom:150px; z-index:3; pointer-events:none; }
   .hearts svg{ position:absolute; bottom:0; right:0; width:26px; height:26px; color:#ff5c8a;
@@ -602,16 +604,15 @@
   .lucky-banner span{ color:#f3e2bb; font-size:.83rem; line-height:1.4; display:block; margin-top:.1rem; }
   .lucky-banner .chev{ margin-left:auto; color:var(--gold); width:20px; height:20px; flex:none; }
   .gift-tray{ max-height:calc(100dvh - 104px); overflow-y:auto; }
-  .gift-tabs{ display:flex; background:rgba(255,255,255,.06); border:1px solid var(--line);
-    border-radius:999px; padding:4px; margin-bottom:.8rem; }
+  .gift-tabs{ display:flex; background:rgba(16,7,34,.42); border:1px solid rgba(255,255,255,.16);
+    border-radius:999px; padding:3px; margin-bottom:.5rem; }
   .gift-tabs button{ flex:1; border-radius:999px; font-weight:800; color:var(--muted);
-    padding:.55rem .2rem; font-size:.88rem; }
+    padding:.38rem .2rem; font-size:.84rem; min-height:2.15rem; }
   .gift-tabs button.on{ background:var(--grad); color:#fff; }
   .gift-tabs button.on.lucky-tab{ background:linear-gradient(92deg,#e8940a,var(--gold)); color:#4a2c00; }
   .gift-panel{ display:none; }
   .gift-panel.on{ display:block; }
-  .gift-panel .panel-note{ margin:0 0 .65rem; color:var(--muted); font-size:.8rem; line-height:1.5; }
-  .gift-item b{ min-height:1.9em; line-height:1.25; }
+  .gift-item b{ min-height:0; line-height:1.2; }
   .gift-item.mega-item{ background:linear-gradient(160deg,rgba(255,182,46,.26),rgba(255,46,126,.18));
     border-color:rgba(255,182,46,.65); }
   .gift-burst.mega{ background:radial-gradient(circle at 50% 46%,rgba(255,182,46,.34),rgba(8,3,18,.55) 62%); }
@@ -672,91 +673,96 @@
     0%{ transform:translateY(0) rotate(0deg); opacity:1; }
     100%{ transform:translateY(108dvh) rotate(720deg); opacity:.85; }
   }
-  .lucky-head{ display:flex; align-items:baseline; gap:.5rem; margin:1rem 0 .35rem; }
-  .lucky-head b{ font-size:.95rem; color:var(--gold); }
-  .lucky-head span{ margin-left:auto; font-size:.78rem; font-weight:800; color:#ffd98a; letter-spacing:.02em; }
-  .lucky-note{ margin:0 0 .65rem; color:var(--muted); font-size:.8rem; line-height:1.5; }
-  .combo-label{ display:flex; align-items:baseline; gap:.5rem; margin:.2rem 0 .5rem; font-weight:800; font-size:.88rem; }
-  .combo-label span{ margin-left:auto; color:var(--gold); font-size:.78rem; }
-  .combo-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-bottom:.55rem; }
+  .combo-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:.38rem; margin-bottom:.45rem; }
   .combo-btn{
-    border-radius:14px; padding:.55rem .15rem .5rem; text-align:center;
-    background:rgba(255,255,255,.06); border:1.5px solid var(--line); color:var(--muted);
+    border-radius:11px; padding:.34rem .1rem .3rem; text-align:center; min-height:0;
+    background:rgba(16,7,34,.45); border:1.5px solid rgba(255,255,255,.2); color:#e7dcf7;
   }
-  .combo-btn b{ display:block; font-size:1rem; line-height:1.15; }
-  .combo-btn span{ display:block; font-size:.68rem; font-weight:700; margin-top:.12rem; }
+  .combo-btn b{ display:block; font-size:.92rem; line-height:1.1; }
+  .combo-btn span{ display:block; font-size:.58rem; font-weight:800; letter-spacing:.06em; margin-top:.05rem; }
   .combo-btn.on{
     background:linear-gradient(140deg,#ffcf5c,var(--gold)); border-color:transparent; color:#4a2c00;
-    box-shadow:0 8px 20px rgba(255,182,46,.35);
+    box-shadow:0 6px 16px rgba(255,182,46,.35);
   }
   .combo-btn:active{ transform:scale(.95); }
-  .combo-info{
-    margin:0 0 .8rem; padding:.55rem .75rem; border-radius:12px; font-size:.8rem; line-height:1.5;
-    background:rgba(255,182,46,.12); border:1px solid rgba(255,182,46,.35); color:#f3e2bb;
-  }
-  .combo-info b{ color:var(--gold); }
-  .lucky-summary{ margin-top:.85rem; text-align:left; }
+  .lucky-summary{ margin-top:.55rem; text-align:left; }
   .lucky-summary .line{
-    display:flex; justify-content:space-between; gap:1rem; padding:.42rem 0;
-    border-bottom:1px dashed var(--line); font-size:.88rem; color:var(--muted);
+    display:flex; justify-content:space-between; gap:.8rem; padding:.3rem 0;
+    border-bottom:1px dashed var(--line); font-size:.82rem; color:var(--muted);
   }
-  .lucky-summary .line b{ color:#fff; white-space:nowrap; }
+  .lucky-summary .line b{ color:#fff; white-space:nowrap; text-align:right; }
   .lucky-summary .line.hot b{ color:var(--gold); }
-  .lucky-summary .line.total{ border-bottom:0; font-size:.95rem; }
+  .lucky-summary .line.total{ border-bottom:0; font-size:.88rem; }
   .lucky-summary .line.total b{ color:var(--teal); }
-  .rapid-pop{
-    position:absolute; z-index:10; pointer-events:none; transform:translateX(-50%);
-    padding:.45rem .9rem; border-radius:999px; font-weight:800; font-size:.95rem; white-space:nowrap;
-    background:rgba(10,4,22,.82); border:1px solid rgba(255,255,255,.25); color:#fff;
-    animation:rapidPop .9s ease-out forwards;
+  /* hasil gift lucky di layar room: menang besar, kalah kecil, tidak menghalangi klik */
+  .lucky-result{
+    position:absolute; left:50%; top:19%; z-index:11; pointer-events:none;
+    transform:translate(-50%,0); text-align:center; display:none; width:max-content; max-width:92%;
   }
-  .rapid-pop.win{ background:linear-gradient(92deg,#e8940a,var(--gold)); color:#4a2c00; border-color:transparent;
-    box-shadow:0 10px 26px rgba(255,182,46,.5); }
-  .rapid-pop.big{ font-size:1.25rem; padding:.6rem 1.2rem; }
-  @keyframes rapidPop{
-    0%{ opacity:0; transform:translate(-50%,14px) scale(.8); }
-    18%{ opacity:1; transform:translate(-50%,0) scale(1.06); }
-    32%{ transform:translate(-50%,-6px) scale(1); }
-    100%{ opacity:0; transform:translate(-50%,-64px) scale(1); }
+  .lucky-result.show{ display:block; animation:luckyResult 1.5s ease forwards; }
+  .lucky-result .lr-mult{
+    display:block; font-weight:800; line-height:1; font-variant-numeric:tabular-nums;
+    font-size:2rem; color:#fff; text-shadow:0 3px 18px rgba(0,0,0,.85), 0 0 26px rgba(255,182,46,.45);
   }
-  .lucky-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; }
+  .lucky-result .lr-amount{
+    display:inline-block; margin-top:.45rem; padding:.34rem .85rem; border-radius:999px;
+    font-weight:800; font-size:.92rem; color:#fff;
+    background:rgba(10,4,22,.72); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(6px);
+  }
+  .lucky-result.win .lr-mult{ font-size:4.6rem; color:var(--gold);
+    text-shadow:0 4px 0 #b96a00, 0 10px 34px rgba(0,0,0,.8), 0 0 44px rgba(255,182,46,.75); }
+  .lucky-result.win .lr-amount{ background:linear-gradient(92deg,#e8940a,var(--gold)); color:#4a2c00;
+    border-color:transparent; font-size:1.05rem; box-shadow:0 10px 26px rgba(255,182,46,.5); }
+  .lucky-result.big .lr-mult{ font-size:6rem; }
+  .lucky-result.big .lr-amount{ font-size:1.2rem; padding:.45rem 1.1rem; }
+  .lucky-result.lose .lr-mult{ font-size:1.5rem; color:#d8c9f2; text-shadow:0 2px 12px rgba(0,0,0,.85); }
+  .lucky-result.lose .lr-amount{ font-size:.8rem; padding:.26rem .7rem; color:#d8c9f2; }
+  @keyframes luckyResult{
+    0%{ opacity:0; transform:translate(-50%,18px) scale(.7); }
+    16%{ opacity:1; transform:translate(-50%,0) scale(1.08); }
+    28%{ transform:translate(-50%,-4px) scale(1); }
+    78%{ opacity:1; transform:translate(-50%,-14px) scale(1); }
+    100%{ opacity:0; transform:translate(-50%,-34px) scale(.98); }
+  }
+  .lucky-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:.38rem; }
   .lucky-item{
-    position:relative; border-radius:14px; padding:.85rem .2rem .55rem; text-align:center;
-    background:linear-gradient(160deg,rgba(255,182,46,.22),rgba(255,46,126,.14));
-    border:1px solid rgba(255,182,46,.6);
+    position:relative; border-radius:12px; padding:.42rem .08rem .38rem; text-align:center; min-height:0;
+    background:linear-gradient(160deg,rgba(255,182,46,.2),rgba(20,9,40,.42));
+    border:1px solid rgba(255,182,46,.55);
   }
   .lucky-item:active{ transform:scale(.94); }
-  .lucky-item .tag{ position:absolute; top:-8px; left:50%; transform:translateX(-50%);
-    background:var(--grad); color:#fff; font-size:.58rem; font-weight:800; letter-spacing:.08em;
-    padding:.14rem .5rem; border-radius:999px; }
-  .lucky-item svg{ width:34px; height:34px; display:block; margin:0 auto .25rem; }
-  .lucky-item b{ display:block; font-size:.74rem; line-height:1.25; }
-  .lucky-item span{ display:flex; align-items:center; justify-content:center; gap:.22rem;
-    color:var(--gold); font-size:.76rem; font-weight:800; margin-top:.15rem; }
-  .lucky-item span .coin-ic{ width:13px; height:13px; }
+  .lucky-item svg{ width:25px; height:25px; display:block; margin:0 auto .13rem; }
+  .lucky-item b{ display:block; font-size:.67rem; line-height:1.15; white-space:nowrap; }
+  .lucky-item span{ display:flex; align-items:center; justify-content:center; gap:.2rem;
+    color:var(--gold); font-size:.7rem; font-weight:800; margin-top:.1rem; }
+  .lucky-item span .coin-ic{ width:12px; height:12px; }
+  /* kartu hasil combo: ringkas di bawah, room tetap terlihat */
   .lucky-fx{
-    position:absolute; inset:0; z-index:9; display:none; place-items:center; padding:1.2rem;
-    background:rgba(8,3,18,.58); backdrop-filter:blur(3px); overflow:hidden;
+    position:absolute; left:0; right:0; z-index:9; display:none; place-items:center;
+    bottom:calc(80px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding:0 .8rem; pointer-events:none;
   }
   .lucky-fx.show{ display:grid; }
   .lucky-card{
-    position:relative; z-index:2; width:min(330px,100%); text-align:center;
-    max-height:calc(100dvh - 2.4rem); overflow-y:auto;
-    background:linear-gradient(170deg,#2c1654,#1a0c30); border:1px solid var(--line);
-    border-radius:26px; padding:1.5rem 1.2rem 1.3rem; animation:msgin .3s ease;
+    position:relative; z-index:2; width:min(340px,100%); text-align:center; pointer-events:auto;
+    max-height:calc(100dvh - 7rem); overflow-y:auto;
+    background:rgba(28,14,52,.78); border:1px solid rgba(255,255,255,.18);
+    border-radius:20px; padding:.8rem 1rem .85rem; animation:msgin .3s ease;
+    box-shadow:0 18px 44px rgba(0,0,0,.5); backdrop-filter:blur(12px);
   }
-  .lucky-card.win{ border-color:rgba(255,182,46,.75); box-shadow:0 0 0 1px rgba(255,182,46,.4), 0 24px 60px rgba(255,182,46,.28); }
-  .lucky-card .fx-icon svg{ width:76px; height:76px; }
-  .lucky-card .fx-label{ font-weight:800; letter-spacing:.1em; font-size:.72rem; color:#ffd98a; margin-top:.5rem; }
+  .lucky-card.win{ border-color:rgba(255,182,46,.75); box-shadow:0 0 0 1px rgba(255,182,46,.4), 0 20px 50px rgba(255,182,46,.28); }
+  .lucky-card .fx-icon svg{ width:40px; height:40px; }
+  .lucky-card .fx-label{ font-weight:800; letter-spacing:.09em; font-size:.64rem; color:#ffd98a; margin-top:.25rem; }
   .lucky-mult-big{
-    font-size:3.4rem; font-weight:800; line-height:1.1; color:var(--gold);
+    font-size:3.6rem; font-weight:800; line-height:1.05; color:var(--gold);
     text-shadow:0 6px 30px rgba(255,182,46,.5); font-variant-numeric:tabular-nums;
   }
+  .lucky-card.lose .lucky-mult-big{ font-size:2rem; color:#d8c9f2; text-shadow:0 3px 14px rgba(0,0,0,.6); }
   .lucky-mult-big.spinning{ animation:luckyPulse .16s ease-in-out infinite alternate; }
   @keyframes luckyPulse{ from{ transform:scale(1);} to{ transform:scale(1.07);} }
-  .lucky-card .fx-amount{ font-size:1.35rem; font-weight:800; color:var(--teal); min-height:1.7rem; }
-  .lucky-card .fx-sub{ color:var(--muted); font-size:.9rem; line-height:1.55; margin-top:.35rem; min-height:2.6rem; }
-  .lucky-card .fx-close{ margin-top:.9rem; padding:.75rem 1.6rem; border-radius:999px;
+  .lucky-card .fx-amount{ font-size:1.2rem; font-weight:800; color:var(--teal); min-height:1.45rem; }
+  .lucky-card .fx-sub{ color:var(--muted); font-size:.84rem; line-height:1.4; margin-top:.15rem; }
+  .lucky-card .fx-close{ margin-top:.6rem; padding:.55rem 1.5rem; border-radius:999px; min-height:2.4rem;
     background:var(--grad); color:#fff; font-weight:800; }
   .lucky-fx .fall-coin{ position:absolute; top:-40px; z-index:1; pointer-events:none;
     animation:coinFall linear forwards; }
@@ -828,6 +834,8 @@
     </div>
   </div>
 
+  <div class="lucky-result" id="luckyResult" aria-live="polite"></div>
+
   <div class="gift-tray" id="giftTray">
     <div class="tray-head">
       <svg class="coin-ic"><use href="#i-coin"/></svg>
@@ -840,15 +848,10 @@
       <button class="lucky-tab" id="tabGiftLucky" role="tab">Gift Lucky</button>
     </div>
     <div class="gift-panel on" id="panelGiftBiasa">
-      <p class="panel-note">Gift biasa tanpa undian, langsung terkirim ke host. Nilainya mulai <b>5.000</b> sampai <b>5.000.000 coin</b> — makin besar, makin meriah animasinya di room.</p>
       <div class="gift-row" id="giftRow"></div>
     </div>
     <div class="gift-panel" id="panelGiftLucky">
-      <div class="lucky-head" style="margin-top:0"><b>Gift Lucky</b><span>10x · 100x · 500x · 1.000x</span></div>
-      <p class="lucky-note">Pilih nilai gift lucky 100 sampai 4.000 coin, undian perkalian langsung jalan. Contoh: gift 100 coin menang 500x, saldo bertambah 100 × 500 = 50.000 coin. Kebanyakan hasil 0x atau kecil — perkalian besar sangat langka.</p>
-      <div class="combo-label">Jumlah kirim sekali klik <span id="comboPicked">1x</span></div>
-      <div class="combo-row" id="comboRow" role="group" aria-label="Pilihan jumlah kirim gift lucky"></div>
-      <p class="combo-info" id="comboInfo"></p>
+      <div class="combo-row" id="comboRow" role="group" aria-label="Pilihan jumlah kirim gift lucky: 1x, combo 10x, combo 100x, combo 1000x"></div>
       <div class="lucky-row" id="luckyRow"></div>
     </div>
   </div>
@@ -1209,6 +1212,7 @@
     $("#chatBox").innerHTML = "";
     $("#giftTray").classList.remove("open");
     $("#luckyFx").classList.remove("show");
+    $("#luckyResult").classList.remove("show");
     $("#room").classList.add("open");
     addMsg("VEYLIVE", "Selamat datang di room " + host.name + ". Jaga kesopanan ya.", "system");
     addMsg("bintang_timur", "Halo kak " + host.name + ", baru masuk nih");
@@ -1243,6 +1247,7 @@
     $("#chatBox").innerHTML = "";
     $("#giftTray").classList.remove("open");
     $("#luckyFx").classList.remove("show");
+    $("#luckyResult").classList.remove("show");
     $("#room").classList.add("open");
     addMsg("VEYLIVE", "Kamu sedang live. Penonton mulai berdatangan.", "system");
     clearTimers();
@@ -1451,7 +1456,6 @@
   function comboName(combo){ return combo === 1 ? "1x" : "Combo " + fmt(combo) + "x"; }
   function renderCombo(){
     var combo = state.luckyCombo;
-    $("#comboPicked").textContent = comboName(combo);
     $("#comboRow").innerHTML = LUCKY_COMBOS.map(function(c){
       return '<button class="combo-btn' + (c === combo ? " on" : "") + '" data-combo="' + c +
         '" aria-pressed="' + (c === combo) + '" aria-label="Kirim gift lucky ' + comboName(c) + ' sekali klik">' +
@@ -1463,11 +1467,6 @@
         renderCombo(); renderLucky();
       });
     });
-    $("#comboInfo").innerHTML = combo === 1
-      ? "Klik <b>1x</b>: klik gift-nya <b>berulang secepat yang kamu mau</b>, terserah sampai berapa kali. Tiap klik langsung terkirim dan diundi, tanpa menunggu animasi."
-      : "<b>" + comboName(combo) + "</b>: gift yang kamu pilih terkirim <b>" + fmt(combo) +
-        " kali sekaligus</b> dan undiannya jalan untuk tiap kiriman. Contoh gift 100 coin = <b>" +
-        fmt(100 * combo) + " coin</b> terpotong. Harga di tiap gift di bawah sudah total combo-nya.";
   }
   function renderLucky(){
     var combo = state.luckyCombo;
@@ -1475,8 +1474,7 @@
       var total = g.price * combo;
       return '<button class="lucky-item" data-lucky="' + i + '" aria-label="Kirim ' + g.name + " " +
         comboName(combo) + ", total " + fmt(total) + ' coin">' +
-        '<span class="tag">' + (combo === 1 ? "LUCKY" : "×" + fmt(combo)) + "</span>" + g.svg +
-        "<b>" + g.name + "</b>" +
+        g.svg + "<b>" + g.name.replace("Lucky ", "") + "</b>" +
         '<span><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(total) + "</span></button>";
     }).join("");
     $$("#luckyRow .lucky-item").forEach(function(el){
@@ -1494,7 +1492,7 @@
     return 0;
   }
   function coinRain(count){
-    var fx = $("#luckyFx");
+    var fx = $("#room");
     for (var i = 0; i < (count || 26); i++){
       var c = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       c.innerHTML = '<use href="#i-coin"/>';
@@ -1519,6 +1517,19 @@
       btn:"Top Up Coin", alt:"Pilih combo lebih kecil",
       onBtn:function(){ closeRoom(); go("topup"); }
     });
+  }
+  /* hasil di layar room: menang tampil besar (x10/x100/x500/x1000 + coin),
+     tidak menang tampil kecil singkat; tidak menghalangi klik berikutnya */
+  function showLuckyResult(mult, win){
+    var el = $("#luckyResult");
+    el.className = "lucky-result" + (mult >= 10 ? " win" : mult === 0 ? " lose" : "") +
+      (mult >= 100 ? " big" : "");
+    el.innerHTML = '<span class="lr-mult">' + fmt(mult) + 'x</span>' +
+      '<span class="lr-amount">' + (mult === 0 ? "belum beruntung" : "+" + fmt(win) + " coin") + "</span>";
+    void el.offsetWidth;
+    el.classList.add("show");
+    clearTimeout(el._h);
+    el._h = setTimeout(function(){ el.classList.remove("show"); }, 1550);
   }
   /* mode 1x: klik berulang secepatnya, tiap klik langsung terkirim + diundi,
      tray tetap terbuka dan tidak ada animasi yang menghalangi klik berikutnya */
@@ -1548,18 +1559,7 @@
     }
     syncCoin();
 
-    /* label hasil melayang, tidak menghalangi klik berikutnya */
-    var room = $("#room"), tray = $("#giftTray");
-    var pop = document.createElement("div");
-    pop.className = "rapid-pop" + (mult >= 10 ? " win" : "") + (mult >= 100 ? " big" : "");
-    pop.textContent = mult === 0
-      ? "0x · belum beruntung"
-      : fmt(mult) + "x · +" + fmt(win) + " coin";
-    var roomRect = room.getBoundingClientRect(), trayRect = tray.getBoundingClientRect();
-    pop.style.top = Math.max(70, trayRect.top - roomRect.top + trayRect.height * 0.4) + "px";
-    pop.style.left = "calc(50% + " + Math.round((Math.random() - 0.5) * 90) + "px)";
-    room.appendChild(pop);
-    setTimeout(function(){ pop.remove(); }, 950);
+    showLuckyResult(mult, win);
 
     if (mult >= 10){
       for (var i = 0; i < 5; i++) setTimeout(spawnHeart, i * 110);
@@ -1600,23 +1600,19 @@
 
     var fx = $("#luckyFx"), card = $("#luckyCard"), multEl = $("#luckyMult");
     $("#luckyIcon").innerHTML = gift.svg;
-    $("#luckyLabel").textContent = combo === 1
-      ? "GIFT LUCKY · UNDIAN PERKALIAN"
-      : "GIFT LUCKY " + comboName(combo).toUpperCase() + " · HASIL TERBAIK";
+    $("#luckyLabel").textContent = "GIFT LUCKY " + comboName(combo).toUpperCase() + " · TERBAIK";
     $("#luckyAmount").textContent = "";
-    $("#luckySub").textContent = combo === 1
-      ? "Mengundi perkalian untuk gift " + fmt(gift.price) + " coin…"
-      : "Mengundi " + fmt(combo) + " kiriman " + gift.name + " " + fmt(gift.price) + " coin…";
+    $("#luckySub").textContent = "Mengundi " + fmt(combo) + " kiriman…";
     var summaryEl = $("#luckySummary");
     summaryEl.hidden = true; summaryEl.innerHTML = "";
     $("#luckyClose").hidden = true;
-    card.classList.remove("win");
+    card.classList.remove("win", "lose");
     multEl.classList.add("spinning");
     fx.classList.add("show");
     /* animasi selama undian makin meriah sesuai jumlah combo */
     var spinHearts = combo >= 1000 ? 18 : combo >= 100 ? 12 : combo >= 10 ? 7 : 0;
     for (var h = 0; h < spinHearts; h++) setTimeout(spawnHeart, h * 130);
-    if (combo >= 100) sparkles(combo >= 1000 ? 50 : 30, fx);
+    if (combo >= 100) sparkles(combo >= 1000 ? 50 : 30);
 
     var revealed = false;
     function reveal(){
@@ -1632,6 +1628,9 @@
         $("#luckyAmount").textContent = "";
       }
       if (bestMult >= 10 || net > 0) card.classList.add("win");
+      if (bestMult === 0) card.classList.add("lose");
+      /* hasil terbaik juga tampil besar di layar room di atas kartu ringkasan */
+      if (bestMult >= 10) showLuckyResult(bestMult, gift.price * bestMult);
 
       if (combo === 1){
         $("#luckySub").textContent = totalWin > 0
@@ -1642,22 +1641,18 @@
             " coin tetap terkirim ke " + host.name + ". Saldo sekarang " + fmt(state.coin) + " coin.";
       } else {
         $("#luckySub").textContent = bestMult >= 10
-          ? "Combo selesai! Hasil terbaik kena " + fmt(bestMult) + "x. Ini ringkasannya:"
-          : net > 0
-            ? "Combo selesai, total kemenanganmu lebih besar dari coin yang keluar. Ini ringkasannya:"
-            : "Combo selesai. Ini ringkasan hasil " + fmt(combo) + " kirimanmu:";
-        var smallCount = counts[0] + counts[1] + counts[2] + counts[5];
+          ? "Menang besar! Hasil terbaik " + fmt(bestMult) + "x."
+          : net > 0 ? "Total menang lebih besar dari coin keluar."
+          : totalWin > 0 ? "Belum balik modal kali ini."
+          : "Belum beruntung kali ini.";
+        var bigHits = [10, 100, 500, 1000].filter(function(m){ return counts[m] > 0; })
+          .map(function(m){ return fmt(m) + "x ×" + fmt(counts[m]); }).join(" · ");
         summaryEl.innerHTML =
-          '<div class="line"><span>Total terkirim ke ' + host.name + '</span><b>' + fmt(combo) + "× " + gift.name + "</b></div>" +
-          '<div class="line"><span>Total coin keluar</span><b>' + fmt(totalCost) + " coin</b></div>" +
-          '<div class="line' + (counts[10] ? " hot" : "") + '"><span>Kena 10x</span><b>' + fmt(counts[10]) + " kali</b></div>" +
-          '<div class="line' + (counts[100] ? " hot" : "") + '"><span>Kena 100x</span><b>' + fmt(counts[100]) + " kali</b></div>" +
-          '<div class="line' + (counts[500] ? " hot" : "") + '"><span>Kena 500x</span><b>' + fmt(counts[500]) + " kali</b></div>" +
-          '<div class="line' + (counts[1000] ? " hot" : "") + '"><span>Kena 1.000x</span><b>' + fmt(counts[1000]) + " kali</b></div>" +
-          '<div class="line"><span>Hasil kecil (0x–5x)</span><b>' + fmt(smallCount) + " kali</b></div>" +
-          '<div class="line"><span>Total kemenangan masuk</span><b>+' + fmt(totalWin) + " coin</b></div>" +
-          '<div class="line"><span>Selisih (menang − keluar)</span><b>' + (net >= 0 ? "+" : "−") + fmt(Math.abs(net)) + " coin</b></div>" +
-          '<div class="line total"><span>Saldo terbaru</span><b>' + fmt(state.coin) + " coin</b></div>";
+          '<div class="line"><span>Terkirim ' + fmt(combo) + "× " + gift.name + '</span><b>−' + fmt(totalCost) + " coin</b></div>" +
+          '<div class="line"><span>Total menang</span><b>+' + fmt(totalWin) + " coin</b></div>" +
+          '<div class="line' + (bigHits ? " hot" : "") + '"><span>Kena besar</span><b>' + (bigHits || "tidak ada 10x ke atas") + "</b></div>" +
+          '<div class="line total"><span>Selisih · saldo</span><b>' + (net >= 0 ? "+" : "−") + fmt(Math.abs(net)) +
+            " · " + fmt(state.coin) + " coin</b></div>";
         summaryEl.hidden = false;
       }
 
@@ -1665,8 +1660,8 @@
       if (totalWin > 0){
         var coins = combo >= 1000 ? 110 : combo >= 100 ? 70 : combo >= 10 ? 40 : (bestMult >= 10 ? 26 : 0);
         if (coins) coinRain(coins);
-        if (combo >= 100) confettiRain(combo >= 1000 ? 80 : 45, fx);
-        if (combo >= 10) sparkles(combo >= 1000 ? 55 : combo >= 100 ? 38 : 22, fx);
+        if (combo >= 100) confettiRain(combo >= 1000 ? 80 : 45);
+        if (combo >= 10) sparkles(combo >= 1000 ? 55 : combo >= 100 ? 38 : 22);
         var hearts = combo >= 1000 ? 20 : combo >= 100 ? 14 : 6;
         for (var i = 0; i < hearts; i++) setTimeout(spawnHeart, i * 140);
       }
@@ -1699,16 +1694,17 @@
     if (reduced){ reveal(); return; }
     var faces = [0, 1, 2, 5, 10, 100, 500, 1000];
     var tick = 0;
-    var totalTicks = combo >= 1000 ? 34 : combo >= 100 ? 28 : combo >= 10 ? 24 : 20;
+    var totalTicks = combo >= 1000 ? 24 : combo >= 100 ? 21 : 18;
     (function spin(){
       if (tick >= totalTicks){ reveal(); return; }
       multEl.textContent = fmt(faces[Math.floor(Math.random() * faces.length)]) + "x";
-      setTimeout(spin, 40 + tick * 6);
+      setTimeout(spin, 38 + tick * 5);
       tick++;
     })();
-    setTimeout(reveal, combo >= 1000 ? 5200 : combo >= 100 ? 4600 : 3800);
+    setTimeout(reveal, 3200);
   }
-  $("#luckyClose").addEventListener("click", function(){ $("#luckyFx").classList.remove("show"); });
+  $("#luckyClose").addEventListener("click", function(){ $("#luckyFx").classList.remove("show");
+    $("#luckyResult").classList.remove("show"); });
   $("#luckyBanner").addEventListener("click", function(){
     openRoom(HOSTS[1]);
     setGiftTab("lucky");
