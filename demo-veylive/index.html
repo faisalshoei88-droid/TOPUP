@@ -130,7 +130,7 @@
   .card .shade{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,4,22,.12),transparent 35%,rgba(10,4,22,.9) 92%); }
   .card .top-row{ position:absolute; top:.6rem; left:.6rem; right:.6rem; display:flex; justify-content:space-between; align-items:center; }
   .card .meta{ position:absolute; left:.75rem; right:.75rem; bottom:.7rem; }
-  .card .name{ font-weight:800; font-size:1rem; display:flex; align-items:center; gap:.35rem; }
+  .card .name{ font-weight:800; font-size:1rem; display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; }
   .card .title{ color:#e7dcf7; font-size:.8rem; margin-top:.12rem; line-height:1.35;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .cat-tag{ font-size:.66rem; font-weight:800; letter-spacing:.05em; color:var(--gold);
@@ -448,6 +448,7 @@
               <li><b>Mau request lagu?</b> Tulis di chat room host musik.</li>
               <li><b>Gift biasa itu apa?</b> Gift tanpa undian, nilainya 5.000 sampai 5.000.000 coin, langsung terkirim ke host. Makin besar nilainya, makin mewah animasinya di room — gift 1.000.000 coin ke atas tampil layar penuh dengan hujan coin dan confetti.</li>
               <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo bertambah 50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, lalu ringkasan hasilnya tampil.</li>
+              <li><b>Room Multi itu apa?</b> Host berlabel MULTI punya room multi kursi: host besar di kiri, kursi tamu 1–5 untuk naik mic. Klik kursi kosong bertanda + untuk duduk, klik kursimu lagi untuk turun. Klik host atau kursi tamu untuk memilih penerima gift.</li>
               <li><b>Live beneran kapan?</b> Versi asli butuh server streaming; demo ini untuk melihat tampilannya dulu.</li>
             </ul>
           </div>
@@ -948,6 +949,193 @@
     8%{ opacity:1; }
     100%{ transform:translateY(110dvh) rotate(560deg); opacity:.9; }
   }
+
+  /* ---------- badge kemenangan besar di tengah room ---------- */
+  .win-badge{
+    position:absolute; left:50%; top:37%; z-index:14; pointer-events:none;
+    transform:translate(-50%,-50%); display:none; text-align:center;
+    width:min(94%,470px);
+  }
+  .win-badge.show{ display:block; animation:winBadgePop var(--dur,2s) ease forwards; }
+  @keyframes winBadgePop{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(-7deg); }
+    14%{ opacity:1; transform:translate(-50%,-50%) scale(1.14) rotate(2deg); }
+    24%{ transform:translate(-50%,-50%) scale(1) rotate(0deg); }
+    34%{ transform:translate(-50%,calc(-50% - 7px)) scale(1.02); }
+    46%{ transform:translate(-50%,-50%) scale(1); }
+    80%{ opacity:1; transform:translate(-50%,calc(-50% - 10px)) scale(1); }
+    100%{ opacity:0; transform:translate(-50%,calc(-50% - 36px)) scale(.96); }
+  }
+  .win-badge .wb-crown svg{ width:100%; height:auto; display:block; }
+  .win-badge .wb-crown{ display:block; margin:0 auto -14px; position:relative; z-index:2;
+    filter:drop-shadow(0 8px 16px rgba(0,0,0,.55)); animation:crownBob .7s ease-in-out infinite alternate; }
+  @keyframes crownBob{ from{ transform:translateY(0) rotate(-2deg);} to{ transform:translateY(-6px) rotate(2deg);} }
+  .win-badge .wb-shield{
+    position:relative; overflow:hidden; padding:1.05rem 2.1rem .8rem;
+    width:max-content; max-width:100%; margin:0 auto;
+    border-radius:30px 30px 42px 42px; border:3px solid rgba(255,255,255,.75);
+    box-shadow:0 24px 54px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.28);
+  }
+  .win-badge .wb-shield::after{
+    content:""; position:absolute; top:-40%; bottom:-40%; width:44%; left:-60%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:rotate(14deg); animation:badgeShine 1.15s ease .18s both;
+  }
+  @keyframes badgeShine{ to{ left:125%; } }
+  .win-badge .wb-num{
+    display:block; font-weight:800; line-height:.95; letter-spacing:-.02em; color:#fff;
+    font-variant-numeric:tabular-nums;
+    text-shadow:0 3px 0 rgba(0,0,0,.28), 0 8px 26px rgba(0,0,0,.55);
+  }
+  .win-badge .wb-times{
+    display:block; font-weight:800; letter-spacing:.34em; margin:.18rem 0 0 .34em;
+    color:#fff8e1; text-shadow:0 2px 10px rgba(0,0,0,.6);
+  }
+  .win-badge .wb-who{
+    display:inline-block; margin-top:.65rem; padding:.36rem .95rem; border-radius:999px;
+    background:rgba(8,3,20,.78); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(6px);
+    font-weight:800; font-size:.92rem; color:#fff; max-width:100%;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .win-badge .wb-amount{
+    display:block; width:max-content; margin:.45rem auto 0; padding:.34rem 1rem; border-radius:999px;
+    background:linear-gradient(92deg,#e8940a,#ffcf5c); color:#4a2c00;
+    font-weight:800; font-size:1rem; box-shadow:0 10px 26px rgba(255,182,46,.5);
+  }
+  /* x10 hijau · x100 merah · x500 biru-ungu · x1000 emas rainbow paling mewah */
+  .win-badge.t10 .wb-crown{ width:64px; }
+  .win-badge.t10 .wb-shield{ background:linear-gradient(160deg,#34d399,#059669 55%,#065f46); }
+  .win-badge.t10 .wb-num{ font-size:3.1rem; }
+  .win-badge.t10 .wb-times{ font-size:.95rem; }
+  .win-badge.t100 .wb-crown{ width:78px; }
+  .win-badge.t100 .wb-shield{ background:linear-gradient(160deg,#ff6b6b,#e11d2e 52%,#8f0f1d);
+    border-color:#ffd9a8; box-shadow:0 24px 54px rgba(225,29,46,.5), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.3); }
+  .win-badge.t100 .wb-num{ font-size:4rem; }
+  .win-badge.t100 .wb-times{ font-size:1.05rem; }
+  .win-badge.t500 .wb-crown{ width:92px; }
+  .win-badge.t500 .wb-shield{ background:linear-gradient(160deg,#38bdf8,#2563eb 45%,#7c3aed 85%);
+    border-color:#c4b5fd; box-shadow:0 26px 60px rgba(37,99,235,.6), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.3); }
+  .win-badge.t500 .wb-num{ font-size:4.9rem; }
+  .win-badge.t500 .wb-times{ font-size:1.18rem; }
+  .win-badge.t1000 .wb-crown{ width:112px; }
+  .win-badge.t1000 .wb-shield{
+    background:linear-gradient(120deg,#ff2e7e,#ff7a1a,#ffb62e,#2fbf71,#2563eb,#7c3aed,#ff2e7e);
+    background-size:300% 100%; animation:rainbowSlide 1.6s linear infinite;
+    border:4px solid #ffdf8a; padding:1.25rem 2.5rem .95rem;
+    box-shadow:0 30px 74px rgba(255,182,46,.65), 0 0 64px rgba(255,46,126,.55),
+      inset 0 2px 0 rgba(255,255,255,.8), inset 0 -12px 26px rgba(0,0,0,.3);
+  }
+  @keyframes rainbowSlide{ to{ background-position:300% 0; } }
+  .win-badge.t1000 .wb-num{ font-size:5.8rem;
+    text-shadow:0 4px 0 #b96a00, 0 10px 34px rgba(0,0,0,.65), 0 0 44px rgba(255,223,138,.9); }
+  .win-badge.t1000 .wb-times{ font-size:1.35rem; }
+  .win-badge.t1000 .wb-amount{ font-size:1.18rem; padding:.45rem 1.25rem; }
+  .win-badge .wb-rays{
+    position:absolute; left:50%; top:44%; width:430px; height:430px; z-index:-1;
+    transform:translate(-50%,-50%); border-radius:50%;
+    background:repeating-conic-gradient(rgba(255,207,92,.4) 0 9deg, transparent 9deg 22deg);
+    -webkit-mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);
+    mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);
+    animation:raysSpin 6s linear infinite;
+  }
+
+  /* ---------- room multi kursi: tema biru malam berbintang ---------- */
+  .multi-tag{
+    font-size:.66rem; font-weight:800; letter-spacing:.05em; color:#bfdbfe;
+    background:rgba(37,99,235,.4); border:1px solid rgba(147,197,253,.7);
+    padding:.16rem .45rem; border-radius:999px;
+  }
+  .room.multi{
+    background:
+      radial-gradient(2px 2px at 8% 18%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 22% 9%, #dbeafe, transparent),
+      radial-gradient(2.2px 2.2px at 38% 26%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 55% 12%, #bfdbfe, transparent),
+      radial-gradient(2px 2px at 71% 22%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 86% 10%, #dbeafe, transparent),
+      radial-gradient(2.2px 2.2px at 94% 34%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 15% 58%, #bfdbfe, transparent),
+      radial-gradient(2px 2px at 90% 66%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 64% 82%, #dbeafe, transparent),
+      radial-gradient(420px 300px at 85% -5%, rgba(56,189,248,.35), transparent 65%),
+      radial-gradient(460px 340px at 8% 105%, rgba(124,58,237,.4), transparent 65%),
+      linear-gradient(180deg,#0a2470,#0b2a6b 46%,#04102e);
+  }
+  .room.multi .room-media, .room.multi .room-shade{ display:none; }
+  .room.multi .chat{ max-height:19dvh; }
+  .multi-stage{
+    position:absolute; left:.6rem; right:.6rem; z-index:2; display:none;
+    top:calc(36px + 4.55rem);
+  }
+  .room.multi .multi-stage{ display:block; }
+  .multi-grid{
+    display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:1fr 1fr 1fr;
+    gap:.45rem; height:min(46dvh,400px);
+  }
+  .multi-tile{
+    position:relative; overflow:hidden; border-radius:16px; min-height:0; padding:0;
+    background:rgba(8,25,72,.58); border:1.5px solid rgba(147,197,253,.4);
+    backdrop-filter:blur(5px); color:#fff; text-align:center;
+  }
+  .multi-tile.selected-seat{
+    border-color:#ffcf5c; box-shadow:0 0 0 2px rgba(255,207,92,.75), 0 12px 30px rgba(255,182,46,.35);
+  }
+  .multi-tile.you-seat{ border-color:#2dd4bf; box-shadow:0 0 0 2px rgba(45,212,191,.6); }
+  .multi-host{ grid-column:1/5; grid-row:1/3; text-align:left; }
+  .multi-host .host-img{ position:absolute; inset:0; }
+  .multi-host .mh-shade{ position:absolute; inset:0;
+    background:linear-gradient(180deg,rgba(4,10,40,.05) 45%,rgba(4,10,40,.88)); }
+  .multi-host .mh-label{
+    position:absolute; top:.55rem; left:.6rem; z-index:2;
+    background:linear-gradient(92deg,#e8940a,#ffcf5c); color:#4a2c00;
+    font-weight:800; font-size:.68rem; letter-spacing:.08em; padding:.22rem .55rem; border-radius:999px;
+  }
+  .multi-host .mh-meta{ position:absolute; left:.7rem; right:.7rem; bottom:.6rem; z-index:2; }
+  .multi-host .mh-meta b{ display:block; font-size:1.12rem; text-shadow:0 2px 10px rgba(0,0,0,.7); }
+  .seat-num{
+    position:absolute; top:.42rem; left:.5rem; z-index:3;
+    font-weight:800; font-size:.8rem; color:#bfdbfe; text-shadow:0 1px 6px rgba(0,0,0,.8);
+  }
+  .seat-mic{ position:absolute; top:.42rem; right:.5rem; z-index:3; width:17px; height:17px; color:#93c5fd; }
+  .seat-body{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:.16rem; padding:.9rem .25rem .35rem;
+  }
+  .seat-avatar{
+    width:52px; height:52px; border-radius:50%; display:grid; place-items:center; flex:none;
+    font-weight:800; font-size:1.25rem; color:#fff; border:2.5px solid rgba(255,255,255,.8);
+    box-shadow:0 8px 20px rgba(0,0,0,.45);
+  }
+  .speaking .seat-avatar{ animation:micRing 1.1s ease-in-out infinite; }
+  @keyframes micRing{
+    0%,100%{ box-shadow:0 0 0 0 rgba(45,212,191,.75), 0 8px 20px rgba(0,0,0,.45); }
+    50%{ box-shadow:0 0 0 9px rgba(45,212,191,0), 0 8px 20px rgba(0,0,0,.45); }
+  }
+  .seat-name{ font-weight:800; font-size:.84rem; max-width:100%; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 6px rgba(0,0,0,.7); }
+  .seat-coin{
+    display:inline-flex; align-items:center; gap:.28rem; font-weight:800; font-size:.78rem;
+    color:#ffe9b0; background:rgba(4,10,40,.55); padding:.14rem .5rem; border-radius:999px;
+  }
+  .seat-coin .coin-ic{ width:14px; height:14px; }
+  .seat-plus{
+    width:52px; height:52px; border-radius:50%; display:grid; place-items:center; flex:none;
+    border:2px dashed rgba(147,197,253,.85); color:#bfdbfe; font-size:1.7rem; font-weight:700;
+    background:rgba(37,99,235,.22);
+  }
+  .seat-empty-label{ font-weight:800; font-size:.8rem; color:#bfdbfe; }
+  .seat-recipient{
+    position:absolute; left:50%; bottom:.42rem; transform:translateX(-50%); z-index:3;
+    background:linear-gradient(92deg,#e8940a,#ffcf5c); color:#4a2c00; white-space:nowrap;
+    font-weight:800; font-size:.62rem; padding:.16rem .5rem; border-radius:999px;
+  }
+  .multi-tile.selected-seat .seat-body{ padding-bottom:1.7rem; }
+  .multi-hint{
+    margin-top:.5rem; text-align:center; font-size:.78rem; font-weight:700; color:#dbeafe;
+    background:rgba(4,10,40,.5); border:1px solid rgba(147,197,253,.35);
+    border-radius:999px; padding:.42rem .8rem;
+  }
+
   /* ---------- modal & toast ---------- */
   .modal-wrap{
     position:fixed; inset:0; z-index:80; display:none; place-items:center; padding:1.2rem;
@@ -1012,14 +1200,15 @@
     </div>
   </div>
 
-  <div class="lucky-result" id="luckyResult" aria-live="polite"></div>
+  <div class="win-badge" id="winBadge" aria-live="polite" aria-label="Badge kemenangan Gift Lucky"></div>
+  <div class="multi-stage" id="multiStage" aria-label="Kursi host dan tamu naik mic"></div>
 
   <div class="gift-tray" id="giftTray" aria-label="Panel gift">
     <div class="tray-to">
       <span class="to-label">To</span>
       <span class="to-host">
         <span class="avatar host-img pos-1" id="trayHostAvatar"></span>
-        <small>Host</small>
+        <small id="trayHostTag">Host</small>
       </span>
       <span class="to-name" id="trayHostName">Host</span>
       <div class="spacer"></div>
@@ -1075,14 +1264,14 @@
 
   /* ---------- data demo ---------- */
   var HOSTS = [
-    { id:0, name:"Nadia",   cat:"Ngobrol", title:"Ngobrol santai sambil ngopi malam ini", viewers:2841, followers:"128 rb", giftCoin:48200 },
+    { id:0, name:"Nadia", multi:true,   cat:"Ngobrol", title:"Ngobrol santai sambil ngopi malam ini", viewers:2841, followers:"128 rb", giftCoin:48200 },
     { id:1, name:"Sinta",   cat:"Musik",   title:"Nyanyi request lagu, tulis judulnya ya", viewers:5120, followers:"342 rb", giftCoin:96500 },
-    { id:2, name:"Rara",    cat:"Game",    title:"Mabar santai, yang mau ikut masuk yuk", viewers:1934, followers:"86 rb",  giftCoin:21700 },
+    { id:2, name:"Rara", multi:true,    cat:"Game",    title:"Mabar santai, yang mau ikut masuk yuk", viewers:1934, followers:"86 rb",  giftCoin:21700 },
     { id:3, name:"Ayu",     cat:"Musik",   title:"Lagu daerah & dangdut koplo malam ini", viewers:3477, followers:"210 rb", giftCoin:63900 },
     { id:4, name:"Dinda",   cat:"Masak",   title:"Masak bareng: ayam geprek sambal bawang", viewers:1562, followers:"64 rb", giftCoin:15800 },
-    { id:5, name:"Kirana",  cat:"Ngobrol", title:"Karaoke & cerita seru sebelum tidur", viewers:2210, followers:"97 rb",  giftCoin:29400 }
+    { id:5, name:"Kirana", multi:true,  cat:"Ngobrol", title:"Karaoke & cerita seru sebelum tidur", viewers:2210, followers:"97 rb",  giftCoin:29400 }
   ];
-  var CATS = ["Semua","Musik","Ngobrol","Game","Masak"];
+  var CATS = ["Semua","Multi","Musik","Ngobrol","Game","Masak"];
   var GIFTERS = [
     { name:"bintang_timur", coin:128400 }, { name:"raka.pratama", coin:97200 },
     { name:"sultan_muda99", coin:81500 }, { name:"dewi.lestari", coin:64300 },
@@ -1152,7 +1341,7 @@
     giftCat:"lucky", giftPage:0, selectedGift:{ type:"lucky", idx:0 }, winBannerSeq:0,
     following:{}, history:[], cat:"Semua", query:"",
     pack:1, pay:0, liveCat:"Ngobrol",
-    room:null, timers:[], chatIdx:0, startedAt:0, peakViewers:0, earned:0
+    room:null, recipientSeat:null, timers:[], chatIdx:0, startedAt:0, peakViewers:0, earned:0
   };
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -1207,7 +1396,7 @@
   }
   function renderGrid(){
     var list = HOSTS.filter(function(h){
-      var okCat = state.cat === "Semua" || h.cat === state.cat;
+      var okCat = state.cat === "Semua" || (state.cat === "Multi" ? !!h.multi : h.cat === state.cat);
       var q = state.query.trim().toLowerCase();
       var okQ = !q || h.name.toLowerCase().indexOf(q) > -1 || h.title.toLowerCase().indexOf(q) > -1;
       return okCat && okQ;
@@ -1220,7 +1409,8 @@
         '<div class="shade"></div>' +
         '<div class="top-row"><span class="live-badge"><i></i>LIVE</span>' +
         '<span class="viewers"><svg><use href="#i-eye"/></svg>' + fmt(h.viewers) + "</span></div>" +
-        '<div class="meta"><div class="name">' + h.name + ' <span class="cat-tag">' + h.cat.toUpperCase() + "</span></div>" +
+        '<div class="meta"><div class="name">' + h.name + ' <span class="cat-tag">' + h.cat.toUpperCase() + "</span>" +
+        (h.multi ? ' <span class="multi-tag">MULTI</span>' : "") + "</div>" +
         '<div class="title">' + h.title + "</div></div></button>";
     }).join("");
     $$("#hostGrid .card").forEach(function(card){
@@ -1304,7 +1494,7 @@
 
   /* ---------- go live ---------- */
   function renderLiveCats(){
-    $("#liveCatChips").innerHTML = CATS.slice(1).map(function(c){
+    $("#liveCatChips").innerHTML = CATS.slice(1).filter(function(c){ return c !== "Multi"; }).map(function(c){
       return '<button class="chip' + (state.liveCat === c ? " on" : "") + '" data-cat="' + c + '">' + c + "</button>";
     }).join("");
     $$("#liveCatChips .chip").forEach(function(ch){
@@ -1443,6 +1633,7 @@
         var luckyGift = LUCKY_GIFTS[Math.floor(Math.random() * LUCKY_GIFTS.length)];
         var luckyName = luckyNames[Math.floor(Math.random() * luckyNames.length)];
         showWinBanner(luckyName, luckyMult, luckyGift);
+        showWinBadge(luckyName, luckyMult, luckyGift, luckyGift.price * luckyMult);
         announceWin(luckyName, luckyMult, luckyGift.name, state.room.host.name, false);
         addMsg("VEYLIVE", luckyName + " menang " + fmt(luckyMult) + "x dari " + luckyGift.name +
           " (+" + fmt(luckyGift.price * luckyMult) + " coin)", "system");
@@ -1454,8 +1645,126 @@
     }, 2600));
     state.timers.push(setInterval(viewerFn, 3000));
   }
+
+  /* ---------- room multi kursi ---------- */
+  var MIC_SVG = '<svg class="seat-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+  function freshSeats(){
+    return [
+      { name:"Raka",  coin:15630, color:"#7c3aed" },
+      { name:"Dewi",  coin:12480, color:"#ff2e7e" },
+      { name:"Putri", coin:15390, color:"#00a5cf" },
+      null,
+      null
+    ];
+  }
+  function isMultiRoom(){ return !!(state.room && state.room.type === "host" && state.room.host.multi); }
+  function giftRecipient(){
+    if (isMultiRoom() && state.recipientSeat !== null){
+      var seat = state.room.seats[state.recipientSeat];
+      if (seat && !seat.you)
+        return { name:seat.name, seat:seat, seatNo:state.recipientSeat + 1, isHost:false };
+    }
+    return { name:state.room.host.name, seat:null, seatNo:0, isHost:true };
+  }
+  function creditRecipient(recipient, amount){
+    if (recipient.isHost) state.room.host.giftCoin += amount;
+    else recipient.seat.coin += amount;
+    if (isMultiRoom()) renderMultiStage();
+  }
+  function updateTrayRecipient(){
+    if (!state.room || state.room.type !== "host") return;
+    var host = state.room.host, rec = giftRecipient();
+    var av = $("#trayHostAvatar");
+    if (rec.isHost){
+      av.className = "avatar host-img pos-" + host.id;
+      av.style.background = ""; av.textContent = "";
+      $("#trayHostName").textContent = host.name;
+      $("#trayHostTag").textContent = "Host";
+    } else {
+      av.className = "avatar letter";
+      av.style.background = rec.seat.color;
+      av.textContent = rec.name.charAt(0).toUpperCase();
+      $("#trayHostName").textContent = rec.name + " · Kursi " + rec.seatNo;
+      $("#trayHostTag").textContent = "Kursi " + rec.seatNo;
+    }
+  }
+  function renderMultiStage(){
+    var stage = $("#multiStage");
+    if (!isMultiRoom()){ stage.innerHTML = ""; return; }
+    var host = state.room.host, seats = state.room.seats;
+    var rec = giftRecipient();
+    var tiles = "";
+    tiles += '<button class="multi-tile multi-host' + (rec.isHost ? " selected-seat" : "") +
+      '" data-host-tile="1" aria-label="Pilih host ' + host.name + ' sebagai penerima gift">' +
+      '<span class="host-img pos-' + host.id + '" style="position:absolute;inset:0"></span>' +
+      '<span class="mh-shade"></span><span class="mh-label">HOST</span>' +
+      '<span class="mh-meta"><b>' + host.name + "</b>" +
+      '<span class="seat-coin"><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(host.giftCoin) + "</span></span>" +
+      (rec.isHost ? '<span class="seat-recipient">Penerima gift</span>' : "") + "</button>";
+    /* kursi 1-2 di kanan host, kursi 5-4-3 di baris bawah */
+    [0, 1, 4, 3, 2].forEach(function(i){
+      var seat = seats[i], no = i + 1;
+      var col = i === 0 || i === 1 ? "5/7" : i === 4 ? "1/3" : i === 3 ? "3/5" : "5/7";
+      var row = i === 0 ? "1" : i === 1 ? "2" : "3";
+      var cls = "multi-tile" + (seat && seat.you ? " you-seat" : "") +
+        (!rec.isHost && state.recipientSeat === i ? " selected-seat" : "") +
+        (i === 0 ? " speaking" : "");
+      var label = !seat ? "Kursi " + no + " kosong, klik untuk naik mic"
+        : seat.you ? "Kursimu, kursi " + no + ", klik untuk turun mic"
+        : "Pilih " + seat.name + " kursi " + no + " sebagai penerima gift";
+      tiles += '<button class="' + cls + '" data-seat="' + i + '" style="grid-column:' + col +
+        ";grid-row:" + row + '" aria-label="' + label + '">' +
+        '<span class="seat-num">' + no + "</span>" + (seat ? MIC_SVG : "") +
+        '<span class="seat-body">' +
+        (seat
+          ? '<span class="seat-avatar" style="background:' + seat.color + '">' +
+            seat.name.charAt(0).toUpperCase() + "</span>" +
+            '<span class="seat-name">' + seat.name + (seat.you ? " (kamu)" : "") + "</span>" +
+            '<span class="seat-coin"><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(seat.coin) + "</span>"
+          : '<span class="seat-plus">+</span><span class="seat-empty-label">Naik Mic</span>') +
+        "</span>" +
+        (!rec.isHost && state.recipientSeat === i ? '<span class="seat-recipient">Penerima gift</span>' : "") +
+        "</button>";
+    });
+    stage.innerHTML = '<div class="multi-grid">' + tiles + "</div>" +
+      '<div class="multi-hint">Penerima gift: <b>' + rec.name +
+      (rec.isHost ? " (Host)" : " (Kursi " + rec.seatNo + ")") +
+      "</b> · klik host/kursi tamu untuk ganti · kursi + untuk naik mic</div>";
+  }
+  $("#multiStage").addEventListener("click", function(e){
+    if (!isMultiRoom()) return;
+    var seats = state.room.seats;
+    if (e.target.closest("[data-host-tile]")){
+      state.recipientSeat = null;
+      renderMultiStage(); updateTrayRecipient();
+      return;
+    }
+    var btn = e.target.closest("[data-seat]");
+    if (!btn) return;
+    var i = +btn.dataset.seat, seat = seats[i];
+    if (!seat){
+      var myCoin = 0;
+      seats.forEach(function(x, j){ if (x && x.you){ myCoin = x.coin; seats[j] = null; } });
+      seats[i] = { name:"Kamu", coin:myCoin, color:"linear-gradient(140deg,#ff2e7e,#ff5c39)", you:true };
+      if (state.recipientSeat === i) state.recipientSeat = null;
+      toast("Kamu naik mic di Kursi " + (i + 1));
+      addMsg("VEYLIVE", "Kamu naik mic di Kursi " + (i + 1), "system");
+      spawnHeart();
+    } else if (seat.you){
+      seats[i] = null;
+      toast("Kamu turun dari Kursi " + (i + 1));
+      addMsg("VEYLIVE", "Kamu turun mic dari Kursi " + (i + 1), "system");
+    } else {
+      state.recipientSeat = i;
+      toast("Gift akan dikirim ke " + seat.name + " (Kursi " + (i + 1) + ")");
+    }
+    renderMultiStage(); updateTrayRecipient();
+  });
+
   function openRoom(host){
-    state.room = { type:"host", host:host };
+    state.room = { type:"host", host:host, seats:host.multi ? freshSeats() : null };
+    state.recipientSeat = null;
+    $("#room").classList.toggle("multi", !!host.multi);
     state.peakViewers = host.viewers; state.earned = 0;
     var media = $("#roomMedia");
     media.className = "room-media";
@@ -1470,18 +1779,21 @@
     $("#roomClose").hidden = false;
     $("#giftBtn").style.display = "";
     updateFollowBtn();
-    $("#trayHostAvatar").className = "avatar host-img pos-" + host.id;
-    $("#trayHostName").textContent = host.name;
+    renderMultiStage();
+    updateTrayRecipient();
     $("#chatBox").innerHTML = "";
     $("#winBanners").innerHTML = "";
     $("#giftTray").classList.remove("open");
     $("#luckyFx").classList.remove("show");
-    $("#luckyResult").classList.remove("show");
+    hideWinBadge();
     $("#room").classList.add("open");
     addMsg("VEYLIVE", "Selamat datang di room " + host.name + ". Jaga kesopanan ya.", "system");
     /* contoh banner pemenang gift lucky, seperti di aplikasi live lain */
     setTimeout(function(){
-      if (state.room && state.room.host === host) showWinBanner("bintang_timur", 100, LUCKY_GIFTS[4]);
+      if (state.room && state.room.host === host){
+        showWinBanner("bintang_timur", 100, LUCKY_GIFTS[4]);
+        showWinBadge("bintang_timur", 100, LUCKY_GIFTS[4], LUCKY_GIFTS[4].price * 100);
+      }
     }, 800);
     setTimeout(function(){
       if (state.room && state.room.host === host) showWinBanner("dewi.lestari", 500, LUCKY_GIFTS[5]);
@@ -1489,6 +1801,18 @@
     addMsg("bintang_timur", "Halo kak " + host.name + ", baru masuk nih");
     clearTimers();
     startRoomLoops(CHAT_POOL, function(){
+      if (host.multi && state.room && state.room.host === host && Math.random() < 0.4){
+        var occupied = state.room.seats.map(function(x, j){ return x ? j : -1; })
+          .filter(function(j){ return j > -1; });
+        if (occupied.length){
+          var pick = occupied[Math.floor(Math.random() * occupied.length)];
+          var amt = [100, 200, 500, 1000][Math.floor(Math.random() * 4)];
+          state.room.seats[pick].coin += amt;
+          if (state.room.seats[pick].you)
+            addMsg("VEYLIVE", "Kamu menerima gift di kursi mic (+" + fmt(amt) + " coin)", "system");
+          renderMultiStage();
+        }
+      }
       host.viewers = Math.max(400, host.viewers + Math.round((Math.random() - 0.42) * 70));
       state.peakViewers = Math.max(state.peakViewers, host.viewers);
       $("#roomViewers").textContent = fmt(host.viewers);
@@ -1496,6 +1820,9 @@
   }
   function openOwnRoom(title){
     state.room = { type:"own", title:title };
+    state.recipientSeat = null;
+    $("#room").classList.remove("multi");
+    $("#multiStage").innerHTML = "";
     state.peakViewers = 3; state.earned = 0;
     var viewers = 3;
     var media = $("#roomMedia");
@@ -1519,7 +1846,7 @@
     $("#winBanners").innerHTML = "";
     $("#giftTray").classList.remove("open");
     $("#luckyFx").classList.remove("show");
-    $("#luckyResult").classList.remove("show");
+    hideWinBadge();
     $("#room").classList.add("open");
     addMsg("VEYLIVE", "Kamu sedang live. Penonton mulai berdatangan.", "system");
     clearTimers();
@@ -1539,6 +1866,10 @@
   function closeRoom(){
     clearTimers();
     state.room = null;
+    state.recipientSeat = null;
+    $("#room").classList.remove("multi");
+    $("#multiStage").innerHTML = "";
+    hideWinBadge();
     $("#winBanners").innerHTML = "";
     $("#giftTray").classList.remove("open");
     $("#room").classList.remove("open");
@@ -1758,6 +2089,7 @@
   function sendBiasa(gift, qty){
     if (!state.room || state.room.type !== "host") return;
     var host = state.room.host;
+    var recipient = giftRecipient();
     var total = gift.price * qty;
     if (state.coin < total){
       if (qty > 1) notEnoughCombo(gift, qty, total); else notEnough(gift);
@@ -1765,18 +2097,18 @@
     }
     state.coin -= total;
     state.giftTotal += total; state.giftCount += qty;
-    host.giftCoin += total;
+    creditRecipient(recipient, total);
     state.history.push({
-      gift: gift.name + (qty > 1 ? " ×" + fmt(qty) : ""), host:host.name, price:total
+      gift: gift.name + (qty > 1 ? " ×" + fmt(qty) : ""), host:recipient.name, price:total
     });
     syncCoin();
     $("#giftTray").classList.remove("open");
-    burst(gift, "Kamu mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") + " ke " + host.name);
+    burst(gift, "Kamu mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") + " ke " + recipient.name);
     addMsg("Kamu", "mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") +
       " (" + fmt(total) + " coin)", "system");
     setTimeout(function(){
       if (state.room && state.room.host === host)
-        addMsg(host.name, total >= 1000000
+        addMsg(recipient.name, total >= 1000000
           ? "YA AMPUN, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak sultan!"
           : total >= 100000
             ? "Wah, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak ya!"
@@ -1848,47 +2180,60 @@
       onBtn:function(){ closeRoom(); go("topup"); }
     });
   }
-  /* hasil di layar room: hanya kemenangan besar yang tampil
-     (x10/x100/x500/x1000 + coin). Kalau tidak menang besar, tidak ada
-     tulisan di layar — gift cukup terkirim seperti biasa. */
-  function showLuckyResult(mult, win){
-    var el = $("#luckyResult");
-    if (mult < 10){
-      clearTimeout(el._h);
-      el.classList.remove("show");
-      el.innerHTML = "";
-      return;
-    }
-    /* hasil tampil di atas panel gift (bukan menimpa grid, bukan tertutup banner Win) */
+  /* badge kemenangan besar di tengah room, warna beda per perkalian:
+     x10 hijau, x100 merah, x500 biru-ungu, x1000 emas rainbow paling mewah.
+     Hanya menang 10x ke atas yang tampil; tidak menang = tidak ada tulisan. */
+  var CROWN_SVG = '<svg viewBox="0 0 64 44"><path d="M6 36 10 12l13 11L32 8l9 15 13-11 4 24H6Z" fill="#ffb62e"/><rect x="6" y="36" width="52" height="6" rx="3" fill="#e8940a"/><circle cx="10" cy="9" r="4.5" fill="#ffcf5c"/><circle cx="32" cy="5" r="5" fill="#ffcf5c"/><circle cx="54" cy="9" r="4.5" fill="#ffcf5c"/><circle cx="32" cy="27" r="4.6" fill="#ff2e7e"/><circle cx="19" cy="29" r="3.4" fill="#22d3c5"/><circle cx="45" cy="29" r="3.4" fill="#7c3aed"/></svg>';
+  function hideWinBadge(){
+    var el = $("#winBadge");
+    clearTimeout(el._h);
+    el.className = "win-badge";
+    el.innerHTML = "";
+  }
+  function showWinBadge(name, mult, gift, win){
+    var el = $("#winBadge");
+    if (!el || mult < 10){ hideWinBadge(); return; }
+    var tier = mult >= 1000 ? 1000 : mult >= 500 ? 500 : mult >= 100 ? 100 : 10;
+    var dur = tier === 1000 ? 3400 : tier === 500 ? 2700 : tier === 100 ? 2150 : 1750;
+    /* kalau panel gift terbuka, badge tampil di tengah area room yang terlihat di atas panel */
     var tray = $("#giftTray");
     if (tray.classList.contains("open")){
-      el.style.top = "auto";
-      el.style.bottom = (tray.offsetHeight + 12) + "px";
+      var visible = window.innerHeight - tray.offsetHeight;
+      el.style.top = Math.max(196, visible / 2 + 34) + "px";
     } else {
-      el.style.top = ""; el.style.bottom = "";
+      el.style.top = "";
     }
-    el.className = "lucky-result win" + (mult >= 100 ? " big" : "");
-    el.innerHTML = '<span class="lr-mult">' + fmt(mult) + 'x</span>' +
-      '<span class="lr-amount">+' + fmt(win) + " coin</span>";
+    el.style.setProperty("--dur", dur + "ms");
+    el.className = "win-badge t" + tier;
+    el.innerHTML = (tier >= 500 ? '<span class="wb-rays"></span>' : "") +
+      '<span class="wb-crown">' + CROWN_SVG + "</span>" +
+      '<span class="wb-shield" style="display:block"><span class="wb-num">' + fmt(mult) + '</span>' +
+      '<span class="wb-times">TIMES</span></span>' +
+      '<span class="wb-who"></span>' +
+      (win ? '<span class="wb-amount">+' + fmt(win) + " coin</span>" : "");
+    el.querySelector(".wb-who").textContent =
+      name + (gift ? " · " + gift.name : "") + " menang";
     void el.offsetWidth;
     el.classList.add("show");
     clearTimeout(el._h);
-    el._h = setTimeout(function(){ el.classList.remove("show"); }, 1550);
+    el._h = setTimeout(hideWinBadge, dur);
+    if (tier >= 500) sparkles(tier === 1000 ? 46 : 28);
+    if (tier === 1000) confettiRain(46);
   }
   /* mode 1x: klik berulang secepatnya, tiap klik langsung terkirim + diundi,
      tray tetap terbuka dan tidak ada animasi yang menghalangi klik berikutnya */
-  function sendLuckyRapid(gift, host){
+  function sendLuckyRapid(gift, host, recipient){
     if (state.coin < gift.price){ notEnough(gift); return; }
     var mult = drawLucky();
     var win = gift.price * mult;
     state.coin += win - gift.price;
     state.giftTotal += gift.price; state.giftCount++;
     state.luckyWinTotal += win;
-    host.giftCoin += gift.price;
+    creditRecipient(recipient, gift.price);
 
     /* riwayat klik beruntun untuk gift yang sama digabung jadi satu baris */
     var now = Date.now(), last = state.lastRapid;
-    if (last && last.gift === gift.name && last.host === host.name && now - last.ts < 15000){
+    if (last && last.gift === gift.name && last.host === recipient.name && now - last.ts < 15000){
       last.count++; last.cost += gift.price; last.win += win; last.ts = now;
       last.entry.gift = gift.name + " 1x ×" + fmt(last.count) + " klik" +
         (last.win > 0 ? " (menang +" + fmt(last.win) + ")" : "");
@@ -1896,14 +2241,14 @@
     } else {
       var entry = {
         gift: gift.name + " 1x" + (mult >= 10 ? " · hasil " + fmt(mult) + "x" : "") + (win > 0 ? " (+" + fmt(win) + ")" : ""),
-        host: host.name, price: gift.price
+        host: recipient.name, price: gift.price
       };
       state.history.push(entry);
-      state.lastRapid = { gift:gift.name, host:host.name, count:1, cost:gift.price, win:win, ts:now, entry:entry };
+      state.lastRapid = { gift:gift.name, host:recipient.name, count:1, cost:gift.price, win:win, ts:now, entry:entry };
     }
     syncCoin();
 
-    showLuckyResult(mult, win);
+    showWinBadge("Kamu", mult, gift, win);
 
     if (mult >= 10){
       showWinBanner("Kamu", mult, gift);
@@ -1914,20 +2259,21 @@
     if (mult >= 100){
       roomCoinRain(mult >= 500 ? 44 : 26);
       confettiRain(mult >= 500 ? 60 : 36);
-      addMsg(host.name, "Wah, kena " + fmt(mult) + "x! Selamat ya, makasih gift lucky-nya");
+      addMsg(recipient.name, "Wah, kena " + fmt(mult) + "x! Selamat ya, makasih gift lucky-nya");
     }
   }
   function sendLucky(gift){
     if (!state.room || state.room.type !== "host" || state.luckyBusy) return;
     var host = state.room.host;
+    var recipient = giftRecipient();
     var combo = state.luckyCombo;
-    if (combo === 1){ sendLuckyRapid(gift, host); return; }
+    if (combo === 1){ sendLuckyRapid(gift, host, recipient); return; }
     var totalCost = gift.price * combo;
     if (state.coin < totalCost){ notEnoughCombo(gift, combo, totalCost); return; }
     state.luckyBusy = true;
     state.coin -= totalCost;
     state.giftTotal += totalCost; state.giftCount += combo;
-    host.giftCoin += totalCost;
+    creditRecipient(recipient, totalCost);
     syncCoin();
     $("#giftTray").classList.remove("open");
     addMsg("Kamu", "mengirim " + gift.name + " " + comboName(combo) + " (" + fmt(totalCost) +
@@ -1985,7 +2331,7 @@
       if (bestMult >= 10 || net > 0) card.classList.add("win");
       /* hasil terbaik juga tampil besar di layar room + banner kemenangan di atas */
       if (bestMult >= 10){
-        showLuckyResult(bestMult, gift.price * bestMult);
+        showWinBadge("Kamu", bestMult, gift, gift.price * bestMult);
         showWinBanner("Kamu", bestMult, gift);
         announceWin("Kamu", bestMult, gift.name, host.name, true);
       }
@@ -1996,13 +2342,13 @@
               ? "Balik modal. " + fmt(gift.price) + " coin × 1 masuk lagi ke saldomu. Saldo sekarang " + fmt(state.coin) + " coin."
               : "Selamat! " + fmt(gift.price) + " coin × " + bestMult + " = " + fmt(totalWin) + " coin masuk ke saldomu. Saldo sekarang " + fmt(state.coin) + " coin.")
           : "Gift " + fmt(gift.price) +
-            " coin terkirim ke " + host.name + ". Saldo sekarang " + fmt(state.coin) + " coin.";
+            " coin terkirim ke " + recipient.name + ". Saldo sekarang " + fmt(state.coin) + " coin.";
       } else {
         $("#luckySub").textContent = bestMult >= 10
           ? "Menang besar! Hasil terbaik " + fmt(bestMult) + "x."
           : net > 0 ? "Total menang lebih besar dari coin keluar."
           : totalWin > 0 ? "Belum balik modal kali ini."
-          : "Gift terkirim ke " + host.name + ".";
+          : "Gift terkirim ke " + recipient.name + ".";
         var bigHits = [10, 100, 500, 1000].filter(function(m){ return counts[m] > 0; })
           .map(function(m){ return fmt(m) + "x ×" + fmt(counts[m]); }).join(" · ");
         summaryEl.innerHTML =
@@ -2028,7 +2374,7 @@
         gift: gift.name + " " + comboName(combo) +
           (bestMult >= 10 ? " · terbaik " + fmt(bestMult) + "x" : "") +
           (totalWin > 0 ? " (+" + fmt(totalWin) + ")" : ""),
-        host: host.name, price: totalCost
+        host: recipient.name, price: totalCost
       });
       syncCoin();
       addMsg("VEYLIVE", combo === 1
@@ -2040,7 +2386,7 @@
       if (bestMult >= 10 && state.room && state.room.host === host){
         setTimeout(function(){
           if (state.room && state.room.host === host)
-            addMsg(host.name, "Wah, kena " + fmt(bestMult) + "x! Selamat ya, makasih gift lucky-nya");
+            addMsg(recipient.name, "Wah, kena " + fmt(bestMult) + "x! Selamat ya, makasih gift lucky-nya");
         }, 1200);
       }
       if (!$("#room").classList.contains("open"))
@@ -2065,7 +2411,7 @@
     setTimeout(reveal, 3200);
   }
   $("#luckyClose").addEventListener("click", function(){ $("#luckyFx").classList.remove("show");
-    $("#luckyResult").classList.remove("show"); });
+    hideWinBadge(); });
   $("#luckyBanner").addEventListener("click", function(){
     openRoom(HOSTS[1]);
     setGiftTab("lucky");
@@ -2080,6 +2426,7 @@
     renderGiftPanel();
   }
   $("#giftBtn").addEventListener("click", function(){
+    updateTrayRecipient();
     renderGiftPanel();
     $("#giftTray").classList.toggle("open");
   });
