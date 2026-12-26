@@ -442,7 +442,7 @@
               <li><b>Coin habis?</b> Top up lewat menu Coin di bawah.</li>
               <li><b>Mau request lagu?</b> Tulis di chat room host musik.</li>
               <li><b>Gift biasa itu apa?</b> Gift tanpa undian, nilainya 5.000 sampai 5.000.000 coin, langsung terkirim ke host. Makin besar nilainya, makin mewah animasinya di room — gift 1.000.000 coin ke atas tampil layar penuh dengan hujan coin dan confetti.</li>
-              <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo bertambah 50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil.</li>
+              <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo bertambah 50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, lalu ringkasan hasilnya tampil.</li>
               <li><b>Live beneran kapan?</b> Versi asli butuh server streaming; demo ini untuk melihat tampilannya dulu.</li>
             </ul>
           </div>
@@ -676,6 +676,49 @@
   .lucky-head b{ font-size:.95rem; color:var(--gold); }
   .lucky-head span{ margin-left:auto; font-size:.78rem; font-weight:800; color:#ffd98a; letter-spacing:.02em; }
   .lucky-note{ margin:0 0 .65rem; color:var(--muted); font-size:.8rem; line-height:1.5; }
+  .combo-label{ display:flex; align-items:baseline; gap:.5rem; margin:.2rem 0 .5rem; font-weight:800; font-size:.88rem; }
+  .combo-label span{ margin-left:auto; color:var(--gold); font-size:.78rem; }
+  .combo-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-bottom:.55rem; }
+  .combo-btn{
+    border-radius:14px; padding:.55rem .15rem .5rem; text-align:center;
+    background:rgba(255,255,255,.06); border:1.5px solid var(--line); color:var(--muted);
+  }
+  .combo-btn b{ display:block; font-size:1rem; line-height:1.15; }
+  .combo-btn span{ display:block; font-size:.68rem; font-weight:700; margin-top:.12rem; }
+  .combo-btn.on{
+    background:linear-gradient(140deg,#ffcf5c,var(--gold)); border-color:transparent; color:#4a2c00;
+    box-shadow:0 8px 20px rgba(255,182,46,.35);
+  }
+  .combo-btn:active{ transform:scale(.95); }
+  .combo-info{
+    margin:0 0 .8rem; padding:.55rem .75rem; border-radius:12px; font-size:.8rem; line-height:1.5;
+    background:rgba(255,182,46,.12); border:1px solid rgba(255,182,46,.35); color:#f3e2bb;
+  }
+  .combo-info b{ color:var(--gold); }
+  .lucky-summary{ margin-top:.85rem; text-align:left; }
+  .lucky-summary .line{
+    display:flex; justify-content:space-between; gap:1rem; padding:.42rem 0;
+    border-bottom:1px dashed var(--line); font-size:.88rem; color:var(--muted);
+  }
+  .lucky-summary .line b{ color:#fff; white-space:nowrap; }
+  .lucky-summary .line.hot b{ color:var(--gold); }
+  .lucky-summary .line.total{ border-bottom:0; font-size:.95rem; }
+  .lucky-summary .line.total b{ color:var(--teal); }
+  .rapid-pop{
+    position:absolute; z-index:10; pointer-events:none; transform:translateX(-50%);
+    padding:.45rem .9rem; border-radius:999px; font-weight:800; font-size:.95rem; white-space:nowrap;
+    background:rgba(10,4,22,.82); border:1px solid rgba(255,255,255,.25); color:#fff;
+    animation:rapidPop .9s ease-out forwards;
+  }
+  .rapid-pop.win{ background:linear-gradient(92deg,#e8940a,var(--gold)); color:#4a2c00; border-color:transparent;
+    box-shadow:0 10px 26px rgba(255,182,46,.5); }
+  .rapid-pop.big{ font-size:1.25rem; padding:.6rem 1.2rem; }
+  @keyframes rapidPop{
+    0%{ opacity:0; transform:translate(-50%,14px) scale(.8); }
+    18%{ opacity:1; transform:translate(-50%,0) scale(1.06); }
+    32%{ transform:translate(-50%,-6px) scale(1); }
+    100%{ opacity:0; transform:translate(-50%,-64px) scale(1); }
+  }
   .lucky-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; }
   .lucky-item{
     position:relative; border-radius:14px; padding:.85rem .2rem .55rem; text-align:center;
@@ -698,6 +741,7 @@
   .lucky-fx.show{ display:grid; }
   .lucky-card{
     position:relative; z-index:2; width:min(330px,100%); text-align:center;
+    max-height:calc(100dvh - 2.4rem); overflow-y:auto;
     background:linear-gradient(170deg,#2c1654,#1a0c30); border:1px solid var(--line);
     border-radius:26px; padding:1.5rem 1.2rem 1.3rem; animation:msgin .3s ease;
   }
@@ -775,10 +819,11 @@
   <div class="lucky-fx" id="luckyFx" role="alertdialog" aria-label="Hasil undian Gift Lucky">
     <div class="lucky-card" id="luckyCard">
       <div class="fx-icon" id="luckyIcon"></div>
-      <div class="fx-label">GIFT LUCKY · UNDIAN PERKALIAN</div>
+      <div class="fx-label" id="luckyLabel">GIFT LUCKY · UNDIAN PERKALIAN</div>
       <div class="lucky-mult-big" id="luckyMult">?x</div>
       <div class="fx-amount" id="luckyAmount"></div>
       <div class="fx-sub" id="luckySub">Mengundi…</div>
+      <div class="lucky-summary" id="luckySummary" hidden></div>
       <button class="fx-close" id="luckyClose" hidden>Siap</button>
     </div>
   </div>
@@ -801,6 +846,9 @@
     <div class="gift-panel" id="panelGiftLucky">
       <div class="lucky-head" style="margin-top:0"><b>Gift Lucky</b><span>10x · 100x · 500x · 1.000x</span></div>
       <p class="lucky-note">Pilih nilai gift lucky 100 sampai 4.000 coin, undian perkalian langsung jalan. Contoh: gift 100 coin menang 500x, saldo bertambah 100 × 500 = 50.000 coin. Kebanyakan hasil 0x atau kecil — perkalian besar sangat langka.</p>
+      <div class="combo-label">Jumlah kirim sekali klik <span id="comboPicked">1x</span></div>
+      <div class="combo-row" id="comboRow" role="group" aria-label="Pilihan jumlah kirim gift lucky"></div>
+      <p class="combo-info" id="comboInfo"></p>
       <div class="lucky-row" id="luckyRow"></div>
     </div>
   </div>
@@ -908,7 +956,7 @@
 
   /* ---------- state ---------- */
   var state = {
-    coin:10000000, topupTotal:0, giftTotal:0, giftCount:0, luckyWinTotal:0, luckyBusy:false,
+    coin:10000000, topupTotal:0, giftTotal:0, giftCount:0, luckyWinTotal:0, luckyBusy:false, luckyCombo:1,
     following:{}, history:[], cat:"Semua", query:"",
     pack:1, pay:0, liveCat:"Ngobrol",
     room:null, timers:[], chatIdx:0, startedAt:0, peakViewers:0, earned:0
@@ -1286,8 +1334,8 @@
     if (price >= 25000) return 2;
     return 1;
   }
-  function sparkles(count){
-    var room = $("#room");
+  function sparkles(count, container){
+    var room = container || $("#room");
     var colors = ["#ffcf5c","#ff2e7e","#22d3c5","#c084fc","#ffffff"];
     for (var i = 0; i < count; i++){
       var sp = document.createElement("span");
@@ -1299,12 +1347,13 @@
       sp.style.setProperty("--dx", Math.cos(ang) * dist + "px");
       sp.style.setProperty("--dy", Math.sin(ang) * dist + "px");
       sp.style.animationDelay = (Math.random() * 0.35) + "s";
+      if (container) sp.style.zIndex = "1";
       room.appendChild(sp);
       (function(el){ setTimeout(function(){ el.remove(); }, 2100); })(sp);
     }
   }
-  function confettiRain(count){
-    var room = $("#room");
+  function confettiRain(count, container){
+    var room = container || $("#room");
     var colors = ["#ff2e7e","#ffb62e","#22d3c5","#7c3aed","#ffcf5c","#ffffff"];
     for (var i = 0; i < count; i++){
       var c = document.createElement("span");
@@ -1315,6 +1364,7 @@
       c.style.background = colors[Math.floor(Math.random() * colors.length)];
       c.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
       c.style.animationDelay = (Math.random() * 0.9) + "s";
+      if (container) c.style.zIndex = "1";
       room.appendChild(c);
       (function(el){ setTimeout(function(){ el.remove(); }, 5200); })(c);
     }
@@ -1396,12 +1446,44 @@
     });
   }
 
-  /* gift lucky */
-  $("#luckyRow").innerHTML = LUCKY_GIFTS.map(function(g,i){
-    return '<button class="lucky-item" data-lucky="' + i + '" aria-label="Kirim ' + g.name + ' ' + fmt(g.price) + ' coin">' +
-      '<span class="tag">LUCKY</span>' + g.svg + "<b>" + g.name + '</b>' +
-      '<span><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(g.price) + "</span></button>";
-  }).join("");
+  /* gift lucky + combo: 1x, combo 10x, combo 100x, combo 1000x sekali klik */
+  var LUCKY_COMBOS = [1, 10, 100, 1000];
+  function comboName(combo){ return combo === 1 ? "1x" : "Combo " + fmt(combo) + "x"; }
+  function renderCombo(){
+    var combo = state.luckyCombo;
+    $("#comboPicked").textContent = comboName(combo);
+    $("#comboRow").innerHTML = LUCKY_COMBOS.map(function(c){
+      return '<button class="combo-btn' + (c === combo ? " on" : "") + '" data-combo="' + c +
+        '" aria-pressed="' + (c === combo) + '" aria-label="Kirim gift lucky ' + comboName(c) + ' sekali klik">' +
+        "<b>" + (c === 1 ? "1x" : fmt(c) + "x") + "</b><span>" + (c === 1 ? "sekali klik" : "COMBO") + "</span></button>";
+    }).join("");
+    $$("#comboRow .combo-btn").forEach(function(el){
+      el.addEventListener("click", function(){
+        state.luckyCombo = +el.dataset.combo;
+        renderCombo(); renderLucky();
+      });
+    });
+    $("#comboInfo").innerHTML = combo === 1
+      ? "Klik <b>1x</b>: klik gift-nya <b>berulang secepat yang kamu mau</b>, terserah sampai berapa kali. Tiap klik langsung terkirim dan diundi, tanpa menunggu animasi."
+      : "<b>" + comboName(combo) + "</b>: gift yang kamu pilih terkirim <b>" + fmt(combo) +
+        " kali sekaligus</b> dan undiannya jalan untuk tiap kiriman. Contoh gift 100 coin = <b>" +
+        fmt(100 * combo) + " coin</b> terpotong. Harga di tiap gift di bawah sudah total combo-nya.";
+  }
+  function renderLucky(){
+    var combo = state.luckyCombo;
+    $("#luckyRow").innerHTML = LUCKY_GIFTS.map(function(g,i){
+      var total = g.price * combo;
+      return '<button class="lucky-item" data-lucky="' + i + '" aria-label="Kirim ' + g.name + " " +
+        comboName(combo) + ", total " + fmt(total) + ' coin">' +
+        '<span class="tag">' + (combo === 1 ? "LUCKY" : "×" + fmt(combo)) + "</span>" + g.svg +
+        "<b>" + g.name + "</b>" +
+        '<span><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(total) + "</span></button>";
+    }).join("");
+    $$("#luckyRow .lucky-item").forEach(function(el){
+      el.addEventListener("click", function(){ sendLucky(LUCKY_GIFTS[+el.dataset.lucky]); });
+    });
+  }
+  renderCombo(); renderLucky();
 
   function drawLucky(){
     var roll = Math.random() * 100, acc = 0;
@@ -1411,9 +1493,9 @@
     }
     return 0;
   }
-  function coinRain(){
+  function coinRain(count){
     var fx = $("#luckyFx");
-    for (var i = 0; i < 26; i++){
+    for (var i = 0; i < (count || 26); i++){
       var c = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       c.innerHTML = '<use href="#i-coin"/>';
       c.setAttribute("class", "fall-coin");
@@ -1426,65 +1508,189 @@
       (function(el){ setTimeout(function(){ el.remove(); }, 4200); })(c);
     }
   }
+  function notEnoughCombo(gift, combo, total){
+    $("#giftTray").classList.remove("open");
+    showModal({
+      icon:'<svg class="modal-ic"><use href="#i-coin"/></svg>',
+      title:"Saldo kurang untuk " + comboName(combo),
+      text:gift.name + " " + fmt(gift.price) + " coin × " + fmt(combo) + " kiriman butuh " +
+        fmt(total) + " coin, saldomu " + fmt(state.coin) + " coin — kurang " +
+        fmt(total - state.coin) + " coin. Top up dulu, atau pilih combo / gift yang lebih kecil.",
+      btn:"Top Up Coin", alt:"Pilih combo lebih kecil",
+      onBtn:function(){ closeRoom(); go("topup"); }
+    });
+  }
+  /* mode 1x: klik berulang secepatnya, tiap klik langsung terkirim + diundi,
+     tray tetap terbuka dan tidak ada animasi yang menghalangi klik berikutnya */
+  function sendLuckyRapid(gift, host){
+    if (state.coin < gift.price){ notEnough(gift); return; }
+    var mult = drawLucky();
+    var win = gift.price * mult;
+    state.coin += win - gift.price;
+    state.giftTotal += gift.price; state.giftCount++;
+    state.luckyWinTotal += win;
+    host.giftCoin += gift.price;
+
+    /* riwayat klik beruntun untuk gift yang sama digabung jadi satu baris */
+    var now = Date.now(), last = state.lastRapid;
+    if (last && last.gift === gift.name && last.host === host.name && now - last.ts < 15000){
+      last.count++; last.cost += gift.price; last.win += win; last.ts = now;
+      last.entry.gift = gift.name + " 1x ×" + fmt(last.count) + " klik" +
+        (last.win > 0 ? " (menang +" + fmt(last.win) + ")" : "");
+      last.entry.price = last.cost;
+    } else {
+      var entry = {
+        gift: gift.name + " 1x · hasil " + fmt(mult) + "x" + (win > 0 ? " (+" + fmt(win) + ")" : ""),
+        host: host.name, price: gift.price
+      };
+      state.history.push(entry);
+      state.lastRapid = { gift:gift.name, host:host.name, count:1, cost:gift.price, win:win, ts:now, entry:entry };
+    }
+    syncCoin();
+
+    /* label hasil melayang, tidak menghalangi klik berikutnya */
+    var room = $("#room"), tray = $("#giftTray");
+    var pop = document.createElement("div");
+    pop.className = "rapid-pop" + (mult >= 10 ? " win" : "") + (mult >= 100 ? " big" : "");
+    pop.textContent = mult === 0
+      ? "0x · belum beruntung"
+      : fmt(mult) + "x · +" + fmt(win) + " coin";
+    var roomRect = room.getBoundingClientRect(), trayRect = tray.getBoundingClientRect();
+    pop.style.top = Math.max(70, trayRect.top - roomRect.top + trayRect.height * 0.4) + "px";
+    pop.style.left = "calc(50% + " + Math.round((Math.random() - 0.5) * 90) + "px)";
+    room.appendChild(pop);
+    setTimeout(function(){ pop.remove(); }, 950);
+
+    if (mult >= 10){
+      for (var i = 0; i < 5; i++) setTimeout(spawnHeart, i * 110);
+      addMsg("VEYLIVE", "Gift Lucky Kamu: " + fmt(mult) + "x — menang +" + fmt(win) + " coin", "system");
+    }
+    if (mult >= 100){
+      roomCoinRain(mult >= 500 ? 44 : 26);
+      confettiRain(mult >= 500 ? 60 : 36);
+      addMsg(host.name, "Wah, kena " + fmt(mult) + "x! Selamat ya, makasih gift lucky-nya");
+    }
+  }
   function sendLucky(gift){
     if (!state.room || state.room.type !== "host" || state.luckyBusy) return;
     var host = state.room.host;
-    if (state.coin < gift.price){ notEnough(gift); return; }
+    var combo = state.luckyCombo;
+    if (combo === 1){ sendLuckyRapid(gift, host); return; }
+    var totalCost = gift.price * combo;
+    if (state.coin < totalCost){ notEnoughCombo(gift, combo, totalCost); return; }
     state.luckyBusy = true;
-    state.coin -= gift.price;
-    state.giftTotal += gift.price; state.giftCount++;
-    host.giftCoin += gift.price;
+    state.coin -= totalCost;
+    state.giftTotal += totalCost; state.giftCount += combo;
+    host.giftCoin += totalCost;
     syncCoin();
     $("#giftTray").classList.remove("open");
-    addMsg("Kamu", "mengirim " + gift.name + " (" + fmt(gift.price) + " coin) — undian jalan", "system");
+    addMsg("Kamu", "mengirim " + gift.name + " " + comboName(combo) + " (" + fmt(totalCost) +
+      " coin) — undian jalan" + (combo > 1 ? " " + fmt(combo) + " kali" : ""), "system");
 
-    var mult = drawLucky();
-    var win = gift.price * mult;
+    /* undian dijalankan untuk tiap kiriman */
+    var counts = { 0:0, 1:0, 2:0, 5:0, 10:0, 100:0, 500:0, 1000:0 };
+    var totalWin = 0, bestMult = 0;
+    for (var k = 0; k < combo; k++){
+      var m = drawLucky();
+      counts[m]++;
+      totalWin += gift.price * m;
+      if (m > bestMult) bestMult = m;
+    }
+    var net = totalWin - totalCost;
+
     var fx = $("#luckyFx"), card = $("#luckyCard"), multEl = $("#luckyMult");
     $("#luckyIcon").innerHTML = gift.svg;
+    $("#luckyLabel").textContent = combo === 1
+      ? "GIFT LUCKY · UNDIAN PERKALIAN"
+      : "GIFT LUCKY " + comboName(combo).toUpperCase() + " · HASIL TERBAIK";
     $("#luckyAmount").textContent = "";
-    $("#luckySub").textContent = "Mengundi perkalian untuk gift " + fmt(gift.price) + " coin…";
+    $("#luckySub").textContent = combo === 1
+      ? "Mengundi perkalian untuk gift " + fmt(gift.price) + " coin…"
+      : "Mengundi " + fmt(combo) + " kiriman " + gift.name + " " + fmt(gift.price) + " coin…";
+    var summaryEl = $("#luckySummary");
+    summaryEl.hidden = true; summaryEl.innerHTML = "";
     $("#luckyClose").hidden = true;
     card.classList.remove("win");
     multEl.classList.add("spinning");
     fx.classList.add("show");
+    /* animasi selama undian makin meriah sesuai jumlah combo */
+    var spinHearts = combo >= 1000 ? 18 : combo >= 100 ? 12 : combo >= 10 ? 7 : 0;
+    for (var h = 0; h < spinHearts; h++) setTimeout(spawnHeart, h * 130);
+    if (combo >= 100) sparkles(combo >= 1000 ? 50 : 30, fx);
 
     var revealed = false;
     function reveal(){
       if (revealed) return;
       revealed = true;
       multEl.classList.remove("spinning");
-      multEl.textContent = fmt(mult) + "x";
-      if (win > 0){
-        state.coin += win;
-        state.luckyWinTotal += win;
-        card.classList.add("win");
-        $("#luckyAmount").textContent = "+" + fmt(win) + " coin";
-        $("#luckySub").textContent = mult === 1
-          ? "Balik modal. " + fmt(gift.price) + " coin × 1 masuk lagi ke saldomu. Saldo sekarang " + fmt(state.coin) + " coin."
-          : "Selamat! " + fmt(gift.price) + " coin × " + mult + " = " + fmt(win) + " coin masuk ke saldomu. Saldo sekarang " + fmt(state.coin) + " coin.";
-        if (mult >= 10) coinRain();
-        for (var i = 0; i < 6; i++) setTimeout(spawnHeart, i * 150);
+      multEl.textContent = fmt(bestMult) + "x";
+      if (totalWin > 0){
+        state.coin += totalWin;
+        state.luckyWinTotal += totalWin;
+        $("#luckyAmount").textContent = "+" + fmt(totalWin) + " coin";
       } else {
         $("#luckyAmount").textContent = "";
-        $("#luckySub").textContent = "Belum beruntung kali ini. Gift " + fmt(gift.price) +
-          " coin tetap terkirim ke " + host.name + ". Saldo sekarang " + fmt(state.coin) + " coin.";
       }
+      if (bestMult >= 10 || net > 0) card.classList.add("win");
+
+      if (combo === 1){
+        $("#luckySub").textContent = totalWin > 0
+          ? (bestMult === 1
+              ? "Balik modal. " + fmt(gift.price) + " coin × 1 masuk lagi ke saldomu. Saldo sekarang " + fmt(state.coin) + " coin."
+              : "Selamat! " + fmt(gift.price) + " coin × " + bestMult + " = " + fmt(totalWin) + " coin masuk ke saldomu. Saldo sekarang " + fmt(state.coin) + " coin.")
+          : "Belum beruntung kali ini. Gift " + fmt(gift.price) +
+            " coin tetap terkirim ke " + host.name + ". Saldo sekarang " + fmt(state.coin) + " coin.";
+      } else {
+        $("#luckySub").textContent = bestMult >= 10
+          ? "Combo selesai! Hasil terbaik kena " + fmt(bestMult) + "x. Ini ringkasannya:"
+          : net > 0
+            ? "Combo selesai, total kemenanganmu lebih besar dari coin yang keluar. Ini ringkasannya:"
+            : "Combo selesai. Ini ringkasan hasil " + fmt(combo) + " kirimanmu:";
+        var smallCount = counts[0] + counts[1] + counts[2] + counts[5];
+        summaryEl.innerHTML =
+          '<div class="line"><span>Total terkirim ke ' + host.name + '</span><b>' + fmt(combo) + "× " + gift.name + "</b></div>" +
+          '<div class="line"><span>Total coin keluar</span><b>' + fmt(totalCost) + " coin</b></div>" +
+          '<div class="line' + (counts[10] ? " hot" : "") + '"><span>Kena 10x</span><b>' + fmt(counts[10]) + " kali</b></div>" +
+          '<div class="line' + (counts[100] ? " hot" : "") + '"><span>Kena 100x</span><b>' + fmt(counts[100]) + " kali</b></div>" +
+          '<div class="line' + (counts[500] ? " hot" : "") + '"><span>Kena 500x</span><b>' + fmt(counts[500]) + " kali</b></div>" +
+          '<div class="line' + (counts[1000] ? " hot" : "") + '"><span>Kena 1.000x</span><b>' + fmt(counts[1000]) + " kali</b></div>" +
+          '<div class="line"><span>Hasil kecil (0x–5x)</span><b>' + fmt(smallCount) + " kali</b></div>" +
+          '<div class="line"><span>Total kemenangan masuk</span><b>+' + fmt(totalWin) + " coin</b></div>" +
+          '<div class="line"><span>Selisih (menang − keluar)</span><b>' + (net >= 0 ? "+" : "−") + fmt(Math.abs(net)) + " coin</b></div>" +
+          '<div class="line total"><span>Saldo terbaru</span><b>' + fmt(state.coin) + " coin</b></div>";
+        summaryEl.hidden = false;
+      }
+
+      /* perayaan makin meriah sesuai combo dan kemenangan */
+      if (totalWin > 0){
+        var coins = combo >= 1000 ? 110 : combo >= 100 ? 70 : combo >= 10 ? 40 : (bestMult >= 10 ? 26 : 0);
+        if (coins) coinRain(coins);
+        if (combo >= 100) confettiRain(combo >= 1000 ? 80 : 45, fx);
+        if (combo >= 10) sparkles(combo >= 1000 ? 55 : combo >= 100 ? 38 : 22, fx);
+        var hearts = combo >= 1000 ? 20 : combo >= 100 ? 14 : 6;
+        for (var i = 0; i < hearts; i++) setTimeout(spawnHeart, i * 140);
+      }
+
       state.history.push({
-        gift: gift.name + " · hasil " + fmt(mult) + "x" + (win > 0 ? " (+" + fmt(win) + ")" : ""),
-        host: host.name, price: gift.price
+        gift: gift.name + " " + comboName(combo) + " · terbaik " + fmt(bestMult) + "x" +
+          (totalWin > 0 ? " (+" + fmt(totalWin) + ")" : ""),
+        host: host.name, price: totalCost
       });
       syncCoin();
-      addMsg("VEYLIVE", "Gift Lucky Kamu: " + fmt(mult) + "x" +
-        (win > 0 ? " — menang +" + fmt(win) + " coin" : " — belum beruntung"), "system");
-      if (mult >= 10 && state.room && state.room.host === host){
+      addMsg("VEYLIVE", combo === 1
+        ? "Gift Lucky Kamu: " + fmt(bestMult) + "x" +
+          (totalWin > 0 ? " — menang +" + fmt(totalWin) + " coin" : " — belum beruntung")
+        : "Gift Lucky " + comboName(combo) + " Kamu selesai: keluar " + fmt(totalCost) +
+          " coin, menang +" + fmt(totalWin) + " coin (terbaik " + fmt(bestMult) + "x)", "system");
+      if (bestMult >= 10 && state.room && state.room.host === host){
         setTimeout(function(){
           if (state.room && state.room.host === host)
-            addMsg(host.name, "Wah, menang " + fmt(mult) + "x! Selamat ya, makasih gift lucky-nya");
+            addMsg(host.name, "Wah, kena " + fmt(bestMult) + "x! Selamat ya, makasih gift lucky-nya");
         }, 1200);
       }
       if (!$("#room").classList.contains("open"))
-        toast("Gift Lucky: " + fmt(mult) + "x" + (win > 0 ? " — +" + fmt(win) + " coin" : ""));
+        toast("Gift Lucky " + comboName(combo) + ": terbaik " + fmt(bestMult) + "x" +
+          (totalWin > 0 ? " — +" + fmt(totalWin) + " coin" : ""));
       $("#luckyClose").hidden = false;
       state.luckyBusy = false;
     }
@@ -1492,18 +1698,16 @@
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced){ reveal(); return; }
     var faces = [0, 1, 2, 5, 10, 100, 500, 1000];
-    var tick = 0, totalTicks = 20;
+    var tick = 0;
+    var totalTicks = combo >= 1000 ? 34 : combo >= 100 ? 28 : combo >= 10 ? 24 : 20;
     (function spin(){
       if (tick >= totalTicks){ reveal(); return; }
       multEl.textContent = fmt(faces[Math.floor(Math.random() * faces.length)]) + "x";
-      setTimeout(spin, 40 + tick * 7);
+      setTimeout(spin, 40 + tick * 6);
       tick++;
     })();
-    setTimeout(reveal, 3400);
+    setTimeout(reveal, combo >= 1000 ? 5200 : combo >= 100 ? 4600 : 3800);
   }
-  $$("#luckyRow .lucky-item").forEach(function(el){
-    el.addEventListener("click", function(){ sendLucky(LUCKY_GIFTS[+el.dataset.lucky]); });
-  });
   $("#luckyClose").addEventListener("click", function(){ $("#luckyFx").classList.remove("show"); });
   $("#luckyBanner").addEventListener("click", function(){
     openRoom(HOSTS[1]);
