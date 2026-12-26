@@ -291,6 +291,11 @@
   </defs>
 </svg>
 
+<div class="win-ticker" aria-label="Pengumuman kemenangan Gift Lucky dari semua room">
+  <span class="ticker-badge">WIN</span>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
+</div>
+
 <div class="app">
   <header class="top">
     <div class="brand"><span class="vey">VEY</span><span class="live">LIVE</span></div>
@@ -736,6 +741,185 @@
   .lucky-item span{ display:flex; align-items:center; justify-content:center; gap:.2rem;
     color:var(--gold); font-size:.7rem; font-weight:800; margin-top:.1rem; }
   .lucky-item span .coin-ic{ width:12px; height:12px; }
+  /* ---------- teks berjalan kemenangan global di atas layar ---------- */
+  .app{ padding-top:36px; }
+  header.top{ top:36px; }
+  .room-top{ padding-top:calc(.85rem + 36px); }
+  .win-ticker{
+    position:fixed; top:0; left:50%; transform:translateX(-50%); z-index:70;
+    width:min(520px,100%); height:36px; display:flex; align-items:stretch; overflow:hidden;
+    background:linear-gradient(92deg,#7c1d5e,#c2185b 45%,#e8940a);
+    border-bottom:1px solid rgba(255,207,92,.65);
+    box-shadow:0 8px 22px rgba(0,0,0,.4);
+  }
+  .ticker-badge{
+    flex:none; display:flex; align-items:center; padding:0 .7rem; z-index:2;
+    background:linear-gradient(180deg,#ffcf5c,#ffb62e); color:#4a2c00;
+    font-weight:800; font-style:italic; font-size:.82rem; letter-spacing:.04em;
+    box-shadow:6px 0 14px rgba(0,0,0,.3);
+  }
+  .ticker-viewport{ flex:1; min-width:0; overflow:hidden; display:flex; align-items:center; }
+  .ticker-track{
+    display:inline-flex; white-space:nowrap; will-change:transform;
+    animation:tickerScroll 14s linear infinite;
+  }
+  .ticker-track span{
+    padding-right:3.2rem; font-weight:700; font-size:.88rem; color:#fff;
+    text-shadow:0 1px 6px rgba(0,0,0,.55);
+  }
+  .ticker-track b{ color:#ffe93d; font-weight:800; }
+  @keyframes tickerScroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{ animation:none; }
+  }
+
+  /* ---------- banner kemenangan di atas room ---------- */
+  .win-banners{
+    position:absolute; left:.7rem; top:calc(5.4rem + 36px); z-index:6; width:min(94%,400px);
+    display:flex; flex-direction:column; gap:.45rem; pointer-events:none;
+  }
+  .win-banner{
+    display:flex; align-items:center; gap:.55rem; min-height:52px;
+    padding:.32rem .55rem .32rem .4rem; border-radius:999px; color:#fff;
+    border:1px solid rgba(255,255,255,.45);
+    box-shadow:0 10px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.55);
+    animation:winBannerIn .45s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .win-banner.out{ animation:winBannerOut .4s ease both; }
+  .win-banner.v0{ background:linear-gradient(92deg,#16b364,#8bd450 34%,#ffb62e 72%,#ff7a1a); }
+  .win-banner.v1{ background:linear-gradient(92deg,#c026d3,#ff2e7e 52%,#ff7a1a); }
+  .win-banner.v2{ background:linear-gradient(92deg,#2563eb,#7c3aed 55%,#ff2e7e); }
+  .win-banner.v3{ background:linear-gradient(92deg,#e8940a,#ffb62e 48%,#ff2e7e); }
+  @keyframes winBannerIn{ from{ opacity:0; transform:translateX(-46px) scale(.94);} to{ opacity:1; transform:none;} }
+  @keyframes winBannerOut{ to{ opacity:0; transform:translateX(-30px) scale(.96);} }
+  .win-banner .wb-avatar{
+    width:40px; height:40px; border-radius:50%; flex:none; display:grid; place-items:center;
+    font-weight:800; font-size:1rem; color:#fff; border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 4px 12px rgba(0,0,0,.35);
+  }
+  .win-banner .wb-text{ flex:1; min-width:0; display:flex; align-items:center; gap:.42rem; }
+  .win-banner .wb-name{
+    font-weight:800; font-style:italic; font-size:.88rem; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 6px rgba(0,0,0,.45);
+  }
+  .win-banner .wb-win{ font-weight:700; font-style:italic; font-size:.9rem; text-shadow:0 1px 6px rgba(0,0,0,.45); }
+  .win-banner .wb-mult{ display:flex; flex-direction:column; align-items:center; line-height:.92; flex:none; }
+  .win-banner .wb-mult b{
+    font-size:1.85rem; font-weight:800; color:#ffe93d; letter-spacing:-.02em;
+    text-shadow:0 2px 0 #c77400, 0 4px 12px rgba(0,0,0,.5);
+  }
+  .win-banner .wb-mult small{ font-size:.52rem; font-weight:800; letter-spacing:.14em; color:#fff3d6;
+    text-shadow:0 1px 5px rgba(0,0,0,.6); }
+  .win-banner .wb-gift{ width:46px; height:46px; flex:none; display:grid; place-items:center; }
+  .win-banner .wb-gift svg{ width:46px; height:46px; filter:drop-shadow(0 5px 10px rgba(0,0,0,.45)); }
+  .win-banner .wb-chev{ width:17px; height:17px; flex:none; opacity:.9; }
+
+  /* ---------- panel gift separuh bawah, semi-transparan ---------- */
+  .gift-tray{
+    left:0; right:0; bottom:0; z-index:12; border:0; border-radius:24px 24px 0 0;
+    max-height:62dvh; overflow-y:auto; scrollbar-width:none;
+    padding:.75rem .85rem calc(.8rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:linear-gradient(165deg,rgba(43,16,84,.86),rgba(16,10,44,.84) 48%,rgba(4,42,48,.88));
+    border-top:1px solid rgba(255,255,255,.22);
+    box-shadow:0 -18px 50px rgba(0,0,0,.5);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  }
+  .gift-tray::-webkit-scrollbar{ display:none; }
+  .tray-to{ display:flex; align-items:center; gap:.55rem; margin-bottom:.35rem; }
+  .tray-to .to-label{ color:#e7dcf7; font-weight:600; font-size:.92rem; }
+  .tray-to .to-host{ display:flex; flex-direction:column; align-items:center; gap:1px; }
+  .tray-to .to-host .avatar{ width:38px; height:38px; border:2px solid rgba(255,255,255,.5); }
+  .tray-to .to-host small{
+    background:#a6f750; color:#173a00; font-weight:800; font-size:.58rem;
+    padding:.05rem .42rem; border-radius:5px; margin-top:-7px; position:relative;
+  }
+  .tray-to .to-name{ font-weight:800; font-size:.95rem; }
+  .tray-to .spacer{ flex:1; }
+  .tray-close{
+    width:36px; height:36px; border-radius:50%; display:grid; place-items:center; min-height:0;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+  }
+  .tray-close svg{ width:16px; height:16px; }
+  .gift-cat-tabs{
+    display:flex; gap:1.15rem; overflow-x:auto; scrollbar-width:none;
+    padding:.35rem .1rem 0; margin-bottom:.55rem;
+  }
+  .gift-cat-tabs::-webkit-scrollbar{ display:none; }
+  .gift-cat-tabs button{
+    flex:none; min-height:0; padding:.28rem .05rem .5rem; position:relative;
+    font-size:1.08rem; font-weight:600; color:rgba(231,220,247,.62);
+  }
+  .gift-cat-tabs button.on{ color:#fff; font-weight:800; }
+  .gift-cat-tabs button.on::after{
+    content:""; position:absolute; left:18%; right:18%; bottom:0; height:3px;
+    border-radius:99px; background:#fff;
+  }
+  .gift-pages{ overflow:hidden; }
+  .gift-pages-track{ display:flex; transition:transform .32s ease; }
+  .gift-page{
+    flex:0 0 100%; display:grid; grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(2,minmax(104px,auto)); gap:.3rem .25rem;
+  }
+  .gift-cell{
+    position:relative; min-height:0; border-radius:16px; padding:.55rem .1rem .42rem;
+    text-align:center; border:2px solid transparent; background:transparent;
+  }
+  .gift-cell:active{ transform:scale(.95); }
+  .gift-cell.selected{
+    border-color:#a6f750; background:rgba(166,247,80,.1);
+    box-shadow:0 0 0 1px rgba(166,247,80,.35), 0 8px 22px rgba(0,0,0,.3);
+  }
+  .gift-cell .cell-svg{ display:grid; place-items:center; height:60px; }
+  .gift-cell .cell-svg svg{ width:58px; height:58px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+  .gift-cell b{ display:block; font-size:.78rem; line-height:1.18; margin-top:.28rem;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gift-cell .cell-price{
+    display:flex; align-items:center; justify-content:center; gap:.24rem;
+    color:#ffe9b0; font-size:.8rem; font-weight:700; margin-top:.14rem;
+  }
+  .gift-cell .cell-price .coin-ic{ width:15px; height:15px; }
+  .lucky-tag{
+    position:absolute; top:.3rem; left:50%; transform:translateX(-8%); z-index:2;
+    background:linear-gradient(92deg,#e8940a,#ffcf5c); color:#4a2c00;
+    font-size:.6rem; font-weight:800; font-style:italic; letter-spacing:.02em;
+    padding:.14rem .5rem; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.4);
+    white-space:nowrap;
+  }
+  .tray-dots{ display:flex; justify-content:center; gap:.42rem; padding:.5rem 0 .15rem; }
+  .tray-dots button{
+    width:8px; height:8px; min-height:0; border-radius:50%; padding:0;
+    background:rgba(255,255,255,.32);
+  }
+  .tray-dots button.on{ background:#fff; width:20px; border-radius:99px; }
+  .tray-total{ text-align:center; color:#ffd98a; font-size:.8rem; font-weight:700; min-height:1.05rem; }
+  .tray-footer{ display:flex; align-items:center; gap:.55rem; margin-top:.45rem; }
+  .tray-balance{
+    display:flex; align-items:center; gap:.42rem; flex:1; min-width:0;
+    background:rgba(8,3,20,.62); border:1px solid rgba(255,255,255,.18);
+    border-radius:999px; padding:.42rem .45rem .42rem .65rem;
+    font-weight:800; font-size:.8rem; white-space:nowrap;
+  }
+  .tray-balance .coin-ic{ width:19px; height:19px; flex:none; }
+  .tray-balance .coin-balance{ overflow:hidden; text-overflow:ellipsis; }
+  .tray-plus{
+    margin-left:auto; width:30px; height:30px; min-height:0; flex:none; border-radius:8px;
+    background:#fff; color:#173a00; font-size:1.25rem; font-weight:800; line-height:1;
+    display:grid; place-items:center;
+  }
+  .qty-select{
+    flex:none; height:48px; border-radius:999px; padding:0 .55rem 0 .8rem;
+    background:rgba(8,3,20,.68); border:1px solid rgba(255,255,255,.24);
+    color:#fff; font-weight:800; font-size:.95rem; outline:0; cursor:pointer;
+  }
+  .qty-select option{ color:#1c0f33; }
+  .send-gift-btn{
+    flex:none; min-width:96px; height:52px; border-radius:16px;
+    background:linear-gradient(180deg,#c4ff7a,#93ec3f); color:#173a00;
+    font-size:1.18rem; font-weight:800; font-style:italic;
+    box-shadow:0 10px 26px rgba(147,236,63,.42), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .send-gift-btn:active{ transform:scale(.96); }
+
   /* kartu hasil combo: ringkas di bawah, room tetap terlihat */
   .lucky-fx{
     position:absolute; left:0; right:0; z-index:9; display:none; place-items:center;
@@ -818,6 +1002,7 @@
     <button class="room-close" id="roomClose" aria-label="Keluar room"><svg><use href="#i-x"/></svg></button>
   </div>
 
+  <div class="win-banners" id="winBanners" aria-live="polite" aria-label="Banner kemenangan Gift Lucky"></div>
   <div class="chat" id="chatBox" aria-live="polite"></div>
   <div class="hearts" id="heartsBox"></div>
   <div class="gift-burst" id="giftBurst"><div class="burst-inner" id="burstInner"></div></div>
@@ -836,23 +1021,34 @@
 
   <div class="lucky-result" id="luckyResult" aria-live="polite"></div>
 
-  <div class="gift-tray" id="giftTray">
-    <div class="tray-head">
-      <svg class="coin-ic"><use href="#i-coin"/></svg>
-      <span class="coin-balance">10.000.000</span> coin
+  <div class="gift-tray" id="giftTray" aria-label="Panel gift">
+    <div class="tray-to">
+      <span class="to-label">To</span>
+      <span class="to-host">
+        <span class="avatar host-img pos-1" id="trayHostAvatar"></span>
+        <small>Host</small>
+      </span>
+      <span class="to-name" id="trayHostName">Host</span>
       <div class="spacer"></div>
-      <button id="trayTopup">Top Up</button>
+      <button class="tray-close" id="trayClose" aria-label="Tutup panel gift"><svg><use href="#i-x"/></svg></button>
     </div>
-    <div class="gift-tabs" role="tablist" aria-label="Jenis gift">
-      <button class="on" id="tabGiftBiasa" role="tab">Gift Biasa</button>
-      <button class="lucky-tab" id="tabGiftLucky" role="tab">Gift Lucky</button>
-    </div>
-    <div class="gift-panel on" id="panelGiftBiasa">
-      <div class="gift-row" id="giftRow"></div>
-    </div>
-    <div class="gift-panel" id="panelGiftLucky">
-      <div class="combo-row" id="comboRow" role="group" aria-label="Pilihan jumlah kirim gift lucky: 1x, combo 10x, combo 100x, combo 1000x"></div>
-      <div class="lucky-row" id="luckyRow"></div>
+    <div class="gift-cat-tabs" id="giftCatTabs" role="tablist" aria-label="Kategori gift"></div>
+    <div class="gift-pages"><div class="gift-pages-track" id="giftPagesTrack"></div></div>
+    <div class="tray-dots" id="trayDots" aria-label="Halaman gift"></div>
+    <div class="tray-total" id="trayTotal"></div>
+    <div class="tray-footer">
+      <div class="tray-balance">
+        <svg class="coin-ic"><use href="#i-coin"/></svg>
+        <span class="coin-balance">10.000.000</span>
+        <button class="tray-plus" id="trayTopup" aria-label="Top up coin">+</button>
+      </div>
+      <select class="qty-select" id="qtySelect" aria-label="Jumlah kirim: 1x, combo 10x, combo 100x, combo 1000x">
+        <option value="1">1x</option>
+        <option value="10">10x</option>
+        <option value="100">100x</option>
+        <option value="1000">1000x</option>
+      </select>
+      <button class="send-gift-btn" id="sendGiftBtn">Send</button>
     </div>
   </div>
 
@@ -960,6 +1156,7 @@
   /* ---------- state ---------- */
   var state = {
     coin:10000000, topupTotal:0, giftTotal:0, giftCount:0, luckyWinTotal:0, luckyBusy:false, luckyCombo:1,
+    giftCat:"lucky", giftPage:0, selectedGift:{ type:"lucky", idx:0 }, winBannerSeq:0,
     following:{}, history:[], cat:"Semua", query:"",
     pack:1, pay:0, liveCat:"Ngobrol",
     room:null, timers:[], chatIdx:0, startedAt:0, peakViewers:0, earned:0
@@ -1160,6 +1357,72 @@
     while (box.children.length > 30) box.removeChild(box.firstChild);
     box.scrollTop = box.scrollHeight;
   }
+  /* banner kemenangan memanjang di atas room, tampil untuk semua penonton */
+  function showWinBanner(name, mult, gift){
+    var box = $("#winBanners");
+    if (!box || !state.room) return;
+    while (box.children.length >= 2) box.removeChild(box.firstChild);
+    var colors = ["#ff2e7e","#7c3aed","#00a5cf","#f59e0b","#10b981","#ef4444"];
+    var hash = 0;
+    for (var i = 0; i < name.length; i++) hash += name.charCodeAt(i);
+    var el = document.createElement("div");
+    el.className = "win-banner v" + (state.winBannerSeq++ % 4);
+    el.innerHTML =
+      '<span class="wb-avatar"></span>' +
+      '<span class="wb-text"><span class="wb-name"></span><span class="wb-win">Win</span>' +
+      '<span class="wb-mult"><b>' + fmt(mult) + '</b><small>TIMES</small></span></span>' +
+      '<span class="wb-gift">' + (gift ? gift.svg : "") + "</span>" +
+      '<svg class="wb-chev"><use href="#i-chev"/></svg>';
+    var av = el.querySelector(".wb-avatar");
+    av.textContent = name.charAt(0).toUpperCase();
+    av.style.background = colors[hash % colors.length];
+    el.querySelector(".wb-name").textContent = name;
+    box.appendChild(el);
+    setTimeout(function(){
+      el.classList.add("out");
+      setTimeout(function(){ el.remove(); }, 420);
+    }, 5200);
+  }
+  /* pengumuman berjalan global: kemenangan dari room mana pun tampil di semua layar */
+  var tickerQueue = [], tickerTimer = null;
+  function setTicker(html){
+    var track = $("#tickerTrack");
+    track.innerHTML = "<span>" + html + "</span><span>" + html + "</span>";
+    track.style.animation = "none";
+    void track.offsetWidth;
+    track.style.animation = "";
+  }
+  function announceWin(name, mult, giftName, roomName, immediate){
+    var html = "✦ <b>" + name + "</b> menang <b>" + fmt(mult) + " TIMES</b> di " + giftName +
+      (roomName ? " · room " + roomName : "") + " ✦";
+    if (immediate){
+      tickerQueue.unshift(html);
+      playNextTicker();
+    } else if (tickerQueue.length < 5){
+      tickerQueue.push(html);
+    }
+  }
+  function playNextTicker(){
+    if (!tickerQueue.length){ tickerTimer = null; return; }
+    setTicker(tickerQueue.shift());
+    clearTimeout(tickerTimer);
+    tickerTimer = setTimeout(playNextTicker, 14000);
+  }
+  function simulatedTickerWin(){
+    var names = ["Vey","bintang_timur","sultan_muda99","dewi.lestari","raka.pratama","putri.ayu","bagas_aja"];
+    var roll = Math.random();
+    var mult = roll < 0.58 ? 100 : roll < 0.9 ? 500 : 1000;
+    var gift = LUCKY_GIFTS[Math.floor(Math.random() * LUCKY_GIFTS.length)];
+    var host = HOSTS[Math.floor(Math.random() * HOSTS.length)];
+    announceWin(names[Math.floor(Math.random() * names.length)], mult, gift.name, host.name, false);
+  }
+  announceWin("Vey", 500, "Lucky Mahkota", "Sinta", false);
+  simulatedTickerWin();
+  playNextTicker();
+  setInterval(function(){
+    simulatedTickerWin();
+    if (!tickerTimer) playNextTicker();
+  }, 15000);
   function spawnHeart(){
     var box = $("#heartsBox");
     var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1180,11 +1443,16 @@
         String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
     }, 1000));
     state.timers.push(setInterval(function(){
-      if (state.room && state.room.type === "host" && Math.random() < 0.07){
-        var luckyNames = ["bintang_timur","sultan_muda99","raka.pratama","dewi.lestari"];
-        var luckyMult = Math.random() < 0.85 ? 10 : 100;
-        addMsg("VEYLIVE", luckyNames[Math.floor(Math.random() * luckyNames.length)] +
-          " menang " + luckyMult + "x dari Gift Lucky 100 coin (+" + fmt(100 * luckyMult) + " coin)", "system");
+      if (state.room && state.room.type === "host" && Math.random() < 0.09){
+        var luckyNames = ["bintang_timur","sultan_muda99","raka.pratama","dewi.lestari","putri.ayu","bagas_aja"];
+        var roll = Math.random();
+        var luckyMult = roll < 0.6 ? 100 : roll < 0.9 ? 500 : 1000;
+        var luckyGift = LUCKY_GIFTS[Math.floor(Math.random() * LUCKY_GIFTS.length)];
+        var luckyName = luckyNames[Math.floor(Math.random() * luckyNames.length)];
+        showWinBanner(luckyName, luckyMult, luckyGift);
+        announceWin(luckyName, luckyMult, luckyGift.name, state.room.host.name, false);
+        addMsg("VEYLIVE", luckyName + " menang " + fmt(luckyMult) + "x dari " + luckyGift.name +
+          " (+" + fmt(luckyGift.price * luckyMult) + " coin)", "system");
         return;
       }
       var m = pool[state.chatIdx % pool.length]; state.chatIdx++;
@@ -1209,12 +1477,22 @@
     $("#roomClose").hidden = false;
     $("#giftBtn").style.display = "";
     updateFollowBtn();
+    $("#trayHostAvatar").className = "avatar host-img pos-" + host.id;
+    $("#trayHostName").textContent = host.name;
     $("#chatBox").innerHTML = "";
+    $("#winBanners").innerHTML = "";
     $("#giftTray").classList.remove("open");
     $("#luckyFx").classList.remove("show");
     $("#luckyResult").classList.remove("show");
     $("#room").classList.add("open");
     addMsg("VEYLIVE", "Selamat datang di room " + host.name + ". Jaga kesopanan ya.", "system");
+    /* contoh banner pemenang gift lucky, seperti di aplikasi live lain */
+    setTimeout(function(){
+      if (state.room && state.room.host === host) showWinBanner("bintang_timur", 100, LUCKY_GIFTS[4]);
+    }, 800);
+    setTimeout(function(){
+      if (state.room && state.room.host === host) showWinBanner("dewi.lestari", 500, LUCKY_GIFTS[5]);
+    }, 1700);
     addMsg("bintang_timur", "Halo kak " + host.name + ", baru masuk nih");
     clearTimers();
     startRoomLoops(CHAT_POOL, function(){
@@ -1245,6 +1523,7 @@
     $("#giftBtn").style.display = "none";
     $("#followBtn").style.display = "none";
     $("#chatBox").innerHTML = "";
+    $("#winBanners").innerHTML = "";
     $("#giftTray").classList.remove("open");
     $("#luckyFx").classList.remove("show");
     $("#luckyResult").classList.remove("show");
@@ -1267,6 +1546,8 @@
   function closeRoom(){
     clearTimers();
     state.room = null;
+    $("#winBanners").innerHTML = "";
+    $("#giftTray").classList.remove("open");
     $("#room").classList.remove("open");
     $("#followBtn").style.display = "";
     $("#roomAvatar").style.background = "";
@@ -1325,12 +1606,78 @@
   $("#chatInput").addEventListener("keydown", function(e){ if (e.key === "Enter") sendChat(); });
   $("#heartBtn").addEventListener("click", function(){ spawnHeart(); spawnHeart(); });
 
-  /* gift */
-  $("#giftRow").innerHTML = GIFTS.map(function(g,i){
-    return '<button class="gift-item' + (g.price >= 100000 ? " mega-item" : "") + '" data-gift="' + i +
-      '" aria-label="Kirim gift biasa ' + g.name + ' ' + fmt(g.price) + ' coin">' +
-      g.svg + "<b>" + g.name + '</b><span><svg class="coin-ic"><use href="#i-coin"/></svg>' + g.short + "</span></button>";
-  }).join("");
+  /* gift: panel kategori Lucky / Deluxe / Star / VIP, grid 4x2 per halaman.
+     Gift dipilih dulu (bingkai hijau), lalu tekan Send untuk mengirim. */
+  var GIFT_CATS = [
+    { id:"lucky", label:"Lucky" }, { id:"deluxe", label:"Deluxe" },
+    { id:"star", label:"Star" }, { id:"vip", label:"VIP" }
+  ];
+  function giftsForCat(cat){
+    if (cat === "lucky")
+      return LUCKY_GIFTS.map(function(g,i){ return { type:"lucky", idx:i, gift:g }; });
+    var range = cat === "deluxe" ? [0,4] : cat === "star" ? [4,7] : [7,10];
+    return GIFTS.slice(range[0], range[1]).map(function(g,i){
+      return { type:"biasa", idx:range[0] + i, gift:g };
+    });
+  }
+  function selectedEntry(){
+    var list = giftsForCat(state.giftCat);
+    for (var i = 0; i < list.length; i++)
+      if (list[i].type === state.selectedGift.type && list[i].idx === state.selectedGift.idx) return list[i];
+    return list[0];
+  }
+  function renderGiftPanel(){
+    $("#giftCatTabs").innerHTML = GIFT_CATS.map(function(c){
+      return '<button role="tab" data-cat="' + c.id + '" class="' +
+        (state.giftCat === c.id ? "on" : "") + '" aria-selected="' + (state.giftCat === c.id) + '">' +
+        c.label + "</button>";
+    }).join("");
+    $$("#giftCatTabs button").forEach(function(el){
+      el.addEventListener("click", function(){ setGiftTab(el.dataset.cat); });
+    });
+
+    var items = giftsForCat(state.giftCat);
+    var pages = [];
+    for (var p = 0; p < items.length; p += 8) pages.push(items.slice(p, p + 8));
+    if (state.giftPage >= pages.length) state.giftPage = 0;
+    $("#giftPagesTrack").style.transform = "translateX(-" + (state.giftPage * 100) + "%)";
+    $("#giftPagesTrack").innerHTML = pages.map(function(page){
+      return '<div class="gift-page">' + page.map(function(entry){
+        var g = entry.gift;
+        var sel = entry.type === state.selectedGift.type && entry.idx === state.selectedGift.idx;
+        var displayName = entry.type === "lucky" ? g.name.replace("Lucky ", "") : g.name;
+        return '<button class="gift-cell' + (sel ? " selected" : "") + '" data-type="' + entry.type +
+          '" data-idx="' + entry.idx + '" aria-pressed="' + sel + '" aria-label="Pilih gift ' +
+          g.name + " " + fmt(g.price) + ' coin">' +
+          (entry.type === "lucky" ? '<span class="lucky-tag">Lucky</span>' : "") +
+          '<span class="cell-svg">' + g.svg + "</span><b>" + displayName + "</b>" +
+          '<span class="cell-price">' + fmt(g.price) +
+          '<svg class="coin-ic"><use href="#i-coin"/></svg></span></button>';
+      }).join("") + "</div>";
+    }).join("");
+    $$("#giftPagesTrack .gift-cell").forEach(function(el){
+      el.addEventListener("click", function(){
+        state.selectedGift = { type:el.dataset.type, idx:+el.dataset.idx };
+        renderGiftPanel();
+      });
+    });
+
+    $("#trayDots").innerHTML = pages.map(function(_, i){
+      return '<button data-page="' + i + '" class="' + (i === state.giftPage ? "on" : "") +
+        '" aria-label="Halaman gift ' + (i + 1) + '"></button>';
+    }).join("");
+    $$("#trayDots button").forEach(function(el){
+      el.addEventListener("click", function(){
+        state.giftPage = +el.dataset.page;
+        renderGiftPanel();
+      });
+    });
+
+    var entry = selectedEntry(), qty = state.luckyCombo;
+    $("#qtySelect").value = String(qty);
+    $("#trayTotal").textContent = entry.gift.name + " " + fmt(entry.gift.price) + " coin" +
+      (qty > 1 ? " × " + fmt(qty) + " = " + fmt(entry.gift.price * qty) + " coin" : "");
+  }
   /* tingkat animasi: 1 kecil sederhana, 2 menengah bercahaya+partikel,
      3 besar layar penuh sinar emas+hujan coin, 4 sultan paling mewah+confetti */
   function giftLevel(price){
@@ -1416,29 +1763,47 @@
     clearTimeout(wrap._h);
     wrap._h = setTimeout(function(){ wrap.className = "gift-burst"; }, dur);
   }
-  $$("#giftRow .gift-item").forEach(function(el){
-    el.addEventListener("click", function(){
-      if (!state.room || state.room.type !== "host") return;
-      var gift = GIFTS[+el.dataset.gift];
-      var host = state.room.host;
-      if (state.coin < gift.price){ notEnough(gift); return; }
-      state.coin -= gift.price;
-      state.giftTotal += gift.price; state.giftCount++;
-      host.giftCoin += gift.price;
-      state.history.push({ gift:gift.name, host:host.name, price:gift.price });
-      syncCoin();
-      $("#giftTray").classList.remove("open");
-      burst(gift, "Kamu mengirim " + gift.name + " ke " + host.name);
-      addMsg("Kamu", "mengirim " + gift.name + " (" + fmt(gift.price) + " coin)", "system");
-      setTimeout(function(){
-        if (state.room && state.room.host === host)
-          addMsg(host.name, gift.price >= 1000000
-            ? "YA AMPUN, gift " + gift.name + " " + fmt(gift.price) + " coin! Makasih banyak sultan!"
-            : gift.price >= 100000
-              ? "Wah, gift " + gift.name + " " + fmt(gift.price) + " coin! Makasih banyak ya!"
-              : "Makasih banyak gift " + gift.name + "-nya");
-      }, 1900);
+  function sendBiasa(gift, qty){
+    if (!state.room || state.room.type !== "host") return;
+    var host = state.room.host;
+    var total = gift.price * qty;
+    if (state.coin < total){
+      if (qty > 1) notEnoughCombo(gift, qty, total); else notEnough(gift);
+      return;
+    }
+    state.coin -= total;
+    state.giftTotal += total; state.giftCount += qty;
+    host.giftCoin += total;
+    state.history.push({
+      gift: gift.name + (qty > 1 ? " ×" + fmt(qty) : ""), host:host.name, price:total
     });
+    syncCoin();
+    $("#giftTray").classList.remove("open");
+    burst(gift, "Kamu mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") + " ke " + host.name);
+    addMsg("Kamu", "mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") +
+      " (" + fmt(total) + " coin)", "system");
+    setTimeout(function(){
+      if (state.room && state.room.host === host)
+        addMsg(host.name, total >= 1000000
+          ? "YA AMPUN, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak sultan!"
+          : total >= 100000
+            ? "Wah, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak ya!"
+            : "Makasih banyak gift " + gift.name + "-nya");
+    }, 1900);
+  }
+  /* tombol Send: kirim gift yang sedang dipilih; tekan berulang untuk kirim 1-1 */
+  $("#sendGiftBtn").addEventListener("click", function(){
+    if (!state.room || state.room.type !== "host") return;
+    var entry = selectedEntry();
+    if (entry.type === "lucky") sendLucky(entry.gift);
+    else sendBiasa(entry.gift, state.luckyCombo);
+  });
+  $("#qtySelect").addEventListener("change", function(){
+    state.luckyCombo = +this.value;
+    renderGiftPanel();
+  });
+  $("#trayClose").addEventListener("click", function(){
+    $("#giftTray").classList.remove("open");
   });
   function notEnough(gift){
     $("#giftTray").classList.remove("open");
@@ -1454,34 +1819,7 @@
   /* gift lucky + combo: 1x, combo 10x, combo 100x, combo 1000x sekali klik */
   var LUCKY_COMBOS = [1, 10, 100, 1000];
   function comboName(combo){ return combo === 1 ? "1x" : "Combo " + fmt(combo) + "x"; }
-  function renderCombo(){
-    var combo = state.luckyCombo;
-    $("#comboRow").innerHTML = LUCKY_COMBOS.map(function(c){
-      return '<button class="combo-btn' + (c === combo ? " on" : "") + '" data-combo="' + c +
-        '" aria-pressed="' + (c === combo) + '" aria-label="Kirim gift lucky ' + comboName(c) + ' sekali klik">' +
-        "<b>" + (c === 1 ? "1x" : fmt(c) + "x") + "</b><span>" + (c === 1 ? "sekali klik" : "COMBO") + "</span></button>";
-    }).join("");
-    $$("#comboRow .combo-btn").forEach(function(el){
-      el.addEventListener("click", function(){
-        state.luckyCombo = +el.dataset.combo;
-        renderCombo(); renderLucky();
-      });
-    });
-  }
-  function renderLucky(){
-    var combo = state.luckyCombo;
-    $("#luckyRow").innerHTML = LUCKY_GIFTS.map(function(g,i){
-      var total = g.price * combo;
-      return '<button class="lucky-item" data-lucky="' + i + '" aria-label="Kirim ' + g.name + " " +
-        comboName(combo) + ", total " + fmt(total) + ' coin">' +
-        g.svg + "<b>" + g.name.replace("Lucky ", "") + "</b>" +
-        '<span><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(total) + "</span></button>";
-    }).join("");
-    $$("#luckyRow .lucky-item").forEach(function(el){
-      el.addEventListener("click", function(){ sendLucky(LUCKY_GIFTS[+el.dataset.lucky]); });
-    });
-  }
-  renderCombo(); renderLucky();
+  renderGiftPanel();
 
   function drawLucky(){
     var roll = Math.random() * 100, acc = 0;
@@ -1562,6 +1900,8 @@
     showLuckyResult(mult, win);
 
     if (mult >= 10){
+      showWinBanner("Kamu", mult, gift);
+      announceWin("Kamu", mult, gift.name, host.name, true);
       for (var i = 0; i < 5; i++) setTimeout(spawnHeart, i * 110);
       addMsg("VEYLIVE", "Gift Lucky Kamu: " + fmt(mult) + "x — menang +" + fmt(win) + " coin", "system");
     }
@@ -1629,8 +1969,12 @@
       }
       if (bestMult >= 10 || net > 0) card.classList.add("win");
       if (bestMult === 0) card.classList.add("lose");
-      /* hasil terbaik juga tampil besar di layar room di atas kartu ringkasan */
-      if (bestMult >= 10) showLuckyResult(bestMult, gift.price * bestMult);
+      /* hasil terbaik juga tampil besar di layar room + banner kemenangan di atas */
+      if (bestMult >= 10){
+        showLuckyResult(bestMult, gift.price * bestMult);
+        showWinBanner("Kamu", bestMult, gift);
+        announceWin("Kamu", bestMult, gift.name, host.name, true);
+      }
 
       if (combo === 1){
         $("#luckySub").textContent = totalWin > 0
@@ -1712,15 +2056,16 @@
   });
 
   function setGiftTab(which){
-    var biasa = which === "biasa";
-    $("#tabGiftBiasa").classList.toggle("on", biasa);
-    $("#tabGiftLucky").classList.toggle("on", !biasa);
-    $("#panelGiftBiasa").classList.toggle("on", biasa);
-    $("#panelGiftLucky").classList.toggle("on", !biasa);
+    state.giftCat = which === "biasa" ? "deluxe" : which;
+    state.giftPage = 0;
+    var first = giftsForCat(state.giftCat)[0];
+    state.selectedGift = { type:first.type, idx:first.idx };
+    renderGiftPanel();
   }
-  $("#tabGiftBiasa").addEventListener("click", function(){ setGiftTab("biasa"); });
-  $("#tabGiftLucky").addEventListener("click", function(){ setGiftTab("lucky"); });
-  $("#giftBtn").addEventListener("click", function(){ $("#giftTray").classList.toggle("open"); });
+  $("#giftBtn").addEventListener("click", function(){
+    renderGiftPanel();
+    $("#giftTray").classList.toggle("open");
+  });
   $("#trayTopup").addEventListener("click", function(){ closeRoom(); go("topup"); });
 
   /* ---------- init ---------- */
