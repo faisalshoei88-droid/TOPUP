@@ -303,6 +303,7 @@
     <div class="spacer"></div>
     <button class="coin-pill" id="coinPill" aria-label="Saldo coin, buka top up">
       <svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">10.000.000</span>
+      <span class="coin-gain" aria-hidden="true"></span>
     </button>
     <button class="icon-btn" id="bellBtn" aria-label="Notifikasi"><svg><use href="#i-bell"/></svg><span class="dot"></span></button>
   </header>
@@ -376,7 +377,7 @@
     <section class="screen" id="screen-topup">
       <div class="balance-card">
         <span>Saldo Coin Kamu</span>
-        <div class="amount"><svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">10.000.000</span></div>
+        <div class="amount"><svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">10.000.000</span><span class="coin-gain" aria-hidden="true"></span></div>
         <small>Saldo demo awal 10.000.000 coin, cukup untuk mencoba gift terbesar 5.000.000 coin.</small>
       </div>
       <div class="sec-head"><h3>Pilih Paket Coin</h3></div>
@@ -402,7 +403,7 @@
         <p class="hint" style="text-align:left;margin-top:.55rem">Kirim gift lagi untuk naik ke Lv. 6 dan membuka badge emas.</p>
       </div>
       <div class="stats">
-        <div class="stat"><b class="coin-balance">10.000.000</b><span>Coin</span></div>
+        <div class="stat"><b class="coin-balance">10.000.000</b><span>Coin</span><span class="coin-gain" aria-hidden="true"></span></div>
         <div class="stat"><b id="statFollow">0</b><span>Host Diikuti</span></div>
         <div class="stat"><b id="statGift">0</b><span>Gift Terkirim</span></div>
       </div>
@@ -447,7 +448,7 @@
               <li><b>Coin habis?</b> Top up lewat menu Coin di bawah.</li>
               <li><b>Mau request lagu?</b> Tulis di chat room host musik.</li>
               <li><b>Gift biasa itu apa?</b> Gift tanpa undian, nilainya 5.000 sampai 5.000.000 coin, langsung terkirim ke host. Makin besar nilainya, makin mewah animasinya di room — gift 1.000.000 coin ke atas tampil layar penuh dengan hujan coin dan confetti.</li>
-              <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo bertambah 50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, lalu ringkasan hasilnya tampil.</li>
+              <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo langsung bertambah 50.000 coin — angka saldo di panel gift, header, dan profil naik otomatis dengan label +50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, lalu ringkasan hasilnya tampil.</li>
               <li><b>Room Multi itu apa?</b> Host berlabel MULTI punya room multi kursi: host besar di kiri, kursi tamu 1–5 untuk naik mic. Klik kursi kosong bertanda + untuk duduk, klik kursimu lagi untuk turun. Klik host atau kursi tamu untuk memilih penerima gift.</li>
               <li><b>Live beneran kapan?</b> Versi asli butuh server streaming; demo ini untuk melihat tampilannya dulu.</li>
             </ul>
@@ -915,6 +916,51 @@
   }
   .send-gift-btn:active{ transform:scale(.96); }
 
+  /* ---------- saldo coin naik saat menang gift lucky ----------
+     label +coin melayang di dekat saldo (panel gift, kartu combo, header,
+     top up, profil); angka saldo di semua tempat dihitung naik bersamaan */
+  .coin-pill,.tray-balance,.balance-card .amount,.stat,.fx-balance{ position:relative; }
+  .coin-balance{ font-variant-numeric:tabular-nums; transition:color .25s ease; }
+  .coin-balance.gain-flash{ color:#4ade80; }
+  .tray-balance.gain-flash,.coin-pill.gain-flash{
+    border-color:rgba(74,222,128,.85);
+    box-shadow:0 0 0 2px rgba(74,222,128,.35), 0 0 18px rgba(74,222,128,.4);
+  }
+  .coin-gain{
+    position:absolute; z-index:20; pointer-events:none; white-space:nowrap;
+    padding:.3rem .7rem; border-radius:999px; font-weight:800; font-size:.85rem;
+    color:#173a00; background:linear-gradient(180deg,#c4ff7a,#93ec3f);
+    box-shadow:0 10px 24px rgba(147,236,63,.45), inset 0 1px 0 rgba(255,255,255,.85);
+    opacity:0; translate:-50% 0;
+  }
+  .coin-gain.show{ animation:coinGainFloat 1.8s ease forwards; }
+  @keyframes coinGainFloat{
+    0%{ opacity:0; transform:translateY(8px) scale(.8); }
+    14%{ opacity:1; transform:translateY(0) scale(1.06); }
+    24%{ transform:translateY(-3px) scale(1); }
+    78%{ opacity:1; transform:translateY(-16px) scale(1); }
+    100%{ opacity:0; transform:translateY(-30px) scale(.97); }
+  }
+  .tray-balance .coin-gain{ left:0; bottom:calc(100% + 10px); translate:0 0; font-size:.95rem; padding:.38rem .85rem; }
+  .fx-balance .coin-gain{ left:50%; bottom:calc(100% + 8px); }
+  .coin-pill .coin-gain{ left:50%; top:calc(100% + 8px); }
+  .balance-card .amount .coin-gain{ left:2.6rem; top:calc(100% + 8px); translate:0 0; }
+  .stat .coin-gain{ left:50%; bottom:calc(100% + 6px); }
+  @media (prefers-reduced-motion: reduce){
+    .coin-gain.show{ animation:none !important; opacity:1; }
+  }
+  .fx-balance{
+    display:flex; align-items:center; justify-content:space-between; gap:.6rem;
+    margin-top:.65rem; padding:.5rem .8rem; border-radius:999px;
+    background:rgba(8,3,20,.62); border:1px solid rgba(255,182,46,.45);
+    font-weight:700; font-size:.85rem; color:#ffd98a;
+  }
+  .fx-balance .fx-balance-amt{
+    display:flex; align-items:center; gap:.4rem;
+    font-weight:800; color:#fff; font-size:.98rem;
+  }
+  .fx-balance .coin-ic{ width:20px; height:20px; flex:none; }
+
   /* kartu hasil combo: ringkas di bawah, room tetap terlihat */
   .lucky-fx{
     position:absolute; left:0; right:0; z-index:9; display:none; place-items:center;
@@ -1195,6 +1241,11 @@
       <div class="lucky-mult-big" id="luckyMult">?x</div>
       <div class="fx-amount" id="luckyAmount"></div>
       <div class="fx-sub" id="luckySub">Mengundi…</div>
+      <div class="fx-balance">
+        <span>Saldo coin kamu</span>
+        <span class="fx-balance-amt"><svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">10.000.000</span></span>
+        <span class="coin-gain" aria-hidden="true"></span>
+      </div>
       <div class="lucky-summary" id="luckySummary" hidden></div>
       <button class="fx-close" id="luckyClose" hidden>Siap</button>
     </div>
@@ -1222,6 +1273,7 @@
       <div class="tray-balance">
         <svg class="coin-ic"><use href="#i-coin"/></svg>
         <span class="coin-balance">10.000.000</span>
+        <span class="coin-gain" aria-hidden="true"></span>
         <button class="tray-plus" id="trayTopup" aria-label="Top up coin">+</button>
       </div>
       <select class="qty-select" id="qtySelect" aria-label="Jumlah kirim: 1x, combo 10x, combo 100x, combo 1000x">
@@ -1350,8 +1402,67 @@
     var t = $("#toast"); t.textContent = text; t.classList.add("show");
     clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
   }
+  /* Saldo coin satu sumber (state.coin) untuk panel gift, kartu combo,
+     header, top up, dan profil — semuanya selalu sama. Menang gift lucky:
+     angka saldo dihitung naik (count-up) sebesar kemenangan dan label
+     +coin melayang di dekat saldo, untuk kiriman 1x maupun combo. */
+  var displayedCoin = state.coin, coinRaf = null, coinAnimTarget = null, coinGainTimer = null;
+  function paintCoin(){
+    $$(".coin-balance").forEach(function(el){ el.textContent = fmt(Math.round(displayedCoin)); });
+  }
+  function animateCoinTo(target, dur){
+    if (coinRaf) cancelAnimationFrame(coinRaf);
+    coinAnimTarget = target;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || displayedCoin === target){
+      coinRaf = null; displayedCoin = target; paintCoin(); return;
+    }
+    var from = displayedCoin, start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      displayedCoin = from + (target - from) * eased;
+      paintCoin();
+      if (p < 1){ coinRaf = requestAnimationFrame(step); }
+      else { coinRaf = null; displayedCoin = target; paintCoin(); }
+    }
+    coinRaf = requestAnimationFrame(step);
+  }
+  function showCoinGain(win){
+    $$(".coin-gain").forEach(function(el){
+      el.textContent = "+" + fmt(win) + " coin";
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+    });
+    $$(".coin-balance").forEach(function(el){ el.classList.add("gain-flash"); });
+    var trayBal = $(".tray-balance"), pill = $("#coinPill");
+    if (trayBal) trayBal.classList.add("gain-flash");
+    if (pill) pill.classList.add("gain-flash");
+    clearTimeout(coinGainTimer);
+    coinGainTimer = setTimeout(function(){
+      $$(".coin-gain").forEach(function(el){ el.classList.remove("show"); });
+      $$(".gain-flash").forEach(function(el){ el.classList.remove("gain-flash"); });
+    }, 1800);
+  }
+  /* Kredit kemenangan gift lucky ke saldo pemenang (Kamu). state.coin sudah
+     termasuk win; balanceBeforeWin = saldo sesudah harga gift dipotong,
+     jadi angka naik tepat sebesar win (mis. menang 50.000 → naik 50.000).
+     Kalau animasi sebelumnya masih jalan (klik beruntun), angka lanjut
+     naik ke saldo terbaru dan label diganti kemenangan terakhir. */
+  function creditLuckyWin(win, balanceBeforeWin){
+    if (win <= 0){ syncCoin(); return; }
+    if (!coinRaf){ displayedCoin = balanceBeforeWin; paintCoin(); }
+    showCoinGain(win);
+    animateCoinTo(state.coin, win >= 100000 ? 1300 : 950);
+  }
   function syncCoin(){
-    $$(".coin-balance").forEach(function(el){ el.textContent = fmt(state.coin); });
+    if (coinRaf){
+      if (coinAnimTarget !== state.coin) animateCoinTo(state.coin, 700);
+    } else {
+      displayedCoin = state.coin; paintCoin();
+    }
     $("#walletTopup").textContent = fmt(state.topupTotal) + " coin";
     $("#walletGift").textContent = fmt(state.giftTotal) + " coin";
     $("#walletLucky").textContent = fmt(state.luckyWinTotal) + " coin";
@@ -2226,7 +2337,9 @@
     if (state.coin < gift.price){ notEnough(gift); return; }
     var mult = drawLucky();
     var win = gift.price * mult;
-    state.coin += win - gift.price;
+    state.coin -= gift.price;
+    var balanceBeforeWin = state.coin;
+    state.coin += win;
     state.giftTotal += gift.price; state.giftCount++;
     state.luckyWinTotal += win;
     creditRecipient(recipient, gift.price);
@@ -2246,6 +2359,8 @@
       state.history.push(entry);
       state.lastRapid = { gift:gift.name, host:recipient.name, count:1, cost:gift.price, win:win, ts:now, entry:entry };
     }
+    /* kemenangan otomatis masuk saldo: angka naik + label +coin di panel gift */
+    creditLuckyWin(win, balanceBeforeWin);
     syncCoin();
 
     showWinBadge("Kamu", mult, gift, win);
@@ -2322,9 +2437,12 @@
         $("#luckyLabel").textContent = "GIFT LUCKY " + comboName(combo).toUpperCase() + " · TERKIRIM";
       }
       if (totalWin > 0){
+        var balanceBeforeWin = state.coin;
         state.coin += totalWin;
         state.luckyWinTotal += totalWin;
         $("#luckyAmount").textContent = "+" + fmt(totalWin) + " coin";
+        /* total kemenangan combo otomatis masuk saldo: angka naik + label +coin */
+        creditLuckyWin(totalWin, balanceBeforeWin);
       } else {
         $("#luckyAmount").textContent = "";
       }
@@ -2355,8 +2473,8 @@
           '<div class="line"><span>Terkirim ' + fmt(combo) + "× " + gift.name + '</span><b>−' + fmt(totalCost) + " coin</b></div>" +
           '<div class="line"><span>Total menang</span><b>+' + fmt(totalWin) + " coin</b></div>" +
           '<div class="line' + (bigHits ? " hot" : "") + '"><span>Kena besar</span><b>' + (bigHits || "tidak ada 10x ke atas") + "</b></div>" +
-          '<div class="line total"><span>Selisih · saldo</span><b>' + (net >= 0 ? "+" : "−") + fmt(Math.abs(net)) +
-            " · " + fmt(state.coin) + " coin</b></div>";
+          '<div class="line total"><span>Selisih</span><b>' + (net >= 0 ? "+" : "−") + fmt(Math.abs(net)) +
+            " coin</b></div>";
         summaryEl.hidden = false;
       }
 
