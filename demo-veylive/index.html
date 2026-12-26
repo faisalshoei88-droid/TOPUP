@@ -699,7 +699,7 @@
     border:1px solid rgba(255,182,46,.55);
   }
   .lucky-item:active{ transform:scale(.94); }
-  .lucky-item svg{ width:25px; height:25px; display:block; margin:0 auto .13rem; }
+  .lucky-item svg{ width:21px; height:21px; display:block; margin:0 auto .13rem; }
   .lucky-item b{ display:block; font-size:.67rem; line-height:1.15; white-space:nowrap; }
   .lucky-item span{ display:flex; align-items:center; justify-content:center; gap:.2rem;
     color:var(--gold); font-size:.7rem; font-weight:800; margin-top:.1rem; }
@@ -738,12 +738,12 @@
 
   /* ---------- banner kemenangan di atas room ---------- */
   .win-banners{
-    position:absolute; left:.7rem; top:calc(4.35rem + 24px); z-index:6; width:min(86%,320px);
+    position:absolute; left:.7rem; top:calc(4.35rem + 24px); z-index:6; width:min(78%,262px);
     display:flex; flex-direction:column; gap:.3rem; pointer-events:none;
   }
   .win-banner{
-    display:flex; align-items:center; gap:.38rem; min-height:34px;
-    padding:.16rem .45rem .16rem .28rem; border-radius:999px; color:#fff;
+    display:flex; align-items:center; gap:.32rem; min-height:28px;
+    padding:.1rem .4rem .1rem .22rem; border-radius:999px; color:#fff;
     border:1px solid rgba(255,255,255,.45);
     box-shadow:0 6px 16px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.55);
     animation:winBannerIn .45s cubic-bezier(.2,1.4,.4,1) both;
@@ -756,8 +756,8 @@
   @keyframes winBannerIn{ from{ opacity:0; transform:translateX(-46px) scale(.94);} to{ opacity:1; transform:none;} }
   @keyframes winBannerOut{ to{ opacity:0; transform:translateX(-30px) scale(.96);} }
   .win-banner .wb-avatar{
-    width:27px; height:27px; border-radius:50%; flex:none; display:grid; place-items:center;
-    font-weight:800; font-size:.78rem; color:#fff; border:1.5px solid rgba(255,255,255,.85);
+    width:22px; height:22px; border-radius:50%; flex:none; display:grid; place-items:center;
+    font-weight:800; font-size:.68rem; color:#fff; border:1.5px solid rgba(255,255,255,.85);
     box-shadow:0 3px 8px rgba(0,0,0,.35);
   }
   .win-banner .wb-text{ flex:1; min-width:0; display:flex; align-items:center; gap:.3rem; }
@@ -768,63 +768,67 @@
   .win-banner .wb-win{ font-weight:700; font-style:italic; font-size:.74rem; text-shadow:0 1px 6px rgba(0,0,0,.45); }
   .win-banner .wb-mult{ display:flex; flex-direction:column; align-items:center; line-height:.92; flex:none; }
   .win-banner .wb-mult b{
-    font-size:1.12rem; font-weight:800; color:#ffe93d; letter-spacing:-.02em;
+    font-size:.95rem; font-weight:800; color:#ffe93d; letter-spacing:-.02em;
     text-shadow:0 1.5px 0 #c77400, 0 3px 8px rgba(0,0,0,.5);
   }
   .win-banner .wb-mult small{ font-size:.42rem; font-weight:800; letter-spacing:.14em; color:#fff3d6;
     text-shadow:0 1px 5px rgba(0,0,0,.6); }
-  .win-banner .wb-gift{ width:29px; height:29px; flex:none; display:grid; place-items:center; }
-  .win-banner .wb-gift svg{ width:29px; height:29px; filter:drop-shadow(0 3px 7px rgba(0,0,0,.45)); }
+  .win-banner .wb-gift{ width:22px; height:22px; flex:none; display:grid; place-items:center; }
+  .win-banner .wb-gift svg{ width:22px; height:22px; filter:drop-shadow(0 3px 7px rgba(0,0,0,.45)); }
   .win-banner .wb-chev{ width:13px; height:13px; flex:none; opacity:.9; }
 
-  /* ---------- panel gift separuh bawah, semi-transparan ---------- */
+  /* ---------- panel gift seperempat layar di bawah ----------
+     Tab + penerima sebaris, grid 4x2 ikon kecil, saldo + jumlah + Send
+     tetap di dalam panel; host tetap terlihat besar di atasnya. */
   .gift-tray{
-    left:0; right:0; bottom:0; z-index:12; border:0; border-radius:24px 24px 0 0;
-    max-height:62dvh; overflow-y:auto; scrollbar-width:none;
-    padding:.75rem .85rem calc(.8rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    left:0; right:0; bottom:0; z-index:12; border:0; border-radius:18px 18px 0 0;
+    max-height:27dvh; overflow-y:auto; scrollbar-width:none;
+    padding:.45rem .65rem calc(.5rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     background:linear-gradient(165deg,#2b1054,#100a2c 48%,#042a30);
     border-top:1px solid rgba(255,255,255,.22);
     box-shadow:0 -18px 50px rgba(0,0,0,.5);
     backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
   }
   .gift-tray::-webkit-scrollbar{ display:none; }
-  .tray-to{ display:flex; align-items:center; gap:.55rem; margin-bottom:.35rem; }
-  .tray-to .to-label{ color:#e7dcf7; font-weight:600; font-size:.92rem; }
+  .tray-to{ position:absolute; top:.38rem; right:.6rem; z-index:2;
+    display:flex; align-items:center; gap:.35rem; }
+  .tray-to .to-label{ display:none; }
   .tray-to .to-host{ display:flex; flex-direction:column; align-items:center; gap:1px; }
-  .tray-to .to-host .avatar{ width:38px; height:38px; border:2px solid rgba(255,255,255,.5); }
+  .tray-to .to-host .avatar{ width:24px; height:24px; border:2px solid rgba(255,255,255,.5); }
   .tray-to .to-host small{
     background:#a6f750; color:#173a00; font-weight:800; font-size:.58rem;
-    padding:.05rem .42rem; border-radius:5px; margin-top:-7px; position:relative;
+    padding:0 .3rem; border-radius:4px; margin-top:-5px; position:relative; font-size:.5rem;
   }
-  .tray-to .to-name{ font-weight:800; font-size:.95rem; }
-  .tray-to .spacer{ flex:1; }
+  .tray-to .to-name{ font-weight:800; font-size:.78rem; max-width:96px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tray-to .spacer{ display:none; }
   .tray-close{
-    width:36px; height:36px; border-radius:50%; display:grid; place-items:center; min-height:0;
+    width:27px; height:27px; border-radius:50%; display:grid; place-items:center; min-height:0;
     background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
   }
-  .tray-close svg{ width:16px; height:16px; }
+  .tray-close svg{ width:13px; height:13px; }
   .gift-cat-tabs{
-    display:flex; gap:1.15rem; overflow-x:auto; scrollbar-width:none;
-    padding:.35rem .1rem 0; margin-bottom:.55rem;
+    display:flex; gap:.85rem; overflow-x:auto; scrollbar-width:none;
+    padding:.1rem 9.5rem 0 .1rem; margin-bottom:.28rem; min-height:24px;
   }
   .gift-cat-tabs::-webkit-scrollbar{ display:none; }
   .gift-cat-tabs button{
-    flex:none; min-height:0; padding:.28rem .05rem .5rem; position:relative;
-    font-size:1.08rem; font-weight:600; color:rgba(231,220,247,.62);
+    flex:none; min-height:0; padding:.14rem .02rem .3rem; position:relative;
+    font-size:.84rem; font-weight:600; color:rgba(231,220,247,.62);
   }
   .gift-cat-tabs button.on{ color:#fff; font-weight:800; }
   .gift-cat-tabs button.on::after{
-    content:""; position:absolute; left:18%; right:18%; bottom:0; height:3px;
+    content:""; position:absolute; left:18%; right:18%; bottom:0; height:2px;
     border-radius:99px; background:#fff;
   }
   .gift-pages{ overflow:hidden; }
   .gift-pages-track{ display:flex; transition:transform .32s ease; }
   .gift-page{
     flex:0 0 100%; display:grid; grid-template-columns:repeat(4,1fr);
-    grid-template-rows:repeat(2,minmax(104px,auto)); gap:.3rem .25rem;
+    grid-template-rows:repeat(2,auto); gap:.22rem .25rem;
   }
   .gift-cell{
-    position:relative; min-height:0; border-radius:16px; padding:.55rem .1rem .42rem;
+    position:relative; min-height:0; border-radius:12px; padding:.22rem .08rem .18rem;
     text-align:center; border:2px solid transparent; background:transparent;
   }
   .gift-cell:active{ transform:scale(.95); }
@@ -832,50 +836,51 @@
     border-color:#a6f750; background:rgba(166,247,80,.1);
     box-shadow:0 0 0 1px rgba(166,247,80,.35), 0 8px 22px rgba(0,0,0,.3);
   }
-  .gift-cell .cell-svg{ display:grid; place-items:center; height:60px; }
-  .gift-cell .cell-svg svg{ width:58px; height:58px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
-  .gift-cell b{ display:block; font-size:.78rem; line-height:1.18; margin-top:.28rem;
+  .gift-cell .cell-svg{ display:grid; place-items:center; height:27px; }
+  .gift-cell .cell-svg svg{ width:26px; height:26px; filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+  .gift-cell b{ display:inline-block; vertical-align:middle; max-width:62%;
+    font-size:.64rem; line-height:1.15; margin-top:.14rem;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .gift-cell .cell-price{
-    display:flex; align-items:center; justify-content:center; gap:.24rem;
-    color:#ffe9b0; font-size:.8rem; font-weight:700; margin-top:.14rem;
+    display:inline-flex; vertical-align:middle; align-items:center; gap:.14rem;
+    color:#ffe9b0; font-size:.64rem; font-weight:700; margin:.14rem 0 0 .22rem;
   }
-  .gift-cell .cell-price .coin-ic{ width:15px; height:15px; }
+  .gift-cell .cell-price .coin-ic{ width:11px; height:11px; }
   /* tidak ada label/tulisan di atas ikon gift: gambar + nama gift terlihat penuh */
   .room:has(.gift-tray.open) .chat{ opacity:0; pointer-events:none; }
   .chat{ transition:opacity .2s ease; }
-  .tray-dots{ display:flex; justify-content:center; gap:.42rem; padding:.5rem 0 .15rem; }
+  .tray-dots{ display:none; }
   .tray-dots button{
     width:8px; height:8px; min-height:0; border-radius:50%; padding:0;
     background:rgba(255,255,255,.32);
   }
   .tray-dots button.on{ background:#fff; width:20px; border-radius:99px; }
-  .tray-total{ text-align:center; color:#ffd98a; font-size:.8rem; font-weight:700; min-height:1.05rem; }
-  .tray-footer{ display:flex; align-items:center; gap:.55rem; margin-top:.45rem; }
+  .tray-total{ display:none; }
+  .tray-footer{ display:flex; align-items:center; gap:.45rem; margin-top:.3rem; }
   .tray-balance{
     display:flex; align-items:center; gap:.42rem; flex:1; min-width:0;
     background:rgba(8,3,20,.62); border:1px solid rgba(255,255,255,.18);
-    border-radius:999px; padding:.42rem .45rem .42rem .65rem;
-    font-weight:800; font-size:.8rem; white-space:nowrap;
+    border-radius:999px; padding:.24rem .3rem .24rem .55rem;
+    font-weight:800; font-size:.76rem; white-space:nowrap;
   }
-  .tray-balance .coin-ic{ width:19px; height:19px; flex:none; }
+  .tray-balance .coin-ic{ width:16px; height:16px; flex:none; }
   .tray-balance .coin-balance{ overflow:hidden; text-overflow:ellipsis; }
   .tray-plus{
-    margin-left:auto; width:30px; height:30px; min-height:0; flex:none; border-radius:8px;
-    background:#fff; color:#173a00; font-size:1.25rem; font-weight:800; line-height:1;
+    margin-left:auto; width:24px; height:24px; min-height:0; flex:none; border-radius:7px;
+    background:#fff; color:#173a00; font-size:1.05rem; font-weight:800; line-height:1;
     display:grid; place-items:center;
   }
   .qty-select{
-    flex:none; height:48px; border-radius:999px; padding:0 .55rem 0 .8rem;
+    flex:none; height:35px; border-radius:999px; padding:0 .45rem 0 .65rem;
     background:rgba(8,3,20,.68); border:1px solid rgba(255,255,255,.24);
-    color:#fff; font-weight:800; font-size:.95rem; outline:0; cursor:pointer;
+    color:#fff; font-weight:800; font-size:.86rem; outline:0; cursor:pointer;
   }
   .qty-select option{ color:#1c0f33; }
   .send-gift-btn{
-    flex:none; min-width:96px; height:52px; border-radius:16px;
+    flex:none; min-width:74px; height:37px; border-radius:13px;
     background:linear-gradient(180deg,#c4ff7a,#93ec3f); color:#173a00;
-    font-size:1.18rem; font-weight:800; font-style:italic;
-    box-shadow:0 10px 26px rgba(147,236,63,.42), inset 0 1px 0 rgba(255,255,255,.8);
+    font-size:1rem; font-weight:800; font-style:italic;
+    box-shadow:0 7px 18px rgba(147,236,63,.42), inset 0 1px 0 rgba(255,255,255,.8);
   }
   .send-gift-btn:active{ transform:scale(.96); }
 
@@ -884,11 +889,11 @@
      terus selama klik berulang, hilang sendiri setelah berhenti ±3,5 detik. */
   .gift-combo{
     position:absolute; left:.7rem; bottom:96px; z-index:15; pointer-events:none;
-    display:none; align-items:center; gap:.55rem; max-width:calc(100% - 1.4rem);
-    padding:.42rem .95rem .42rem .5rem; border-radius:999px;
+    display:none; align-items:center; gap:.35rem; max-width:calc(100% - 1.4rem);
+    padding:.2rem .6rem .2rem .25rem; border-radius:999px;
     background:linear-gradient(92deg,rgba(124,29,94,.94),rgba(194,24,91,.94) 55%,rgba(232,148,10,.94));
-    border:2px solid rgba(255,223,138,.9);
-    box-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 24px rgba(255,46,126,.45),
+    border:1.5px solid rgba(255,223,138,.9);
+    box-shadow:0 6px 16px rgba(0,0,0,.5), 0 0 12px rgba(255,46,126,.35),
       inset 0 1px 0 rgba(255,255,255,.55);
     backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
   }
@@ -897,26 +902,26 @@
   @keyframes giftComboIn{ from{ opacity:0; transform:translateY(16px) scale(.88);} to{ opacity:1; transform:none;} }
   @keyframes giftComboOut{ to{ opacity:0; transform:translateY(10px) scale(.94);} }
   .gift-combo .gc-icon{
-    width:56px; height:56px; flex:none; display:grid; place-items:center;
-    background:rgba(8,3,20,.45); border:1.5px solid rgba(255,255,255,.5); border-radius:50%;
+    width:28px; height:28px; flex:none; display:grid; place-items:center;
+    background:rgba(8,3,20,.45); border:1px solid rgba(255,255,255,.5); border-radius:50%;
   }
-  .gift-combo .gc-icon svg{ width:46px; height:46px; filter:drop-shadow(0 5px 10px rgba(0,0,0,.55)); }
+  .gift-combo .gc-icon svg{ width:22px; height:22px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.55)); }
   .gift-combo .gc-text{ min-width:0; line-height:1.18; }
-  .gift-combo .gc-text b{ display:block; font-size:.98rem; white-space:nowrap;
+  .gift-combo .gc-text b{ display:block; font-size:.72rem; white-space:nowrap;
     overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 6px rgba(0,0,0,.5); }
-  .gift-combo .gc-text small{ display:block; font-size:.74rem; font-weight:700; color:#ffe9b0;
+  .gift-combo .gc-text small{ display:block; font-size:.62rem; font-weight:700; color:#ffe9b0;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .gift-combo .gc-count{
-    flex:none; margin-left:.15rem; font-size:2.35rem; font-weight:800; font-style:italic;
+    flex:none; margin-left:.1rem; font-size:1.15rem; font-weight:800; font-style:italic;
     line-height:1; color:#ffe93d; font-variant-numeric:tabular-nums; letter-spacing:-.02em;
-    text-shadow:0 2.5px 0 #c77400, 0 6px 18px rgba(0,0,0,.6);
+    text-shadow:0 1.5px 0 #c77400, 0 3px 9px rgba(0,0,0,.6);
   }
   .gift-combo .gc-count.pop{ animation:gcPop .32s cubic-bezier(.2,1.8,.4,1); }
-  @keyframes gcPop{ 0%{ transform:scale(1.55) rotate(-4deg);} 100%{ transform:scale(1) rotate(0);} }
+  @keyframes gcPop{ 0%{ transform:scale(1.3) rotate(-4deg);} 100%{ transform:scale(1) rotate(0);} }
   .gift-fly-layer{ position:absolute; inset:0; z-index:16; pointer-events:none; overflow:hidden; }
   .gift-fly{
-    position:absolute; width:88px; height:88px; margin:-44px 0 0 -44px; pointer-events:none;
-    filter:drop-shadow(0 0 18px rgba(255,207,92,.85)) drop-shadow(0 14px 24px rgba(0,0,0,.55));
+    position:absolute; width:34px; height:34px; margin:-17px 0 0 -17px; pointer-events:none;
+    filter:drop-shadow(0 0 8px rgba(255,207,92,.8)) drop-shadow(0 6px 12px rgba(0,0,0,.5));
     will-change:transform,opacity;
   }
   .gift-fly svg{ width:100%; height:100%; display:block; }
@@ -965,32 +970,32 @@
      coin kemenangan langsung nambah ke saldo. Warna beda per perkalian:
      x10 hijau, x100 merah, x500 biru-ungu, x1000 emas. */
   .win-badge{
-    position:absolute; left:50%; top:37%; z-index:14; pointer-events:none;
+    position:absolute; left:74%; top:32%; z-index:14; pointer-events:none;
     transform:translate(-50%,-50%); display:none; text-align:center;
   }
   .win-badge.show{ display:block; animation:winBadgePop var(--dur,1.6s) ease forwards; }
   @keyframes winBadgePop{
     0%{ opacity:0; transform:translate(-50%,-50%) scale(.6); }
-    16%{ opacity:1; transform:translate(-50%,-50%) scale(1.12); }
+    16%{ opacity:1; transform:translate(-50%,-50%) scale(1.08); }
     28%{ transform:translate(-50%,-50%) scale(1); }
     80%{ opacity:1; transform:translate(-50%,calc(-50% - 8px)) scale(1); }
     100%{ opacity:0; transform:translate(-50%,calc(-50% - 24px)) scale(.97); }
   }
   .win-badge .wb-mult{
-    display:inline-block; padding:.32rem 1rem; border-radius:999px;
+    display:inline-block; padding:.14rem .55rem; border-radius:999px;
     font-weight:800; font-style:italic; line-height:1.15; color:#fff;
     font-variant-numeric:tabular-nums; letter-spacing:-.01em;
-    border:2px solid rgba(255,255,255,.8);
-    text-shadow:0 2px 8px rgba(0,0,0,.45);
-    box-shadow:0 10px 26px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6);
+    border:1.5px solid rgba(255,255,255,.8);
+    text-shadow:0 1px 5px rgba(0,0,0,.45);
+    box-shadow:0 5px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6);
   }
-  .win-badge.t10 .wb-mult{ font-size:1.3rem;
+  .win-badge.t10 .wb-mult{ font-size:.85rem;
     background:linear-gradient(160deg,#34d399,#059669 60%,#065f46); }
-  .win-badge.t100 .wb-mult{ font-size:1.45rem; border-color:#ffd9a8;
+  .win-badge.t100 .wb-mult{ font-size:.92rem; border-color:#ffd9a8;
     background:linear-gradient(160deg,#ff6b6b,#e11d2e 55%,#8f0f1d); }
-  .win-badge.t500 .wb-mult{ font-size:1.6rem; border-color:#c4b5fd;
+  .win-badge.t500 .wb-mult{ font-size:1rem; border-color:#c4b5fd;
     background:linear-gradient(160deg,#38bdf8,#2563eb 45%,#7c3aed 90%); }
-  .win-badge.t1000 .wb-mult{ font-size:1.8rem; border-color:#ffdf8a; color:#4a2c00;
+  .win-badge.t1000 .wb-mult{ font-size:1.1rem; border-color:#ffdf8a; color:#4a2c00;
     background:linear-gradient(120deg,#ffcf5c,#ffb62e 55%,#e8940a);
     text-shadow:0 1px 0 rgba(255,255,255,.55);
     box-shadow:0 12px 30px rgba(255,182,46,.55), inset 0 1px 0 rgba(255,255,255,.8); }
@@ -2101,7 +2106,7 @@
     wrap._h = setTimeout(function(){ wrap.className = "gift-burst"; }, dur);
   }
   /* ---------- gift terkirim terlihat: terbang ke penerima + hitung klik ----------
-     Setiap klik Send (1x) ikon gift besar terbang dari tombol Send ke
+     Setiap klik Send (1x) ikon gift kecil terbang dari tombol Send ke
      host/kursi penerima, dan penghitung x1, x2, x3… naik di atas panel.
      Klik gift/penerima yang sama meneruskan hitungan; berhenti ±3,5 detik
      penghitung hilang dan mulai lagi dari x1. Berlaku lucky & biasa. */
@@ -2110,7 +2115,7 @@
     var combo = $("#giftCombo"), tray = $("#giftTray");
     if (!combo.classList.contains("show")) return;
     combo.style.bottom = tray.classList.contains("open")
-      ? (tray.offsetHeight + 12) + "px"
+      ? (tray.offsetHeight + 7) + "px"
       : "calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))";
   }
   function resetGiftStreak(immediate){
@@ -2135,7 +2140,7 @@
       startX = roomRect.width / 2; startY = roomRect.height - 110;
     }
     /* tujuan: kursi penerima / tile host di room multi, atau tengah host */
-    var targetX = roomRect.width / 2, targetY = roomRect.height * 0.3;
+    var targetX = roomRect.width * 0.74, targetY = roomRect.height * 0.3;
     var tile = null;
     if (isMultiRoom())
       tile = recipient.isHost
@@ -2143,15 +2148,16 @@
         : $("#multiStage").querySelector('[data-seat="' + (recipient.seatNo - 1) + '"]');
     if (tile){
       var tr = tile.getBoundingClientRect();
-      targetX = tr.left + tr.width / 2 - roomRect.left;
-      targetY = tr.top + tr.height / 2 - roomRect.top;
+      /* menempel kecil di pojok kanan atas kursi penerima, kayak contoh */
+      targetX = tr.right - roomRect.left - 20;
+      targetY = tr.top - roomRect.top + 24;
     }
     /* jangan berhenti di balik panel gift: berhenti di area yang terlihat */
     if (tray.classList.contains("open")){
       var trayTop = roomRect.height - tray.offsetHeight;
-      targetY = Math.min(targetY, trayTop - 64);
+      targetY = Math.min(targetY, trayTop - 36);
     }
-    targetY = Math.max(120, targetY);
+    targetY = Math.max(112, targetY);
     while (layer.children.length >= 12) layer.removeChild(layer.firstChild);
     var el = document.createElement("div");
     el.className = "gift-fly";
@@ -2165,13 +2171,13 @@
       setTimeout(function(){ el.remove(); }, 900);
       return;
     }
-    var arcX = dx * 0.45 - 46, arcY = dy * 0.55 - 70;
+    var arcX = dx * 0.45 - 28, arcY = dy * 0.55 - 44;
     var anim = el.animate([
-      { transform:"translate(0,0) scale(.55) rotate(-8deg)", opacity:0 },
-      { transform:"translate(" + (dx * 0.14) + "px," + (dy * 0.14 - 26) + "px) scale(1.12) rotate(4deg)", opacity:1, offset:0.18 },
-      { transform:"translate(" + arcX + "px," + arcY + "px) scale(1.18) rotate(-4deg)", opacity:1, offset:0.55 },
-      { transform:"translate(" + dx + "px," + dy + "px) scale(.82) rotate(0deg)", opacity:1, offset:0.86 },
-      { transform:"translate(" + dx + "px," + (dy - 14) + "px) scale(1.05)", opacity:0 }
+      { transform:"translate(0,0) scale(.7) rotate(-8deg)", opacity:0 },
+      { transform:"translate(" + (dx * 0.14) + "px," + (dy * 0.14 - 18) + "px) scale(1) rotate(4deg)", opacity:1, offset:0.18 },
+      { transform:"translate(" + arcX + "px," + arcY + "px) scale(1.05) rotate(-4deg)", opacity:1, offset:0.55 },
+      { transform:"translate(" + dx + "px," + dy + "px) scale(.9) rotate(0deg)", opacity:1, offset:0.86 },
+      { transform:"translate(" + dx + "px," + (dy - 10) + "px) scale(1)", opacity:0 }
     ], { duration:920, easing:"cubic-bezier(.22,.8,.32,1)", fill:"forwards" });
     anim.onfinish = function(){ el.remove(); };
     setTimeout(function(){ if (el.parentNode) el.remove(); }, 1200);
@@ -2305,19 +2311,36 @@
     el.className = "win-badge";
     el.innerHTML = "";
   }
-  function showWinBadge(name, mult, gift, win){
+  function showWinBadge(name, mult, gift, win, recipient){
     var el = $("#winBadge");
     if (!el || mult < 10){ hideWinBadge(); return; }
     var tier = mult >= 1000 ? 1000 : mult >= 500 ? 500 : mult >= 100 ? 100 : 10;
     var dur = tier === 1000 ? 2400 : tier === 500 ? 2000 : tier === 100 ? 1750 : 1500;
-    /* kalau panel gift terbuka, tulisan tampil di tengah area room yang terlihat di atas panel */
-    var tray = $("#giftTray");
-    if (tray.classList.contains("open")){
-      var visible = window.innerHeight - tray.offsetHeight;
-      el.style.top = Math.max(168, visible / 2 + 30) + "px";
+    /* tulisan kecil menempel di pojok kursi penerima (room multi);
+       room biasa: di sisi kanan host, tidak menutupi wajah. Kalau panel
+       gift terbuka, tetap di area room yang terlihat di atas panel. */
+    var tray = $("#giftTray"), room = $("#room");
+    var roomRect = room.getBoundingClientRect();
+    var tile = null;
+    if (recipient && isMultiRoom())
+      tile = recipient.isHost
+        ? $("#multiStage").querySelector("[data-host-tile]")
+        : $("#multiStage").querySelector('[data-seat="' + (recipient.seatNo - 1) + '"]');
+    var bx, by;
+    if (tile){
+      var tr = tile.getBoundingClientRect();
+      bx = tr.right - roomRect.left - 34;
+      by = tr.top - roomRect.top + 24;
     } else {
-      el.style.top = "";
+      bx = roomRect.width * 0.74;
+      by = roomRect.height * 0.32;
     }
+    if (tray.classList.contains("open")){
+      var trayTop = roomRect.height - tray.offsetHeight;
+      by = Math.min(by, trayTop - 30);
+    }
+    el.style.left = Math.max(44, Math.min(roomRect.width - 44, bx)) + "px";
+    el.style.top = Math.max(118, by) + "px";
     el.style.setProperty("--dur", dur + "ms");
     el.className = "win-badge t" + tier;
     el.innerHTML = '<span class="wb-mult">x' + fmt(mult) + "</span>";
@@ -2363,7 +2386,7 @@
     /* tiap klik Send gift-nya terlihat terbang ke penerima, penghitung
        klik x1 x2 x3… naik di atas panel — menang atau tidak tetap kelihatan */
     showGiftSent(gift, recipient, 1);
-    showWinBadge("Kamu", mult, gift, win);
+    showWinBadge("Kamu", mult, gift, win, recipient);
 
     if (mult >= 10){
       showWinBanner("Kamu", mult, gift);
@@ -2409,7 +2432,7 @@
     showGiftSent(gift, recipient, combo);
 
     if (bestMult >= 10){
-      showWinBadge("Kamu", bestMult, gift, gift.price * bestMult);
+      showWinBadge("Kamu", bestMult, gift, gift.price * bestMult, recipient);
       showWinBanner("Kamu", bestMult, gift);
       announceWin("Kamu", bestMult, gift.name, host.name, true);
       for (var i = 0; i < 5; i++) setTimeout(spawnHeart, i * 110);
