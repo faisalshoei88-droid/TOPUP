@@ -557,7 +557,7 @@
     bottom:calc(78px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     background:rgba(24,12,44,.52); border:1px solid rgba(255,255,255,.16); border-radius:16px;
     padding:.55rem .6rem .5rem; backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
-    animation:msgin .25s ease; text-shadow:0 1px 8px rgba(0,0,0,.65);
+    animation:msgin .25s ease;
   }
   .gift-tray.open{ display:block; }
   .gift-tray .tray-head{ display:flex; align-items:center; gap:.4rem; font-weight:800; font-size:.84rem; margin-bottom:.45rem; }
@@ -701,7 +701,7 @@
   .lucky-summary .line.total b{ color:var(--teal); }
   /* hasil gift lucky di layar room: menang besar, kalah kecil, tidak menghalangi klik */
   .lucky-result{
-    position:absolute; left:50%; top:19%; z-index:11; pointer-events:none;
+    position:absolute; left:50%; top:16%; z-index:11; pointer-events:none;
     transform:translate(-50%,0); text-align:center; display:none; width:max-content; max-width:92%;
   }
   .lucky-result.show{ display:block; animation:luckyResult 1.5s ease forwards; }
@@ -714,11 +714,11 @@
     font-weight:800; font-size:.92rem; color:#fff;
     background:rgba(10,4,22,.72); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(6px);
   }
-  .lucky-result.win .lr-mult{ font-size:4.6rem; color:var(--gold);
+  .lucky-result.win .lr-mult{ font-size:3.8rem; color:var(--gold);
     text-shadow:0 4px 0 #b96a00, 0 10px 34px rgba(0,0,0,.8), 0 0 44px rgba(255,182,46,.75); }
   .lucky-result.win .lr-amount{ background:linear-gradient(92deg,#e8940a,var(--gold)); color:#4a2c00;
     border-color:transparent; font-size:1.05rem; box-shadow:0 10px 26px rgba(255,182,46,.5); }
-  .lucky-result.big .lr-mult{ font-size:6rem; }
+  .lucky-result.big .lr-mult{ font-size:4.8rem; }
   .lucky-result.big .lr-amount{ font-size:1.2rem; padding:.45rem 1.1rem; }
   .lucky-result.lose .lr-mult{ font-size:1.5rem; color:#d8c9f2; text-shadow:0 2px 12px rgba(0,0,0,.85); }
   .lucky-result.lose .lr-amount{ font-size:.8rem; padding:.26rem .7rem; color:#d8c9f2; }
@@ -819,7 +819,7 @@
     left:0; right:0; bottom:0; z-index:12; border:0; border-radius:24px 24px 0 0;
     max-height:62dvh; overflow-y:auto; scrollbar-width:none;
     padding:.75rem .85rem calc(.8rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    background:linear-gradient(165deg,rgba(43,16,84,.86),rgba(16,10,44,.84) 48%,rgba(4,42,48,.88));
+    background:linear-gradient(165deg,#2b1054,#100a2c 48%,#042a30);
     border-top:1px solid rgba(255,255,255,.22);
     box-shadow:0 -18px 50px rgba(0,0,0,.5);
     backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
@@ -878,13 +878,9 @@
     color:#ffe9b0; font-size:.8rem; font-weight:700; margin-top:.14rem;
   }
   .gift-cell .cell-price .coin-ic{ width:15px; height:15px; }
-  .lucky-tag{
-    position:absolute; top:.3rem; left:50%; transform:translateX(-8%); z-index:2;
-    background:linear-gradient(92deg,#e8940a,#ffcf5c); color:#4a2c00;
-    font-size:.6rem; font-weight:800; font-style:italic; letter-spacing:.02em;
-    padding:.14rem .5rem; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.4);
-    white-space:nowrap;
-  }
+  /* tidak ada label/tulisan di atas ikon gift: gambar + nama gift terlihat penuh */
+  .room:has(.gift-tray.open) .chat{ opacity:0; pointer-events:none; }
+  .chat{ transition:opacity .2s ease; }
   .tray-dots{ display:flex; justify-content:center; gap:.42rem; padding:.5rem 0 .15rem; }
   .tray-dots button{
     width:8px; height:8px; min-height:0; border-radius:50%; padding:0;
@@ -972,8 +968,8 @@
   .modal .summary .line{ display:flex; justify-content:space-between; padding:.45rem 0; border-bottom:1px dashed var(--line); }
   .modal .summary .line:last-child{ border-bottom:0; }
   .toast{
-    position:fixed; left:50%; bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    transform:translate(-50%,16px); z-index:90; background:#fff; color:#1c0f33; font-weight:700; font-size:.9rem;
+    position:fixed; left:50%; top:calc(36px + .7rem);
+    transform:translate(-50%,-16px); z-index:90; background:#fff; color:#1c0f33; font-weight:700; font-size:.9rem;
     padding:.7rem 1.1rem; border-radius:999px; opacity:0; pointer-events:none; transition:.3s ease;
     box-shadow:0 14px 34px rgba(0,0,0,.45); max-width:calc(100vw - 2rem); text-align:center;
   }
@@ -1649,7 +1645,6 @@
         return '<button class="gift-cell' + (sel ? " selected" : "") + '" data-type="' + entry.type +
           '" data-idx="' + entry.idx + '" aria-pressed="' + sel + '" aria-label="Pilih gift ' +
           g.name + " " + fmt(g.price) + ' coin">' +
-          (entry.type === "lucky" ? '<span class="lucky-tag">Lucky</span>' : "") +
           '<span class="cell-svg">' + g.svg + "</span><b>" + displayName + "</b>" +
           '<span class="cell-price">' + fmt(g.price) +
           '<svg class="coin-ic"><use href="#i-coin"/></svg></span></button>';
@@ -1675,7 +1670,7 @@
 
     var entry = selectedEntry(), qty = state.luckyCombo;
     $("#qtySelect").value = String(qty);
-    $("#trayTotal").textContent = entry.gift.name + " " + fmt(entry.gift.price) + " coin" +
+    $("#trayTotal").textContent = "Dipilih: " + entry.gift.name + " · " + fmt(entry.gift.price) + " coin" +
       (qty > 1 ? " × " + fmt(qty) + " = " + fmt(entry.gift.price * qty) + " coin" : "");
   }
   /* tingkat animasi: 1 kecil sederhana, 2 menengah bercahaya+partikel,
@@ -1860,6 +1855,14 @@
      tidak menang tampil kecil singkat; tidak menghalangi klik berikutnya */
   function showLuckyResult(mult, win){
     var el = $("#luckyResult");
+    /* hasil tampil di atas panel gift (bukan menimpa grid, bukan tertutup banner Win) */
+    var tray = $("#giftTray");
+    if (tray.classList.contains("open")){
+      el.style.top = "auto";
+      el.style.bottom = (tray.offsetHeight + 12) + "px";
+    } else {
+      el.style.top = ""; el.style.bottom = "";
+    }
     el.className = "lucky-result" + (mult >= 10 ? " win" : mult === 0 ? " lose" : "") +
       (mult >= 100 ? " big" : "");
     el.innerHTML = '<span class="lr-mult">' + fmt(mult) + 'x</span>' +
