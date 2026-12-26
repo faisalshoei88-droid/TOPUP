@@ -448,7 +448,7 @@
               <li><b>Coin habis?</b> Top up lewat menu Coin di bawah.</li>
               <li><b>Mau request lagu?</b> Tulis di chat room host musik.</li>
               <li><b>Gift biasa itu apa?</b> Gift tanpa undian, nilainya 5.000 sampai 5.000.000 coin, langsung terkirim ke host. Makin besar nilainya, makin mewah animasinya di room — gift 1.000.000 coin ke atas tampil layar penuh dengan hujan coin dan confetti. Setiap klik Send, gift-nya terbang ke penerima dan penghitung x1, x2, x3… muncul di atas panel, jadi kelihatan sudah berapa kali kamu kirim.</li>
-              <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo langsung bertambah 50.000 coin — angka saldo di panel gift, header, dan profil naik otomatis dengan label +50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, lalu ringkasan hasilnya tampil. Kiriman 1x bisa diklik berulang-ulang: gift terbang ke penerima tiap klik dan penghitung x1, x2, x3… di atas panel menunjukkan sudah berapa kali kamu klik.</li>
+              <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo langsung bertambah 50.000 coin — angka saldo di panel gift, header, dan profil naik otomatis dengan label +50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, kalau kena besar tulisan kecil x10/x100/x500/x1000 muncul sebentar, coin kemenangan langsung nambah ke saldo, dan panel gift tetap terbuka buat lanjut klik. Kiriman 1x bisa diklik berulang-ulang: gift terbang ke penerima tiap klik dan penghitung x1, x2, x3… di atas panel menunjukkan sudah berapa kali kamu klik.</li>
               <li><b>Room Multi itu apa?</b> Host berlabel MULTI punya room multi kursi: host besar di kiri, kursi tamu 1–5 untuk naik mic. Klik kursi kosong bertanda + untuk duduk, klik kursimu lagi untuk turun. Klik host atau kursi tamu untuk memilih penerima gift.</li>
               <li><b>Live beneran kapan?</b> Versi asli butuh server streaming; demo ini untuk melihat tampilannya dulu.</li>
             </ul>
@@ -692,43 +692,6 @@
     box-shadow:0 6px 16px rgba(255,182,46,.35);
   }
   .combo-btn:active{ transform:scale(.95); }
-  .lucky-summary{ margin-top:.55rem; text-align:left; }
-  .lucky-summary .line{
-    display:flex; justify-content:space-between; gap:.8rem; padding:.3rem 0;
-    border-bottom:1px dashed var(--line); font-size:.82rem; color:var(--muted);
-  }
-  .lucky-summary .line b{ color:#fff; white-space:nowrap; text-align:right; }
-  .lucky-summary .line.hot b{ color:var(--gold); }
-  .lucky-summary .line.total{ border-bottom:0; font-size:.88rem; }
-  .lucky-summary .line.total b{ color:var(--teal); }
-  /* hasil gift lucky di layar room: menang besar, kalah kecil, tidak menghalangi klik */
-  .lucky-result{
-    position:absolute; left:50%; top:16%; z-index:11; pointer-events:none;
-    transform:translate(-50%,0); text-align:center; display:none; width:max-content; max-width:92%;
-  }
-  .lucky-result.show{ display:block; animation:luckyResult 1.5s ease forwards; }
-  .lucky-result .lr-mult{
-    display:block; font-weight:800; line-height:1; font-variant-numeric:tabular-nums;
-    font-size:2rem; color:#fff; text-shadow:0 3px 18px rgba(0,0,0,.85), 0 0 26px rgba(255,182,46,.45);
-  }
-  .lucky-result .lr-amount{
-    display:inline-block; margin-top:.45rem; padding:.34rem .85rem; border-radius:999px;
-    font-weight:800; font-size:.92rem; color:#fff;
-    background:rgba(10,4,22,.72); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(6px);
-  }
-  .lucky-result.win .lr-mult{ font-size:3.8rem; color:var(--gold);
-    text-shadow:0 4px 0 #b96a00, 0 10px 34px rgba(0,0,0,.8), 0 0 44px rgba(255,182,46,.75); }
-  .lucky-result.win .lr-amount{ background:linear-gradient(92deg,#e8940a,var(--gold)); color:#4a2c00;
-    border-color:transparent; font-size:1.05rem; box-shadow:0 10px 26px rgba(255,182,46,.5); }
-  .lucky-result.big .lr-mult{ font-size:4.8rem; }
-  .lucky-result.big .lr-amount{ font-size:1.2rem; padding:.45rem 1.1rem; }
-  @keyframes luckyResult{
-    0%{ opacity:0; transform:translate(-50%,18px) scale(.7); }
-    16%{ opacity:1; transform:translate(-50%,0) scale(1.08); }
-    28%{ transform:translate(-50%,-4px) scale(1); }
-    78%{ opacity:1; transform:translate(-50%,-14px) scale(1); }
-    100%{ opacity:0; transform:translate(-50%,-34px) scale(.98); }
-  }
   .lucky-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:.38rem; }
   .lucky-item{
     position:relative; border-radius:12px; padding:.42rem .08rem .38rem; text-align:center; min-height:0;
@@ -960,9 +923,9 @@
   .gift-burst{ z-index:13; }
 
   /* ---------- saldo coin naik saat menang gift lucky ----------
-     label +coin melayang di dekat saldo (panel gift, kartu combo, header,
+     label +coin melayang di dekat saldo (panel gift, header,
      top up, profil); angka saldo di semua tempat dihitung naik bersamaan */
-  .coin-pill,.tray-balance,.balance-card .amount,.stat,.fx-balance{ position:relative; }
+  .coin-pill,.tray-balance,.balance-card .amount,.stat{ position:relative; }
   .coin-balance{ font-variant-numeric:tabular-nums; transition:color .25s ease; }
   .coin-balance.gain-flash{ color:#4ade80; }
   .tray-balance.gain-flash,.coin-pill.gain-flash{
@@ -985,148 +948,52 @@
     100%{ opacity:0; transform:translateY(-30px) scale(.97); }
   }
   .tray-balance .coin-gain{ left:0; bottom:calc(100% + 10px); translate:0 0; font-size:.95rem; padding:.38rem .85rem; }
-  .fx-balance .coin-gain{ left:50%; bottom:calc(100% + 8px); }
   .coin-pill .coin-gain{ left:50%; top:calc(100% + 8px); }
   .balance-card .amount .coin-gain{ left:2.6rem; top:calc(100% + 8px); translate:0 0; }
   .stat .coin-gain{ left:50%; bottom:calc(100% + 6px); }
   @media (prefers-reduced-motion: reduce){
     .coin-gain.show{ animation:none !important; opacity:1; }
   }
-  .fx-balance{
-    display:flex; align-items:center; justify-content:space-between; gap:.6rem;
-    margin-top:.65rem; padding:.5rem .8rem; border-radius:999px;
-    background:rgba(8,3,20,.62); border:1px solid rgba(255,182,46,.45);
-    font-weight:700; font-size:.85rem; color:#ffd98a;
-  }
-  .fx-balance .fx-balance-amt{
-    display:flex; align-items:center; gap:.4rem;
-    font-weight:800; color:#fff; font-size:.98rem;
-  }
-  .fx-balance .coin-ic{ width:20px; height:20px; flex:none; }
-
-  /* kartu hasil combo: ringkas di bawah, room tetap terlihat */
-  .lucky-fx{
-    position:absolute; left:0; right:0; z-index:9; display:none; place-items:center;
-    bottom:calc(80px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    padding:0 .8rem; pointer-events:none;
-  }
-  .lucky-fx.show{ display:grid; }
-  .lucky-card{
-    position:relative; z-index:2; width:min(340px,100%); text-align:center; pointer-events:auto;
-    max-height:calc(100dvh - 7rem); overflow-y:auto;
-    background:rgba(28,14,52,.78); border:1px solid rgba(255,255,255,.18);
-    border-radius:20px; padding:.8rem 1rem .85rem; animation:msgin .3s ease;
-    box-shadow:0 18px 44px rgba(0,0,0,.5); backdrop-filter:blur(12px);
-  }
-  .lucky-card.win{ border-color:rgba(255,182,46,.75); box-shadow:0 0 0 1px rgba(255,182,46,.4), 0 20px 50px rgba(255,182,46,.28); }
-  .lucky-card .fx-icon svg{ width:40px; height:40px; }
-  .lucky-card .fx-label{ font-weight:800; letter-spacing:.09em; font-size:.64rem; color:#ffd98a; margin-top:.25rem; }
-  .lucky-mult-big{
-    font-size:3.6rem; font-weight:800; line-height:1.05; color:var(--gold);
-    text-shadow:0 6px 30px rgba(255,182,46,.5); font-variant-numeric:tabular-nums;
-  }
-  .lucky-mult-big.spinning{ animation:luckyPulse .16s ease-in-out infinite alternate; }
-  @keyframes luckyPulse{ from{ transform:scale(1);} to{ transform:scale(1.07);} }
-  .lucky-card .fx-amount{ font-size:1.2rem; font-weight:800; color:var(--teal); min-height:1.45rem; }
-  .lucky-card .fx-sub{ color:var(--muted); font-size:.84rem; line-height:1.4; margin-top:.15rem; }
-  .lucky-card .fx-close{ margin-top:.6rem; padding:.55rem 1.5rem; border-radius:999px; min-height:2.4rem;
-    background:var(--grad); color:#fff; font-weight:800; }
-  .lucky-fx .fall-coin{ position:absolute; top:-40px; z-index:1; pointer-events:none;
-    animation:coinFall linear forwards; }
   @keyframes coinFall{
     0%{ transform:translateY(0) rotate(0deg); opacity:0; }
     8%{ opacity:1; }
     100%{ transform:translateY(110dvh) rotate(560deg); opacity:.9; }
   }
 
-  /* ---------- badge kemenangan ringkas di tengah room (kecil, tidak menutupi host) ---------- */
+  /* ---------- tulisan menang kecil: cukup x10 / x100 / x500 / x1000 ----------
+     Muncul sebentar di area room yang terlihat, tidak menghalangi klik,
+     coin kemenangan langsung nambah ke saldo. Warna beda per perkalian:
+     x10 hijau, x100 merah, x500 biru-ungu, x1000 emas. */
   .win-badge{
     position:absolute; left:50%; top:37%; z-index:14; pointer-events:none;
     transform:translate(-50%,-50%); display:none; text-align:center;
-    width:min(94%,470px);
   }
-  .win-badge.show{ display:block; animation:winBadgePop var(--dur,2s) ease forwards; }
+  .win-badge.show{ display:block; animation:winBadgePop var(--dur,1.6s) ease forwards; }
   @keyframes winBadgePop{
-    0%{ opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(-7deg); }
-    14%{ opacity:1; transform:translate(-50%,-50%) scale(1.14) rotate(2deg); }
-    24%{ transform:translate(-50%,-50%) scale(1) rotate(0deg); }
-    34%{ transform:translate(-50%,calc(-50% - 7px)) scale(1.02); }
-    46%{ transform:translate(-50%,-50%) scale(1); }
-    80%{ opacity:1; transform:translate(-50%,calc(-50% - 10px)) scale(1); }
-    100%{ opacity:0; transform:translate(-50%,calc(-50% - 36px)) scale(.96); }
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.6); }
+    16%{ opacity:1; transform:translate(-50%,-50%) scale(1.12); }
+    28%{ transform:translate(-50%,-50%) scale(1); }
+    80%{ opacity:1; transform:translate(-50%,calc(-50% - 8px)) scale(1); }
+    100%{ opacity:0; transform:translate(-50%,calc(-50% - 24px)) scale(.97); }
   }
-  .win-badge .wb-crown svg{ width:100%; height:auto; display:block; }
-  .win-badge .wb-crown{ display:block; margin:0 auto -8px; position:relative; z-index:2;
-    filter:drop-shadow(0 8px 16px rgba(0,0,0,.55)); animation:crownBob .7s ease-in-out infinite alternate; }
-  @keyframes crownBob{ from{ transform:translateY(0) rotate(-2deg);} to{ transform:translateY(-6px) rotate(2deg);} }
-  .win-badge .wb-shield{
-    position:relative; overflow:hidden; padding:.5rem 1.25rem .42rem;
-    width:max-content; max-width:100%; margin:0 auto;
-    border-radius:20px 20px 28px 28px; border:2.5px solid rgba(255,255,255,.75);
-    box-shadow:0 24px 54px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.28);
+  .win-badge .wb-mult{
+    display:inline-block; padding:.32rem 1rem; border-radius:999px;
+    font-weight:800; font-style:italic; line-height:1.15; color:#fff;
+    font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+    border:2px solid rgba(255,255,255,.8);
+    text-shadow:0 2px 8px rgba(0,0,0,.45);
+    box-shadow:0 10px 26px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6);
   }
-  .win-badge .wb-shield::after{
-    content:""; position:absolute; top:-40%; bottom:-40%; width:44%; left:-60%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
-    transform:rotate(14deg); animation:badgeShine 1.15s ease .18s both;
-  }
-  @keyframes badgeShine{ to{ left:125%; } }
-  .win-badge .wb-num{
-    display:block; font-weight:800; line-height:.95; letter-spacing:-.02em; color:#fff;
-    font-variant-numeric:tabular-nums;
-    text-shadow:0 3px 0 rgba(0,0,0,.28), 0 8px 26px rgba(0,0,0,.55);
-  }
-  .win-badge .wb-times{
-    display:block; font-weight:800; letter-spacing:.34em; margin:.18rem 0 0 .34em;
-    color:#fff8e1; text-shadow:0 2px 10px rgba(0,0,0,.6);
-  }
-  .win-badge .wb-who{
-    display:inline-block; margin-top:.42rem; padding:.26rem .75rem; border-radius:999px;
-    background:rgba(8,3,20,.78); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(6px);
-    font-weight:800; font-size:.8rem; color:#fff; max-width:100%;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .win-badge .wb-amount{
-    display:block; width:max-content; margin:.34rem auto 0; padding:.26rem .8rem; border-radius:999px;
-    background:linear-gradient(92deg,#e8940a,#ffcf5c); color:#4a2c00;
-    font-weight:800; font-size:.88rem; box-shadow:0 10px 26px rgba(255,182,46,.5);
-  }
-  /* x10 hijau · x100 merah · x500 biru-ungu · x1000 emas rainbow paling mewah */
-  .win-badge.t10 .wb-crown{ width:38px; }
-  .win-badge.t10 .wb-shield{ background:linear-gradient(160deg,#34d399,#059669 55%,#065f46); }
-  .win-badge.t10 .wb-num{ font-size:1.85rem; }
-  .win-badge.t10 .wb-times{ font-size:.68rem; }
-  .win-badge.t100 .wb-crown{ width:44px; }
-  .win-badge.t100 .wb-shield{ background:linear-gradient(160deg,#ff6b6b,#e11d2e 52%,#8f0f1d);
-    border-color:#ffd9a8; box-shadow:0 24px 54px rgba(225,29,46,.5), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.3); }
-  .win-badge.t100 .wb-num{ font-size:2.25rem; }
-  .win-badge.t100 .wb-times{ font-size:.74rem; }
-  .win-badge.t500 .wb-crown{ width:50px; }
-  .win-badge.t500 .wb-shield{ background:linear-gradient(160deg,#38bdf8,#2563eb 45%,#7c3aed 85%);
-    border-color:#c4b5fd; box-shadow:0 26px 60px rgba(37,99,235,.6), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.3); }
-  .win-badge.t500 .wb-num{ font-size:2.65rem; }
-  .win-badge.t500 .wb-times{ font-size:.82rem; }
-  .win-badge.t1000 .wb-crown{ width:58px; }
-  .win-badge.t1000 .wb-shield{
-    background:linear-gradient(120deg,#ff2e7e,#ff7a1a,#ffb62e,#2fbf71,#2563eb,#7c3aed,#ff2e7e);
-    background-size:300% 100%; animation:rainbowSlide 1.6s linear infinite;
-    border:3px solid #ffdf8a; padding:.6rem 1.5rem .5rem;
-    box-shadow:0 30px 74px rgba(255,182,46,.65), 0 0 64px rgba(255,46,126,.55),
-      inset 0 2px 0 rgba(255,255,255,.8), inset 0 -12px 26px rgba(0,0,0,.3);
-  }
-  @keyframes rainbowSlide{ to{ background-position:300% 0; } }
-  .win-badge.t1000 .wb-num{ font-size:3.05rem;
-    text-shadow:0 4px 0 #b96a00, 0 10px 34px rgba(0,0,0,.65), 0 0 44px rgba(255,223,138,.9); }
-  .win-badge.t1000 .wb-times{ font-size:.9rem; }
-  .win-badge.t1000 .wb-amount{ font-size:.98rem; padding:.32rem .95rem; }
-  .win-badge .wb-rays{
-    position:absolute; left:50%; top:44%; width:250px; height:250px; z-index:-1;
-    transform:translate(-50%,-50%); border-radius:50%;
-    background:repeating-conic-gradient(rgba(255,207,92,.4) 0 9deg, transparent 9deg 22deg);
-    -webkit-mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);
-    mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);
-    animation:raysSpin 6s linear infinite;
-  }
+  .win-badge.t10 .wb-mult{ font-size:1.3rem;
+    background:linear-gradient(160deg,#34d399,#059669 60%,#065f46); }
+  .win-badge.t100 .wb-mult{ font-size:1.45rem; border-color:#ffd9a8;
+    background:linear-gradient(160deg,#ff6b6b,#e11d2e 55%,#8f0f1d); }
+  .win-badge.t500 .wb-mult{ font-size:1.6rem; border-color:#c4b5fd;
+    background:linear-gradient(160deg,#38bdf8,#2563eb 45%,#7c3aed 90%); }
+  .win-badge.t1000 .wb-mult{ font-size:1.8rem; border-color:#ffdf8a; color:#4a2c00;
+    background:linear-gradient(120deg,#ffcf5c,#ffb62e 55%,#e8940a);
+    text-shadow:0 1px 0 rgba(255,255,255,.55);
+    box-shadow:0 12px 30px rgba(255,182,46,.55), inset 0 1px 0 rgba(255,255,255,.8); }
 
   /* ---------- room multi kursi: tema biru malam berbintang ---------- */
   .multi-tag{
@@ -1277,23 +1144,6 @@
   <div class="hearts" id="heartsBox"></div>
   <div class="gift-burst" id="giftBurst"><div class="burst-inner" id="burstInner"></div></div>
 
-  <div class="lucky-fx" id="luckyFx" role="alertdialog" aria-label="Hasil undian Gift Lucky">
-    <div class="lucky-card" id="luckyCard">
-      <div class="fx-icon" id="luckyIcon"></div>
-      <div class="fx-label" id="luckyLabel">GIFT LUCKY · UNDIAN PERKALIAN</div>
-      <div class="lucky-mult-big" id="luckyMult">?x</div>
-      <div class="fx-amount" id="luckyAmount"></div>
-      <div class="fx-sub" id="luckySub">Mengundi…</div>
-      <div class="fx-balance">
-        <span>Saldo coin kamu</span>
-        <span class="fx-balance-amt"><svg class="coin-ic"><use href="#i-coin"/></svg><span class="coin-balance">10.000.000</span></span>
-        <span class="coin-gain" aria-hidden="true"></span>
-      </div>
-      <div class="lucky-summary" id="luckySummary" hidden></div>
-      <button class="fx-close" id="luckyClose" hidden>Siap</button>
-    </div>
-  </div>
-
   <div class="win-badge" id="winBadge" aria-live="polite" aria-label="Badge kemenangan Gift Lucky"></div>
   <div class="multi-stage" id="multiStage" aria-label="Kursi host dan tamu naik mic"></div>
 
@@ -1440,7 +1290,7 @@
 
   /* ---------- state ---------- */
   var state = {
-    coin:10000000, topupTotal:0, giftTotal:0, giftCount:0, luckyWinTotal:0, luckyBusy:false, luckyCombo:1,
+    coin:10000000, topupTotal:0, giftTotal:0, giftCount:0, luckyWinTotal:0, luckyCombo:1,
     giftCat:"lucky", giftPage:0, selectedGift:{ type:"lucky", idx:0 }, winBannerSeq:0,
     following:{}, history:[], cat:"Semua", query:"",
     pack:1, pay:0, liveCat:"Ngobrol",
@@ -1453,7 +1303,7 @@
     var t = $("#toast"); t.textContent = text; t.classList.add("show");
     clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
   }
-  /* Saldo coin satu sumber (state.coin) untuk panel gift, kartu combo,
+  /* Saldo coin satu sumber (state.coin) untuk panel gift,
      header, top up, dan profil — semuanya selalu sama. Menang gift lucky:
      angka saldo dihitung naik (count-up) sebesar kemenangan dan label
      +coin melayang di dekat saldo, untuk kiriman 1x maupun combo. */
@@ -1948,7 +1798,6 @@
     $("#chatBox").innerHTML = "";
     $("#winBanners").innerHTML = "";
     $("#giftTray").classList.remove("open");
-    $("#luckyFx").classList.remove("show");
     hideWinBadge();
     $("#room").classList.add("open");
     addMsg("VEYLIVE", "Selamat datang di room " + host.name + ". Jaga kesopanan ya.", "system");
@@ -2009,7 +1858,6 @@
     $("#chatBox").innerHTML = "";
     $("#winBanners").innerHTML = "";
     $("#giftTray").classList.remove("open");
-    $("#luckyFx").classList.remove("show");
     hideWinBadge();
     $("#room").classList.add("open");
     addMsg("VEYLIVE", "Kamu sedang live. Penonton mulai berdatangan.", "system");
@@ -2435,21 +2283,6 @@
     }
     return 0;
   }
-  function coinRain(count){
-    var fx = $("#room");
-    for (var i = 0; i < (count || 26); i++){
-      var c = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      c.innerHTML = '<use href="#i-coin"/>';
-      c.setAttribute("class", "fall-coin");
-      var size = 18 + Math.random() * 22;
-      c.style.width = size + "px"; c.style.height = size + "px";
-      c.style.left = (Math.random() * 96) + "%";
-      c.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
-      c.style.animationDelay = (Math.random() * 0.7) + "s";
-      fx.appendChild(c);
-      (function(el){ setTimeout(function(){ el.remove(); }, 4200); })(c);
-    }
-  }
   function notEnoughCombo(gift, combo, total){
     $("#giftTray").classList.remove("open");
     showModal({
@@ -2462,10 +2295,10 @@
       onBtn:function(){ closeRoom(); go("topup"); }
     });
   }
-  /* badge kemenangan kecil/ringkas di tengah room, warna beda per perkalian:
-     x10 hijau, x100 merah, x500 biru-ungu, x1000 emas rainbow paling mewah.
-     Hanya menang 10x ke atas yang tampil; tidak menang = tidak ada tulisan. */
-  var CROWN_SVG = '<svg viewBox="0 0 64 44"><path d="M6 36 10 12l13 11L32 8l9 15 13-11 4 24H6Z" fill="#ffb62e"/><rect x="6" y="36" width="52" height="6" rx="3" fill="#e8940a"/><circle cx="10" cy="9" r="4.5" fill="#ffcf5c"/><circle cx="32" cy="5" r="5" fill="#ffcf5c"/><circle cx="54" cy="9" r="4.5" fill="#ffcf5c"/><circle cx="32" cy="27" r="4.6" fill="#ff2e7e"/><circle cx="19" cy="29" r="3.4" fill="#22d3c5"/><circle cx="45" cy="29" r="3.4" fill="#7c3aed"/></svg>';
+  /* tulisan menang kecil: cukup x10 / x100 / x500 / x1000, warna beda
+     per perkalian (x10 hijau, x100 merah, x500 biru-ungu, x1000 emas).
+     Hanya menang 10x ke atas yang tampil; tidak menang = tidak ada tulisan.
+     Coin kemenangan otomatis nambah ke saldo (creditLuckyWin). */
   function hideWinBadge(){
     var el = $("#winBadge");
     clearTimeout(el._h);
@@ -2476,8 +2309,8 @@
     var el = $("#winBadge");
     if (!el || mult < 10){ hideWinBadge(); return; }
     var tier = mult >= 1000 ? 1000 : mult >= 500 ? 500 : mult >= 100 ? 100 : 10;
-    var dur = tier === 1000 ? 3400 : tier === 500 ? 2700 : tier === 100 ? 2150 : 1750;
-    /* kalau panel gift terbuka, badge tampil di tengah area room yang terlihat di atas panel */
+    var dur = tier === 1000 ? 2400 : tier === 500 ? 2000 : tier === 100 ? 1750 : 1500;
+    /* kalau panel gift terbuka, tulisan tampil di tengah area room yang terlihat di atas panel */
     var tray = $("#giftTray");
     if (tray.classList.contains("open")){
       var visible = window.innerHeight - tray.offsetHeight;
@@ -2487,20 +2320,13 @@
     }
     el.style.setProperty("--dur", dur + "ms");
     el.className = "win-badge t" + tier;
-    el.innerHTML = (tier >= 500 ? '<span class="wb-rays"></span>' : "") +
-      '<span class="wb-crown">' + CROWN_SVG + "</span>" +
-      '<span class="wb-shield" style="display:block"><span class="wb-num">' + fmt(mult) + '</span>' +
-      '<span class="wb-times">TIMES</span></span>' +
-      '<span class="wb-who"></span>' +
-      (win ? '<span class="wb-amount">+' + fmt(win) + " coin</span>" : "");
-    el.querySelector(".wb-who").textContent =
-      name + (gift ? " · " + gift.name : "") + " menang";
+    el.innerHTML = '<span class="wb-mult">x' + fmt(mult) + "</span>";
+    el.setAttribute("aria-label", name + " menang x" + fmt(mult) +
+      (gift ? " dari " + gift.name : "") + (win ? ", +" + fmt(win) + " coin" : ""));
     void el.offsetWidth;
     el.classList.add("show");
     clearTimeout(el._h);
     el._h = setTimeout(hideWinBadge, dur);
-    if (tier >= 500) sparkles(tier === 1000 ? 46 : 28);
-    if (tier === 1000) confettiRain(46);
   }
   /* mode 1x: klik berulang secepatnya, tiap klik langsung terkirim + diundi,
      tray tetap terbuka dan tidak ada animasi yang menghalangi klik berikutnya */
@@ -2552,160 +2378,64 @@
     }
   }
   function sendLucky(gift){
-    if (!state.room || state.room.type !== "host" || state.luckyBusy) return;
+    if (!state.room || state.room.type !== "host") return;
     var host = state.room.host;
     var recipient = giftRecipient();
     var combo = state.luckyCombo;
     if (combo === 1){ sendLuckyRapid(gift, host, recipient); return; }
     var totalCost = gift.price * combo;
     if (state.coin < totalCost){ notEnoughCombo(gift, combo, totalCost); return; }
-    state.luckyBusy = true;
-    state.coin -= totalCost;
-    state.giftTotal += totalCost; state.giftCount += combo;
-    creditRecipient(recipient, totalCost);
-    syncCoin();
-    /* gift terlihat terbang ke penerima sebelum panel tertutup untuk undian combo */
-    flyGift(gift, recipient);
-    $("#giftTray").classList.remove("open");
-    addMsg("Kamu", "mengirim " + gift.name + " " + comboName(combo) + " (" + fmt(totalCost) +
-      " coin) — undian jalan" + (combo > 1 ? " " + fmt(combo) + " kali" : ""), "system");
 
-    /* undian dijalankan untuk tiap kiriman */
-    var counts = { 0:0, 1:0, 2:0, 5:0, 10:0, 100:0, 500:0, 1000:0 };
+    /* undian dijalankan untuk tiap kiriman combo */
     var totalWin = 0, bestMult = 0;
     for (var k = 0; k < combo; k++){
       var m = drawLucky();
-      counts[m]++;
       totalWin += gift.price * m;
       if (m > bestMult) bestMult = m;
     }
-    var net = totalWin - totalCost;
 
-    var fx = $("#luckyFx"), card = $("#luckyCard"), multEl = $("#luckyMult");
-    $("#luckyIcon").innerHTML = gift.svg;
-    multEl.style.display = "";
-    $("#luckyLabel").textContent = "GIFT LUCKY " + comboName(combo).toUpperCase() + " · TERBAIK";
-    $("#luckyAmount").textContent = "";
-    $("#luckySub").textContent = "Mengundi " + fmt(combo) + " kiriman…";
-    var summaryEl = $("#luckySummary");
-    summaryEl.hidden = true; summaryEl.innerHTML = "";
-    $("#luckyClose").hidden = true;
-    card.classList.remove("win", "lose");
-    multEl.classList.add("spinning");
-    fx.classList.add("show");
-    /* animasi selama undian makin meriah sesuai jumlah combo */
-    var spinHearts = combo >= 1000 ? 18 : combo >= 100 ? 12 : combo >= 10 ? 7 : 0;
-    for (var h = 0; h < spinHearts; h++) setTimeout(spawnHeart, h * 130);
-    if (combo >= 100) sparkles(combo >= 1000 ? 50 : 30);
+    state.coin -= totalCost;
+    var balanceBeforeWin = state.coin;
+    state.coin += totalWin;
+    state.giftTotal += totalCost; state.giftCount += combo;
+    state.luckyWinTotal += totalWin;
+    creditRecipient(recipient, totalCost);
+    /* total kemenangan combo otomatis masuk saldo: angka naik + label +coin
+       di panel gift. Tidak ada kotak pemberitahuan menang yang menghalangi
+       layar — cukup tulisan kecil x10/x100/x500/x1000 kalau kena besar,
+       panel gift tetap terbuka dan bisa langsung lanjut klik Send. */
+    creditLuckyWin(totalWin, balanceBeforeWin);
+    syncCoin();
+    showGiftSent(gift, recipient, combo);
 
-    var revealed = false;
-    function reveal(){
-      if (revealed) return;
-      revealed = true;
-      multEl.classList.remove("spinning");
-      /* angka perkalian besar hanya tampil kalau menang 10x ke atas;
-         kalau tidak, kartu cukup menunjukkan gift terkirim + ringkasan */
-      if (bestMult >= 10){
-        multEl.textContent = fmt(bestMult) + "x";
-      } else {
-        multEl.textContent = "";
-        multEl.style.display = "none";
-        $("#luckyLabel").textContent = "GIFT LUCKY " + comboName(combo).toUpperCase() + " · TERKIRIM";
-      }
-      if (totalWin > 0){
-        var balanceBeforeWin = state.coin;
-        state.coin += totalWin;
-        state.luckyWinTotal += totalWin;
-        $("#luckyAmount").textContent = "+" + fmt(totalWin) + " coin";
-        /* total kemenangan combo otomatis masuk saldo: angka naik + label +coin */
-        creditLuckyWin(totalWin, balanceBeforeWin);
-      } else {
-        $("#luckyAmount").textContent = "";
-      }
-      if (bestMult >= 10 || net > 0) card.classList.add("win");
-      /* hasil terbaik juga tampil besar di layar room + banner kemenangan di atas */
-      if (bestMult >= 10){
-        showWinBadge("Kamu", bestMult, gift, gift.price * bestMult);
-        showWinBanner("Kamu", bestMult, gift);
-        announceWin("Kamu", bestMult, gift.name, host.name, true);
-      }
-
-      if (combo === 1){
-        $("#luckySub").textContent = totalWin > 0
-          ? (bestMult === 1
-              ? "Balik modal. " + fmt(gift.price) + " coin × 1 masuk lagi ke saldomu. Saldo sekarang " + fmt(state.coin) + " coin."
-              : "Selamat! " + fmt(gift.price) + " coin × " + bestMult + " = " + fmt(totalWin) + " coin masuk ke saldomu. Saldo sekarang " + fmt(state.coin) + " coin.")
-          : "Gift " + fmt(gift.price) +
-            " coin terkirim ke " + recipient.name + ". Saldo sekarang " + fmt(state.coin) + " coin.";
-      } else {
-        $("#luckySub").textContent = bestMult >= 10
-          ? "Menang besar! Hasil terbaik " + fmt(bestMult) + "x."
-          : net > 0 ? "Total menang lebih besar dari coin keluar."
-          : totalWin > 0 ? "Belum balik modal kali ini."
-          : "Gift terkirim ke " + recipient.name + ".";
-        var bigHits = [10, 100, 500, 1000].filter(function(m){ return counts[m] > 0; })
-          .map(function(m){ return fmt(m) + "x ×" + fmt(counts[m]); }).join(" · ");
-        summaryEl.innerHTML =
-          '<div class="line"><span>Terkirim ' + fmt(combo) + "× " + gift.name + '</span><b>−' + fmt(totalCost) + " coin</b></div>" +
-          '<div class="line"><span>Total menang</span><b>+' + fmt(totalWin) + " coin</b></div>" +
-          '<div class="line' + (bigHits ? " hot" : "") + '"><span>Kena besar</span><b>' + (bigHits || "tidak ada 10x ke atas") + "</b></div>" +
-          '<div class="line total"><span>Selisih</span><b>' + (net >= 0 ? "+" : "−") + fmt(Math.abs(net)) +
-            " coin</b></div>";
-        summaryEl.hidden = false;
-      }
-
-      /* perayaan makin meriah sesuai combo dan kemenangan */
-      if (totalWin > 0){
-        var coins = combo >= 1000 ? 110 : combo >= 100 ? 70 : combo >= 10 ? 40 : (bestMult >= 10 ? 26 : 0);
-        if (coins) coinRain(coins);
-        if (combo >= 100) confettiRain(combo >= 1000 ? 80 : 45);
-        if (combo >= 10) sparkles(combo >= 1000 ? 55 : combo >= 100 ? 38 : 22);
-        var hearts = combo >= 1000 ? 20 : combo >= 100 ? 14 : 6;
-        for (var i = 0; i < hearts; i++) setTimeout(spawnHeart, i * 140);
-      }
-
-      state.history.push({
-        gift: gift.name + " " + comboName(combo) +
-          (bestMult >= 10 ? " · terbaik " + fmt(bestMult) + "x" : "") +
-          (totalWin > 0 ? " (+" + fmt(totalWin) + ")" : ""),
-        host: recipient.name, price: totalCost
-      });
-      syncCoin();
-      addMsg("VEYLIVE", combo === 1
-        ? "Gift Lucky Kamu terkirim" +
-          (totalWin > 0 ? " — menang +" + fmt(totalWin) + " coin" : "")
-        : "Gift Lucky " + comboName(combo) + " Kamu selesai: keluar " + fmt(totalCost) +
-          " coin, menang +" + fmt(totalWin) + " coin" +
-          (bestMult >= 10 ? " (terbaik " + fmt(bestMult) + "x)" : ""), "system");
-      if (bestMult >= 10 && state.room && state.room.host === host){
-        setTimeout(function(){
-          if (state.room && state.room.host === host)
-            addMsg(recipient.name, "Wah, kena " + fmt(bestMult) + "x! Selamat ya, makasih gift lucky-nya");
-        }, 1200);
-      }
-      if (!$("#room").classList.contains("open"))
-        toast("Gift Lucky " + comboName(combo) + " terkirim" +
-          (bestMult >= 10 ? ": terbaik " + fmt(bestMult) + "x" : "") +
-          (totalWin > 0 ? " — +" + fmt(totalWin) + " coin" : ""));
-      $("#luckyClose").hidden = false;
-      state.luckyBusy = false;
+    if (bestMult >= 10){
+      showWinBadge("Kamu", bestMult, gift, gift.price * bestMult);
+      showWinBanner("Kamu", bestMult, gift);
+      announceWin("Kamu", bestMult, gift.name, host.name, true);
+      for (var i = 0; i < 5; i++) setTimeout(spawnHeart, i * 110);
+    }
+    if (bestMult >= 100){
+      roomCoinRain(bestMult >= 500 ? 44 : 26);
+      confettiRain(bestMult >= 500 ? 60 : 36);
     }
 
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced){ reveal(); return; }
-    var faces = [1, 2, 5, 10, 100, 500, 1000];
-    var tick = 0;
-    var totalTicks = combo >= 1000 ? 24 : combo >= 100 ? 21 : 18;
-    (function spin(){
-      if (tick >= totalTicks){ reveal(); return; }
-      multEl.textContent = fmt(faces[Math.floor(Math.random() * faces.length)]) + "x";
-      setTimeout(spin, 38 + tick * 5);
-      tick++;
-    })();
-    setTimeout(reveal, 3200);
+    state.history.push({
+      gift: gift.name + " " + comboName(combo) +
+        (bestMult >= 10 ? " · terbaik x" + fmt(bestMult) : "") +
+        (totalWin > 0 ? " (+" + fmt(totalWin) + ")" : ""),
+      host: recipient.name, price: totalCost
+    });
+    syncCoin();
+    addMsg("VEYLIVE", "Gift Lucky " + comboName(combo) + " Kamu selesai: keluar " + fmt(totalCost) +
+      " coin, menang +" + fmt(totalWin) + " coin" +
+      (bestMult >= 10 ? " (terbaik x" + fmt(bestMult) + ")" : ""), "system");
+    if (bestMult >= 10){
+      setTimeout(function(){
+        if (state.room && state.room.host === host)
+          addMsg(recipient.name, "Wah, kena x" + fmt(bestMult) + "! Selamat ya, makasih gift lucky-nya");
+      }, 1200);
+    }
   }
-  $("#luckyClose").addEventListener("click", function(){ $("#luckyFx").classList.remove("show");
-    hideWinBadge(); });
   $("#luckyBanner").addEventListener("click", function(){
     openRoom(HOSTS[1]);
     setGiftTab("lucky");
