@@ -449,7 +449,7 @@
               <li><b>Mau request lagu?</b> Tulis di chat room host musik.</li>
               <li><b>Gift biasa itu apa?</b> Gift tanpa undian, nilainya 5.000 sampai 5.000.000 coin, langsung terkirim ke host. Makin besar nilainya, makin mewah animasinya di room — gift 1.000.000 coin ke atas tampil layar penuh dengan hujan coin dan confetti. Setiap klik Send, gift-nya terbang ke penerima dan penghitung x1, x2, x3… muncul di atas panel, jadi kelihatan sudah berapa kali kamu kirim.</li>
               <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo langsung bertambah 50.000 coin — angka saldo di panel gift, header, dan profil naik otomatis dengan label +50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, kalau kena besar tulisan kecil x10/x100/x500/x1000 muncul sebentar, coin kemenangan langsung nambah ke saldo, dan panel gift tetap terbuka buat lanjut klik. Kiriman 1x bisa diklik berulang-ulang: gift terbang ke penerima tiap klik dan penghitung x1, x2, x3… di atas panel menunjukkan sudah berapa kali kamu klik.</li>
-              <li><b>Room Multi itu apa?</b> Host berlabel MULTI punya room multi kursi: host besar di kiri, kursi tamu 1–5 untuk naik mic. Klik kursi kosong bertanda + untuk duduk, klik kursimu lagi untuk turun. Klik host atau kursi tamu untuk memilih penerima gift.</li>
+              <li><b>Room Multi itu apa?</b> Host berlabel MULTI punya room multi kursi: host besar di kiri, kursi tamu 1–5 untuk naik mic. Klik kursi kosong bertanda + untuk duduk, klik kursimu lagi untuk turun. Di panel gift muncul ikon host dan semua kursi yang terisi: ketuk ikon untuk memilih mau gift ke kursi mana saja (bisa lebih dari satu), atau pilih Semua untuk gift ke host dan semua kursi sekaligus — total coin yang terpotong tampil di panel sebelum Send.</li>
               <li><b>Live beneran kapan?</b> Versi asli butuh server streaming; demo ini untuk melihat tampilannya dulu.</li>
             </ul>
           </div>
@@ -782,7 +782,7 @@
      tetap di dalam panel; host tetap terlihat besar di atasnya. */
   .gift-tray{
     left:0; right:0; bottom:0; z-index:12; border:0; border-radius:18px 18px 0 0;
-    max-height:27dvh; overflow-y:auto; scrollbar-width:none;
+    max-height:28dvh; overflow-y:auto; scrollbar-width:none;
     padding:.45rem .65rem calc(.5rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     background:linear-gradient(165deg,#2b1054,#100a2c 48%,#042a30);
     border-top:1px solid rgba(255,255,255,.22);
@@ -794,7 +794,7 @@
     display:flex; align-items:center; gap:.35rem; }
   .tray-to .to-label{ display:none; }
   .tray-to .to-host{ display:flex; flex-direction:column; align-items:center; gap:1px; }
-  .tray-to .to-host .avatar{ width:24px; height:24px; border:2px solid rgba(255,255,255,.5); }
+  .tray-to .to-host .avatar{ width:22px; height:22px; border:2px solid rgba(255,255,255,.5); }
   .tray-to .to-host small{
     background:#a6f750; color:#173a00; font-weight:800; font-size:.58rem;
     padding:0 .3rem; border-radius:4px; margin-top:-5px; position:relative; font-size:.5rem;
@@ -809,7 +809,7 @@
   .tray-close svg{ width:13px; height:13px; }
   .gift-cat-tabs{
     display:flex; gap:.85rem; overflow-x:auto; scrollbar-width:none;
-    padding:.1rem 9.5rem 0 .1rem; margin-bottom:.28rem; min-height:24px;
+    padding:.1rem 2.4rem 0 .1rem; margin-bottom:.28rem; min-height:24px;
   }
   .gift-cat-tabs::-webkit-scrollbar{ display:none; }
   .gift-cat-tabs button{
@@ -828,7 +828,7 @@
     grid-template-rows:repeat(2,auto); gap:.22rem .25rem;
   }
   .gift-cell{
-    position:relative; min-height:0; border-radius:12px; padding:.22rem .08rem .18rem;
+    position:relative; min-height:0; height:44px; overflow:hidden; border-radius:12px; padding:.12rem .08rem .1rem;
     text-align:center; border:2px solid transparent; background:transparent;
   }
   .gift-cell:active{ transform:scale(.95); }
@@ -836,14 +836,14 @@
     border-color:#a6f750; background:rgba(166,247,80,.1);
     box-shadow:0 0 0 1px rgba(166,247,80,.35), 0 8px 22px rgba(0,0,0,.3);
   }
-  .gift-cell .cell-svg{ display:grid; place-items:center; height:27px; }
-  .gift-cell .cell-svg svg{ width:26px; height:26px; filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
-  .gift-cell b{ display:inline-block; vertical-align:middle; max-width:62%;
-    font-size:.64rem; line-height:1.15; margin-top:.14rem;
+  .gift-cell .cell-svg{ display:grid; place-items:center; height:18px; }
+  .gift-cell .cell-svg svg{ width:17px; height:17px; filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+  .gift-cell b{ display:inline-block; vertical-align:middle; max-width:60%;
+    font-size:.6rem; line-height:1.15; margin-top:.1rem;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .gift-cell .cell-price{
     display:inline-flex; vertical-align:middle; align-items:center; gap:.14rem;
-    color:#ffe9b0; font-size:.64rem; font-weight:700; margin:.14rem 0 0 .22rem;
+    color:#ffe9b0; font-size:.6rem; font-weight:700; margin:.1rem 0 0 .2rem;
   }
   .gift-cell .cell-price .coin-ic{ width:11px; height:11px; }
   /* tidak ada label/tulisan di atas ikon gift: gambar + nama gift terlihat penuh */
@@ -855,7 +855,62 @@
     background:rgba(255,255,255,.32);
   }
   .tray-dots button.on{ background:#fff; width:20px; border-radius:99px; }
-  .tray-total{ display:none; }
+  .recipient-wrap{ display:flex; align-items:stretch; gap:.35rem; margin:.02rem 0 .28rem; }
+  .recipient-wrap .recipient-row{ flex:1; min-width:0; margin:0; }
+  .tray-total{
+    flex:none; width:80px; display:flex; flex-direction:column; align-items:flex-end;
+    justify-content:center; gap:.05rem; padding:.25rem .45rem; border-radius:13px;
+    background:rgba(255,182,46,.14); border:1px solid rgba(255,182,46,.5);
+    font-size:.62rem; font-weight:700; line-height:1.3; color:#ffe9b0; text-align:right;
+  }
+  .tray-total b{ color:#fff; font-size:.82rem; display:flex; align-items:center; gap:.25rem; }
+  .tray-total .coin-ic{ width:14px; height:14px; flex:none; }
+  /* ---------- pilihan penerima gift: ikon orang yang duduk ----------
+     Host + tiap kursi tamu terisi tampil sebagai ikon avatar bernama;
+     ketuk untuk memilih satu/beberapa kursi, atau "Semua" untuk gift
+     ke semua yang duduk sekaligus. Yang dipilih berbingkai hijau + centang. */
+  .recipient-row{
+    display:flex; align-items:flex-start; flex-wrap:nowrap; gap:.22rem;
+    padding:.26rem .35rem .2rem; border-radius:13px;
+    background:rgba(8,3,20,.5); border:1px solid rgba(255,255,255,.16);
+  }
+  .recipient-row .recip-label{
+    flex:none; align-self:center; font-size:.68rem; font-weight:800; color:#d8c9f2;
+    line-height:1.15; max-width:42px; font-size:.58rem; white-space:nowrap;
+  }
+  .recipient-row .recip-label b{ display:block; color:#fff; font-size:.74rem; }
+  .recip-chip{
+    position:relative; flex:none; width:39px; min-height:0; padding:.1rem .02rem .08rem;
+    display:flex; flex-direction:column; align-items:center; gap:1px;
+    border-radius:11px; border:2px solid transparent; background:transparent;
+  }
+  .recip-chip:active{ transform:scale(.94); }
+  .recip-chip .recip-av{
+    width:24px; height:24px; border-radius:50%; flex:none; display:grid; place-items:center;
+    font-weight:800; font-size:.92rem; color:#fff;
+    border:2px solid rgba(255,255,255,.45); box-shadow:0 5px 12px rgba(0,0,0,.45);
+  }
+  .recip-chip .recip-av svg{ width:16px; height:16px; }
+  .recip-chip .recip-name{
+    max-width:100%; font-size:.58rem; font-weight:800; line-height:1.15;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .recip-chip .recip-sub{ font-size:.54rem; font-weight:700; color:#bda9dd; line-height:1.1; }
+  .recip-chip .recip-check{
+    position:absolute; top:0; right:3px; width:16px; height:16px; border-radius:50%;
+    display:none; place-items:center; background:#a6f750; color:#173a00;
+    font-size:.66rem; font-weight:800; border:1.5px solid #173a00; z-index:2;
+  }
+  .recip-chip.on{
+    border-color:#a6f750; background:rgba(166,247,80,.13);
+    box-shadow:0 0 0 1px rgba(166,247,80,.35), 0 6px 16px rgba(0,0,0,.35);
+  }
+  .recip-chip.on .recip-av{ border-color:#a6f750; }
+  .recip-chip.on .recip-check{ display:grid; }
+  .recip-chip.on .recip-sub{ color:#c9f79a; }
+  .recip-chip.all-chip .recip-av{
+    background:linear-gradient(140deg,#ff2e7e,#ff5c39 60%,#ffb62e);
+  }
   .tray-footer{ display:flex; align-items:center; gap:.45rem; margin-top:.3rem; }
   .tray-balance{
     display:flex; align-items:center; gap:.42rem; flex:1; min-width:0;
@@ -871,13 +926,13 @@
     display:grid; place-items:center;
   }
   .qty-select{
-    flex:none; height:35px; border-radius:999px; padding:0 .45rem 0 .65rem;
+    flex:none; height:33px; border-radius:999px; padding:0 .45rem 0 .65rem;
     background:rgba(8,3,20,.68); border:1px solid rgba(255,255,255,.24);
     color:#fff; font-weight:800; font-size:.86rem; outline:0; cursor:pointer;
   }
   .qty-select option{ color:#1c0f33; }
   .send-gift-btn{
-    flex:none; min-width:74px; height:37px; border-radius:13px;
+    flex:none; min-width:74px; height:34px; border-radius:13px;
     background:linear-gradient(180deg,#c4ff7a,#93ec3f); color:#173a00;
     font-size:1rem; font-weight:800; font-style:italic;
     box-shadow:0 7px 18px rgba(147,236,63,.42), inset 0 1px 0 rgba(255,255,255,.8);
@@ -1178,19 +1233,15 @@
 
   <div class="gift-tray" id="giftTray" aria-label="Panel gift">
     <div class="tray-to">
-      <span class="to-label">To</span>
-      <span class="to-host">
-        <span class="avatar host-img pos-1" id="trayHostAvatar"></span>
-        <small id="trayHostTag">Host</small>
-      </span>
-      <span class="to-name" id="trayHostName">Host</span>
-      <div class="spacer"></div>
       <button class="tray-close" id="trayClose" aria-label="Tutup panel gift"><svg><use href="#i-x"/></svg></button>
     </div>
     <div class="gift-cat-tabs" id="giftCatTabs" role="tablist" aria-label="Kategori gift"></div>
+    <div class="recipient-wrap">
+      <div class="recipient-row" id="recipientRow" role="group" aria-label="Pilih penerima gift: host, kursi tamu, atau semua kursi"></div>
+      <div class="tray-total" id="trayTotal" aria-live="polite"></div>
+    </div>
     <div class="gift-pages"><div class="gift-pages-track" id="giftPagesTrack"></div></div>
     <div class="tray-dots" id="trayDots" aria-label="Halaman gift"></div>
-    <div class="tray-total" id="trayTotal"></div>
     <div class="tray-footer">
       <div class="tray-balance">
         <svg class="coin-ic"><use href="#i-coin"/></svg>
@@ -1315,7 +1366,7 @@
     giftCat:"lucky", giftPage:0, selectedGift:{ type:"lucky", idx:0 }, winBannerSeq:0,
     following:{}, history:[], cat:"Semua", query:"",
     pack:1, pay:0, liveCat:"Ngobrol",
-    room:null, recipientSeat:null, timers:[], chatIdx:0, startedAt:0, peakViewers:0, earned:0
+    room:null, recipientKeys:["host"], timers:[], chatIdx:0, startedAt:0, peakViewers:0, earned:0
   };
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -1691,56 +1742,125 @@
     ];
   }
   function isMultiRoom(){ return !!(state.room && state.room.type === "host" && state.room.host.multi); }
-  function giftRecipient(){
-    if (isMultiRoom() && state.recipientSeat !== null){
-      var seat = state.room.seats[state.recipientSeat];
-      if (seat && !seat.you)
-        return { name:seat.name, seat:seat, seatNo:state.recipientSeat + 1, isHost:false };
-    }
-    return { name:state.room.host.name, seat:null, seatNo:0, isHost:true };
+  /* penerima gift: bisa host, satu/beberapa kursi tamu, atau semua yang duduk.
+     recipientKeys berisi "host" dan/atau nomor indeks kursi (0-4). */
+  function allRecipientKeys(){
+    var keys = ["host"];
+    if (isMultiRoom())
+      state.room.seats.forEach(function(seat, i){ if (seat && !seat.you) keys.push(i); });
+    return keys;
   }
-  function creditRecipient(recipient, amount){
-    if (recipient.isHost) state.room.host.giftCoin += amount;
-    else recipient.seat.coin += amount;
+  function pruneRecipients(){
+    var valid = allRecipientKeys();
+    state.recipientKeys = state.recipientKeys.filter(function(k){ return valid.indexOf(k) > -1; });
+    if (!state.recipientKeys.length) state.recipientKeys = ["host"];
+    return state.recipientKeys;
+  }
+  function giftRecipients(){
+    if (!state.room || state.room.type !== "host") return [];
+    return pruneRecipients().map(function(k){
+      if (k === "host")
+        return { key:"host", name:state.room.host.name, seat:null, seatNo:0, isHost:true };
+      var seat = state.room.seats[k];
+      return { key:k, name:seat.name, seat:seat, seatNo:k + 1, isHost:false };
+    });
+  }
+  function recipientNames(recipients){
+    if (isMultiRoom() && recipients.length > 1 &&
+        recipients.length === allRecipientKeys().length)
+      return "Semua kursi (" + recipients.length + " orang)";
+    return recipients.map(function(r){
+      return r.isHost ? r.name + " (Host)" : r.name + " (Kursi " + r.seatNo + ")";
+    }).join(", ");
+  }
+  function toggleRecipient(key){
+    var idx = state.recipientKeys.indexOf(key);
+    if (idx > -1){
+      if (state.recipientKeys.length === 1){ toast("Pilih minimal satu penerima gift"); return; }
+      state.recipientKeys.splice(idx, 1);
+    } else {
+      state.recipientKeys.push(key);
+    }
+    renderMultiStage(); updateTrayRecipient();
+  }
+  function creditRecipients(recipients, amountEach){
+    recipients.forEach(function(r){
+      if (r.isHost) state.room.host.giftCoin += amountEach;
+      else r.seat.coin += amountEach;
+    });
     if (isMultiRoom()) renderMultiStage();
   }
+  var PEOPLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M17.5 14.6A6 6 0 0 1 21 20"/></svg>';
   function updateTrayRecipient(){
-    if (!state.room || state.room.type !== "host") return;
-    var host = state.room.host, rec = giftRecipient();
-    var av = $("#trayHostAvatar");
-    if (rec.isHost){
-      av.className = "avatar host-img pos-" + host.id;
-      av.style.background = ""; av.textContent = "";
-      $("#trayHostName").textContent = host.name;
-      $("#trayHostTag").textContent = "Host";
-    } else {
-      av.className = "avatar letter";
-      av.style.background = rec.seat.color;
-      av.textContent = rec.name.charAt(0).toUpperCase();
-      $("#trayHostName").textContent = rec.name + " · Kursi " + rec.seatNo;
-      $("#trayHostTag").textContent = "Kursi " + rec.seatNo;
-    }
+    var row = $("#recipientRow");
+    if (!row) return;
+    if (!state.room || state.room.type !== "host"){ row.innerHTML = ""; return; }
+    var host = state.room.host;
+    var all = allRecipientKeys(), chosen = pruneRecipients();
+    var allOn = chosen.length === all.length;
+    var html = '<span class="recip-label">Gift ke<b>' + all.length + ' duduk</b></span>';
+    all.forEach(function(k){
+      var on = chosen.indexOf(k) > -1;
+      if (k === "host"){
+        html += '<button class="recip-chip' + (on ? " on" : "") + '" data-recip="host" aria-pressed="' + on +
+          '" aria-label="Gift ke host ' + host.name + '">' +
+          '<span class="recip-check">\u2713</span>' +
+          '<span class="recip-av host-img pos-' + host.id + '"></span>' +
+          '<span class="recip-name">' + host.name + '</span>' +
+          '<span class="recip-sub">Host</span></button>';
+      } else {
+        var seat = state.room.seats[k];
+        html += '<button class="recip-chip' + (on ? " on" : "") + '" data-recip="' + k + '" aria-pressed="' + on +
+          '" aria-label="Gift ke ' + seat.name + ' kursi ' + (k + 1) + '">' +
+          '<span class="recip-check">\u2713</span>' +
+          '<span class="recip-av" style="background:' + seat.color + '">' +
+          seat.name.charAt(0).toUpperCase() + "</span>" +
+          '<span class="recip-name">' + seat.name + '</span>' +
+          '<span class="recip-sub">Kursi ' + (k + 1) + "</span></button>";
+      }
+    });
+    if (all.length > 1)
+      html += '<button class="recip-chip all-chip' + (allOn ? " on" : "") + '" data-recip="all" aria-pressed="' + allOn +
+        '" aria-label="Gift ke semua kursi, ' + all.length + ' orang">' +
+        '<span class="recip-check">\u2713</span>' +
+        '<span class="recip-av">' + PEOPLE_SVG + "</span>" +
+        '<span class="recip-name">Semua</span>' +
+        '<span class="recip-sub">' + all.length + " orang</span></button>";
+    row.innerHTML = html;
+    $$("#recipientRow .recip-chip").forEach(function(el){
+      el.addEventListener("click", function(){
+        if (el.dataset.recip === "all"){
+          state.recipientKeys = allOn ? ["host"] : allRecipientKeys();
+          renderMultiStage(); updateTrayRecipient();
+          toast(allOn ? "Gift ke host saja" : "Gift ke semua kursi (" + all.length + " orang)");
+        } else {
+          toggleRecipient(el.dataset.recip === "host" ? "host" : +el.dataset.recip);
+        }
+      });
+    });
+    updateTrayTotal();
   }
   function renderMultiStage(){
     var stage = $("#multiStage");
     if (!isMultiRoom()){ stage.innerHTML = ""; return; }
     var host = state.room.host, seats = state.room.seats;
-    var rec = giftRecipient();
+    var recipients = giftRecipients();
+    var chosenKeys = recipients.map(function(r){ return r.key; });
     var tiles = "";
-    tiles += '<button class="multi-tile multi-host' + (rec.isHost ? " selected-seat" : "") +
+    tiles += '<button class="multi-tile multi-host' + (chosenKeys.indexOf("host") > -1 ? " selected-seat" : "") +
       '" data-host-tile="1" aria-label="Pilih host ' + host.name + ' sebagai penerima gift">' +
       '<span class="host-img pos-' + host.id + '" style="position:absolute;inset:0"></span>' +
       '<span class="mh-shade"></span><span class="mh-label">HOST</span>' +
       '<span class="mh-meta"><b>' + host.name + "</b>" +
       '<span class="seat-coin"><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(host.giftCoin) + "</span></span>" +
-      (rec.isHost ? '<span class="seat-recipient">Penerima gift</span>' : "") + "</button>";
+      (chosenKeys.indexOf("host") > -1 ? '<span class="seat-recipient">Penerima gift</span>' : "") + "</button>";
     /* kursi 1-2 di kanan host, kursi 5-4-3 di baris bawah */
     [0, 1, 4, 3, 2].forEach(function(i){
       var seat = seats[i], no = i + 1;
       var col = i === 0 || i === 1 ? "5/7" : i === 4 ? "1/3" : i === 3 ? "3/5" : "5/7";
       var row = i === 0 ? "1" : i === 1 ? "2" : "3";
       var cls = "multi-tile" + (seat && seat.you ? " you-seat" : "") +
-        (!rec.isHost && state.recipientSeat === i ? " selected-seat" : "") +
+        (chosenKeys.indexOf(i) > -1 ? " selected-seat" : "") +
         (i === 0 ? " speaking" : "");
       var label = !seat ? "Kursi " + no + " kosong, klik untuk naik mic"
         : seat.you ? "Kursimu, kursi " + no + ", klik untuk turun mic"
@@ -1756,22 +1876,17 @@
             '<span class="seat-coin"><svg class="coin-ic"><use href="#i-coin"/></svg>' + fmt(seat.coin) + "</span>"
           : '<span class="seat-plus">+</span><span class="seat-empty-label">Naik Mic</span>') +
         "</span>" +
-        (!rec.isHost && state.recipientSeat === i ? '<span class="seat-recipient">Penerima gift</span>' : "") +
+        (chosenKeys.indexOf(i) > -1 ? '<span class="seat-recipient">Penerima gift</span>' : "") +
         "</button>";
     });
     stage.innerHTML = '<div class="multi-grid">' + tiles + "</div>" +
-      '<div class="multi-hint">Penerima gift: <b>' + rec.name +
-      (rec.isHost ? " (Host)" : " (Kursi " + rec.seatNo + ")") +
-      "</b> · klik host/kursi tamu untuk ganti · kursi + untuk naik mic</div>";
+      '<div class="multi-hint">Penerima gift: <b>' + recipientNames(recipients) +
+      "</b> · pilih di panel gift / klik kursi · kursi + untuk naik mic</div>";
   }
   $("#multiStage").addEventListener("click", function(e){
     if (!isMultiRoom()) return;
     var seats = state.room.seats;
-    if (e.target.closest("[data-host-tile]")){
-      state.recipientSeat = null;
-      renderMultiStage(); updateTrayRecipient();
-      return;
-    }
+    if (e.target.closest("[data-host-tile]")){ toggleRecipient("host"); return; }
     var btn = e.target.closest("[data-seat]");
     if (!btn) return;
     var i = +btn.dataset.seat, seat = seats[i];
@@ -1779,7 +1894,7 @@
       var myCoin = 0;
       seats.forEach(function(x, j){ if (x && x.you){ myCoin = x.coin; seats[j] = null; } });
       seats[i] = { name:"Kamu", coin:myCoin, color:"linear-gradient(140deg,#ff2e7e,#ff5c39)", you:true };
-      if (state.recipientSeat === i) state.recipientSeat = null;
+      state.recipientKeys = state.recipientKeys.filter(function(k){ return k !== i; });
       toast("Kamu naik mic di Kursi " + (i + 1));
       addMsg("VEYLIVE", "Kamu naik mic di Kursi " + (i + 1), "system");
       spawnHeart();
@@ -1788,8 +1903,8 @@
       toast("Kamu turun dari Kursi " + (i + 1));
       addMsg("VEYLIVE", "Kamu turun mic dari Kursi " + (i + 1), "system");
     } else {
-      state.recipientSeat = i;
-      toast("Gift akan dikirim ke " + seat.name + " (Kursi " + (i + 1) + ")");
+      toggleRecipient(i);
+      return;
     }
     renderMultiStage(); updateTrayRecipient();
   });
@@ -1798,7 +1913,7 @@
     resetGiftStreak(true);
     $("#giftFlyLayer").innerHTML = "";
     state.room = { type:"host", host:host, seats:host.multi ? freshSeats() : null };
-    state.recipientSeat = null;
+    state.recipientKeys = ["host"];
     $("#room").classList.toggle("multi", !!host.multi);
     state.peakViewers = host.viewers; state.earned = 0;
     var media = $("#roomMedia");
@@ -1854,7 +1969,7 @@
   }
   function openOwnRoom(title){
     state.room = { type:"own", title:title };
-    state.recipientSeat = null;
+    state.recipientKeys = ["host"];
     $("#room").classList.remove("multi");
     $("#multiStage").innerHTML = "";
     state.peakViewers = 3; state.earned = 0;
@@ -1901,7 +2016,7 @@
     resetGiftStreak(true);
     $("#giftFlyLayer").innerHTML = "";
     state.room = null;
-    state.recipientSeat = null;
+    state.recipientKeys = ["host"];
     $("#room").classList.remove("multi");
     $("#multiStage").innerHTML = "";
     hideWinBadge();
@@ -1985,6 +2100,20 @@
       if (list[i].type === state.selectedGift.type && list[i].idx === state.selectedGift.idx) return list[i];
     return list[0];
   }
+  /* total yang akan terpotong, tampil sebelum Send:
+     harga gift x jumlah kirim x jumlah penerima (kursi terpilih) */
+  function updateTrayTotal(){
+    var el = $("#trayTotal");
+    if (!el) return;
+    var entry = selectedEntry(), qty = state.luckyCombo;
+    var recipients = giftRecipients();
+    var n = Math.max(1, recipients.length);
+    var total = entry.gift.price * qty * n;
+    el.innerHTML = "<span>Total " + fmt(entry.gift.price) +
+      (qty > 1 ? " \u00d7 " + fmt(qty) : "") +
+      (n > 1 ? " \u00d7 " + n + " kursi" : "") + "</span><b>" + fmt(total) +
+      '<svg class="coin-ic"><use href="#i-coin"/></svg></b>';
+  }
   function renderGiftPanel(){
     $("#giftCatTabs").innerHTML = GIFT_CATS.map(function(c){
       return '<button role="tab" data-cat="' + c.id + '" class="' +
@@ -2009,7 +2138,7 @@
           '" data-idx="' + entry.idx + '" aria-pressed="' + sel + '" aria-label="Pilih gift ' +
           g.name + " " + fmt(g.price) + ' coin">' +
           '<span class="cell-svg">' + g.svg + "</span><b>" + displayName + "</b>" +
-          '<span class="cell-price">' + fmt(g.price) +
+          '<span class="cell-price">' + (g.short || fmt(g.price)) +
           '<svg class="coin-ic"><use href="#i-coin"/></svg></span></button>';
       }).join("") + "</div>";
     }).join("");
@@ -2031,10 +2160,8 @@
       });
     });
 
-    var entry = selectedEntry(), qty = state.luckyCombo;
-    $("#qtySelect").value = String(qty);
-    $("#trayTotal").textContent = "Dipilih: " + entry.gift.name + " · " + fmt(entry.gift.price) + " coin" +
-      (qty > 1 ? " × " + fmt(qty) + " = " + fmt(entry.gift.price * qty) + " coin" : "");
+    $("#qtySelect").value = String(state.luckyCombo);
+    updateTrayTotal();
   }
   /* tingkat animasi: 1 kecil sederhana, 2 menengah bercahaya+partikel,
      3 besar layar penuh sinar emas+hujan coin, 4 sultan paling mewah+confetti */
@@ -2172,7 +2299,7 @@
     if (trayOpen) targetY = Math.min(targetY, trayTop - 48);
     targetY = Math.max(150, targetY);
     targetX = Math.max(40, Math.min(roomRect.width - 48, targetX + jitter));
-    while (layer.children.length >= 8) layer.removeChild(layer.firstChild);
+    while (layer.children.length >= 14) layer.removeChild(layer.firstChild);
     var el = document.createElement("div");
     el.className = "gift-fly";
     el.innerHTML = gift.svg +
@@ -2200,13 +2327,15 @@
     anim.onfinish = function(){ el.remove(); };
     setTimeout(function(){ if (el.parentNode) el.remove(); }, 2400);
   }
-  function showGiftSent(gift, recipient, qty){
-    var key = gift.name + "|" + recipient.name;
+  function showGiftSent(gift, recipients, qty){
+    if (!Array.isArray(recipients)) recipients = [recipients];
+    var names = recipientNames(recipients);
+    var key = gift.name + "|" + names;
     if (giftStreak.key !== key){
       giftStreak.key = key; giftStreak.count = 0; giftStreak.totalCoin = 0;
     }
     giftStreak.count += qty;
-    giftStreak.totalCoin += gift.price * qty;
+    giftStreak.totalCoin += gift.price * qty * recipients.length;
     var combo = $("#giftCombo");
     clearTimeout(giftStreak.timer); clearTimeout(giftStreak.hideTimer);
     combo.classList.remove("out");
@@ -2215,7 +2344,7 @@
     }
     $("#gcIcon").innerHTML = gift.svg;
     $("#gcName").textContent = gift.name;
-    $("#gcSub").textContent = "terkirim ke " + recipient.name + " · total " +
+    $("#gcSub").textContent = "terkirim ke " + names + " \u00b7 total " +
       fmt(giftStreak.totalCoin) + " coin";
     var countEl = $("#gcCount");
     countEl.textContent = "x" + fmt(giftStreak.count);
@@ -2223,48 +2352,55 @@
     void countEl.offsetWidth;
     countEl.classList.add("pop");
     combo.setAttribute("aria-label", gift.name + " terkirim " + giftStreak.count +
-      " kali ke " + recipient.name);
+      " kali ke " + names);
     positionGiftCombo();
-    flyGift(gift, recipient, giftStreak.count);
+    /* ikon gift terbang ke tiap kursi penerima */
+    recipients.forEach(function(r, i){
+      setTimeout(function(){ flyGift(gift, r, giftStreak.count); }, i * 130);
+    });
     giftStreak.timer = setTimeout(function(){ resetGiftStreak(false); }, 4500);
     return giftStreak.count;
   }
   function sendBiasa(gift, qty){
     if (!state.room || state.room.type !== "host") return;
     var host = state.room.host;
-    var recipient = giftRecipient();
-    var total = gift.price * qty;
+    var recipients = giftRecipients();
+    var names = recipientNames(recipients);
+    var total = gift.price * qty * recipients.length;
     if (state.coin < total){
-      if (qty > 1) notEnoughCombo(gift, qty, total); else notEnough(gift);
+      if (qty > 1 || recipients.length > 1) notEnoughCombo(gift, qty, total, recipients.length);
+      else notEnough(gift);
       return;
     }
     state.coin -= total;
-    state.giftTotal += total; state.giftCount += qty;
-    creditRecipient(recipient, total);
+    state.giftTotal += total; state.giftCount += qty * recipients.length;
+    creditRecipients(recipients, gift.price * qty);
     state.history.push({
-      gift: gift.name + (qty > 1 ? " ×" + fmt(qty) : ""), host:recipient.name, price:total
+      gift: gift.name + (qty > 1 ? " ×" + fmt(qty) : ""), host:names, price:total
     });
     syncCoin();
     /* gift terlihat terbang ke penerima + penghitung klik x1 x2 x3 di atas panel.
        Kiriman 1x: panel tetap terbuka biar bisa klik Send berulang-ulang. */
-    var sentCount = showGiftSent(gift, recipient, qty);
+    var sentCount = showGiftSent(gift, recipients, qty);
     if (qty > 1){
       $("#giftTray").classList.remove("open");
       positionGiftCombo();
-      burst(gift, "Kamu mengirim " + gift.name + " ×" + fmt(qty) + " ke " + recipient.name);
+      burst(gift, "Kamu mengirim " + gift.name + " ×" + fmt(qty) + " ke " + names);
     } else if (gift.price >= 25000){
-      burst(gift, "Kamu mengirim " + gift.name + " ke " + recipient.name);
+      burst(gift, "Kamu mengirim " + gift.name + " ke " + names);
     }
     if (qty > 1 || sentCount === 1){
       addMsg("Kamu", "mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") +
         " (" + fmt(total) + " coin)", "system");
       setTimeout(function(){
         if (state.room && state.room.host === host)
-          addMsg(recipient.name, total >= 1000000
-            ? "YA AMPUN, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak sultan!"
-            : total >= 100000
-              ? "Wah, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak ya!"
-              : "Makasih banyak gift " + gift.name + "-nya");
+          addMsg(recipients[0].name, gift.price * qty >= 1000000
+            ? "YA AMPUN, gift " + gift.name + " " + fmt(gift.price * qty) + " coin! Makasih banyak sultan!"
+            : gift.price * qty >= 100000
+              ? "Wah, gift " + gift.name + " " + fmt(gift.price * qty) + " coin! Makasih banyak ya!"
+              : recipients.length > 1
+                ? "Makasih banyak gift " + gift.name + "-nya buat kami semua"
+                : "Makasih banyak gift " + gift.name + "-nya");
       }, 1900);
     }
   }
@@ -2307,12 +2443,13 @@
     }
     return 0;
   }
-  function notEnoughCombo(gift, combo, total){
+  function notEnoughCombo(gift, combo, total, seatCount){
     $("#giftTray").classList.remove("open");
     showModal({
       icon:'<svg class="modal-ic"><use href="#i-coin"/></svg>',
       title:"Saldo kurang untuk " + comboName(combo),
-      text:gift.name + " " + fmt(gift.price) + " coin × " + fmt(combo) + " kiriman butuh " +
+      text:gift.name + " " + fmt(gift.price) + " coin × " + fmt(combo) + " kiriman" +
+        (seatCount > 1 ? " × " + seatCount + " kursi" : "") + " butuh " +
         fmt(total) + " coin, saldomu " + fmt(state.coin) + " coin — kurang " +
         fmt(total - state.coin) + " coin. Top up dulu, atau pilih combo / gift yang lebih kecil.",
       btn:"Top Up Coin", alt:"Pilih combo lebih kecil",
@@ -2371,65 +2508,77 @@
   }
   /* mode 1x: klik berulang secepatnya, tiap klik langsung terkirim + diundi,
      tray tetap terbuka dan tidak ada animasi yang menghalangi klik berikutnya */
-  function sendLuckyRapid(gift, host, recipient){
-    if (state.coin < gift.price){ notEnough(gift); return; }
-    var mult = drawLucky();
-    var win = gift.price * mult;
-    state.coin -= gift.price;
+  function sendLuckyRapid(gift, host, recipients){
+    var cost = gift.price * recipients.length;
+    if (state.coin < cost){
+      if (recipients.length > 1) notEnoughCombo(gift, 1, cost, recipients.length);
+      else notEnough(gift);
+      return;
+    }
+    /* satu undian untuk tiap penerima yang dipilih */
+    var win = 0, bestMult = 0;
+    recipients.forEach(function(){
+      var m = drawLucky();
+      win += gift.price * m;
+      if (m > bestMult) bestMult = m;
+    });
+    var names = recipientNames(recipients);
+    state.coin -= cost;
     var balanceBeforeWin = state.coin;
     state.coin += win;
-    state.giftTotal += gift.price; state.giftCount++;
+    state.giftTotal += cost; state.giftCount += recipients.length;
     state.luckyWinTotal += win;
-    creditRecipient(recipient, gift.price);
+    creditRecipients(recipients, gift.price);
 
     /* riwayat klik beruntun untuk gift yang sama digabung jadi satu baris */
     var now = Date.now(), last = state.lastRapid;
-    if (last && last.gift === gift.name && last.host === recipient.name && now - last.ts < 15000){
-      last.count++; last.cost += gift.price; last.win += win; last.ts = now;
+    if (last && last.gift === gift.name && last.host === names && now - last.ts < 15000){
+      last.count++; last.cost += cost; last.win += win; last.ts = now;
       last.entry.gift = gift.name + " 1x ×" + fmt(last.count) + " klik" +
         (last.win > 0 ? " (menang +" + fmt(last.win) + ")" : "");
       last.entry.price = last.cost;
     } else {
       var entry = {
-        gift: gift.name + " 1x" + (mult >= 10 ? " · hasil " + fmt(mult) + "x" : "") + (win > 0 ? " (+" + fmt(win) + ")" : ""),
-        host: recipient.name, price: gift.price
+        gift: gift.name + " 1x" + (bestMult >= 10 ? " · hasil " + fmt(bestMult) + "x" : "") + (win > 0 ? " (+" + fmt(win) + ")" : ""),
+        host: names, price: cost
       };
       state.history.push(entry);
-      state.lastRapid = { gift:gift.name, host:recipient.name, count:1, cost:gift.price, win:win, ts:now, entry:entry };
+      state.lastRapid = { gift:gift.name, host:names, count:1, cost:cost, win:win, ts:now, entry:entry };
     }
     /* kemenangan otomatis masuk saldo: angka naik + label +coin di panel gift */
     creditLuckyWin(win, balanceBeforeWin);
     syncCoin();
 
-    /* tiap klik Send gift-nya terlihat terbang ke penerima, penghitung
+    /* tiap klik Send gift-nya terlihat terbang ke tiap penerima, penghitung
        klik x1 x2 x3… naik di atas panel — menang atau tidak tetap kelihatan */
-    showGiftSent(gift, recipient, 1);
-    showWinBadge("Kamu", mult, gift, win, recipient);
+    showGiftSent(gift, recipients, 1);
+    showWinBadge("Kamu", bestMult, gift, gift.price * bestMult, recipients[0]);
 
-    if (mult >= 10){
-      showWinBanner("Kamu", mult, gift);
-      announceWin("Kamu", mult, gift.name, host.name, true);
+    if (bestMult >= 10){
+      showWinBanner("Kamu", bestMult, gift);
+      announceWin("Kamu", bestMult, gift.name, host.name, true);
       for (var i = 0; i < 5; i++) setTimeout(spawnHeart, i * 110);
-      addMsg("VEYLIVE", "Gift Lucky Kamu: " + fmt(mult) + "x — menang +" + fmt(win) + " coin", "system");
+      addMsg("VEYLIVE", "Gift Lucky Kamu: " + fmt(bestMult) + "x — menang +" + fmt(win) + " coin", "system");
     }
-    if (mult >= 100){
-      roomCoinRain(mult >= 500 ? 44 : 26);
-      confettiRain(mult >= 500 ? 60 : 36);
-      addMsg(recipient.name, "Wah, kena " + fmt(mult) + "x! Selamat ya, makasih gift lucky-nya");
+    if (bestMult >= 100){
+      roomCoinRain(bestMult >= 500 ? 44 : 26);
+      confettiRain(bestMult >= 500 ? 60 : 36);
+      addMsg(recipients[0].name, "Wah, kena " + fmt(bestMult) + "x! Selamat ya, makasih gift lucky-nya");
     }
   }
   function sendLucky(gift){
     if (!state.room || state.room.type !== "host") return;
     var host = state.room.host;
-    var recipient = giftRecipient();
+    var recipients = giftRecipients();
+    var names = recipientNames(recipients);
     var combo = state.luckyCombo;
-    if (combo === 1){ sendLuckyRapid(gift, host, recipient); return; }
-    var totalCost = gift.price * combo;
-    if (state.coin < totalCost){ notEnoughCombo(gift, combo, totalCost); return; }
+    if (combo === 1){ sendLuckyRapid(gift, host, recipients); return; }
+    var totalCost = gift.price * combo * recipients.length;
+    if (state.coin < totalCost){ notEnoughCombo(gift, combo, totalCost, recipients.length); return; }
 
-    /* undian dijalankan untuk tiap kiriman combo */
+    /* undian dijalankan untuk tiap kiriman combo ke tiap penerima */
     var totalWin = 0, bestMult = 0;
-    for (var k = 0; k < combo; k++){
+    for (var k = 0; k < combo * recipients.length; k++){
       var m = drawLucky();
       totalWin += gift.price * m;
       if (m > bestMult) bestMult = m;
@@ -2438,19 +2587,19 @@
     state.coin -= totalCost;
     var balanceBeforeWin = state.coin;
     state.coin += totalWin;
-    state.giftTotal += totalCost; state.giftCount += combo;
+    state.giftTotal += totalCost; state.giftCount += combo * recipients.length;
     state.luckyWinTotal += totalWin;
-    creditRecipient(recipient, totalCost);
+    creditRecipients(recipients, gift.price * combo);
     /* total kemenangan combo otomatis masuk saldo: angka naik + label +coin
        di panel gift. Tidak ada kotak pemberitahuan menang yang menghalangi
        layar — cukup tulisan kecil x10/x100/x500/x1000 kalau kena besar,
        panel gift tetap terbuka dan bisa langsung lanjut klik Send. */
     creditLuckyWin(totalWin, balanceBeforeWin);
     syncCoin();
-    showGiftSent(gift, recipient, combo);
+    showGiftSent(gift, recipients, combo);
 
     if (bestMult >= 10){
-      showWinBadge("Kamu", bestMult, gift, gift.price * bestMult, recipient);
+      showWinBadge("Kamu", bestMult, gift, gift.price * bestMult, recipients[0]);
       showWinBanner("Kamu", bestMult, gift);
       announceWin("Kamu", bestMult, gift.name, host.name, true);
       for (var i = 0; i < 5; i++) setTimeout(spawnHeart, i * 110);
@@ -2464,7 +2613,7 @@
       gift: gift.name + " " + comboName(combo) +
         (bestMult >= 10 ? " · terbaik x" + fmt(bestMult) : "") +
         (totalWin > 0 ? " (+" + fmt(totalWin) + ")" : ""),
-      host: recipient.name, price: totalCost
+      host: names, price: totalCost
     });
     syncCoin();
     addMsg("VEYLIVE", "Gift Lucky " + comboName(combo) + " Kamu selesai: keluar " + fmt(totalCost) +
@@ -2473,7 +2622,7 @@
     if (bestMult >= 10){
       setTimeout(function(){
         if (state.room && state.room.host === host)
-          addMsg(recipient.name, "Wah, kena x" + fmt(bestMult) + "! Selamat ya, makasih gift lucky-nya");
+          addMsg(recipients[0].name, "Wah, kena x" + fmt(bestMult) + "! Selamat ya, makasih gift lucky-nya");
       }, 1200);
     }
   }
