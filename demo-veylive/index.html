@@ -741,21 +741,21 @@
     color:var(--gold); font-size:.7rem; font-weight:800; margin-top:.1rem; }
   .lucky-item span .coin-ic{ width:12px; height:12px; }
   /* ---------- teks berjalan kemenangan global di atas layar ---------- */
-  .app{ padding-top:36px; }
-  header.top{ top:36px; }
-  .room-top{ padding-top:calc(.85rem + 36px); }
+  .app{ padding-top:24px; }
+  header.top{ top:24px; }
+  .room-top{ padding-top:calc(.85rem + 24px); }
   .win-ticker{
     position:fixed; top:0; left:50%; transform:translateX(-50%); z-index:70;
-    width:min(520px,100%); height:36px; display:flex; align-items:stretch; overflow:hidden;
+    width:min(520px,100%); height:24px; display:flex; align-items:stretch; overflow:hidden;
     background:linear-gradient(92deg,#7c1d5e,#c2185b 45%,#e8940a);
     border-bottom:1px solid rgba(255,207,92,.65);
-    box-shadow:0 8px 22px rgba(0,0,0,.4);
+    box-shadow:0 4px 12px rgba(0,0,0,.35);
   }
   .ticker-badge{
-    flex:none; display:flex; align-items:center; padding:0 .7rem; z-index:2;
+    flex:none; display:flex; align-items:center; padding:0 .5rem; z-index:2;
     background:linear-gradient(180deg,#ffcf5c,#ffb62e); color:#4a2c00;
-    font-weight:800; font-style:italic; font-size:.82rem; letter-spacing:.04em;
-    box-shadow:6px 0 14px rgba(0,0,0,.3);
+    font-weight:800; font-style:italic; font-size:.66rem; letter-spacing:.04em;
+    box-shadow:4px 0 10px rgba(0,0,0,.3);
   }
   .ticker-viewport{ flex:1; min-width:0; overflow:hidden; display:flex; align-items:center; }
   .ticker-track{
@@ -763,7 +763,7 @@
     animation:tickerScroll 14s linear infinite;
   }
   .ticker-track span{
-    padding-right:3.2rem; font-weight:700; font-size:.88rem; color:#fff;
+    padding-right:2.4rem; font-weight:700; font-size:.72rem; color:#fff;
     text-shadow:0 1px 6px rgba(0,0,0,.55);
   }
   .ticker-track b{ color:#ffe93d; font-weight:800; }
@@ -774,14 +774,14 @@
 
   /* ---------- banner kemenangan di atas room ---------- */
   .win-banners{
-    position:absolute; left:.7rem; top:calc(5.4rem + 36px); z-index:6; width:min(94%,400px);
-    display:flex; flex-direction:column; gap:.45rem; pointer-events:none;
+    position:absolute; left:.7rem; top:calc(4.35rem + 24px); z-index:6; width:min(86%,320px);
+    display:flex; flex-direction:column; gap:.3rem; pointer-events:none;
   }
   .win-banner{
-    display:flex; align-items:center; gap:.55rem; min-height:52px;
-    padding:.32rem .55rem .32rem .4rem; border-radius:999px; color:#fff;
+    display:flex; align-items:center; gap:.38rem; min-height:34px;
+    padding:.16rem .45rem .16rem .28rem; border-radius:999px; color:#fff;
     border:1px solid rgba(255,255,255,.45);
-    box-shadow:0 10px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.55);
+    box-shadow:0 6px 16px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.55);
     animation:winBannerIn .45s cubic-bezier(.2,1.4,.4,1) both;
   }
   .win-banner.out{ animation:winBannerOut .4s ease both; }
@@ -792,26 +792,26 @@
   @keyframes winBannerIn{ from{ opacity:0; transform:translateX(-46px) scale(.94);} to{ opacity:1; transform:none;} }
   @keyframes winBannerOut{ to{ opacity:0; transform:translateX(-30px) scale(.96);} }
   .win-banner .wb-avatar{
-    width:40px; height:40px; border-radius:50%; flex:none; display:grid; place-items:center;
-    font-weight:800; font-size:1rem; color:#fff; border:2px solid rgba(255,255,255,.85);
-    box-shadow:0 4px 12px rgba(0,0,0,.35);
+    width:27px; height:27px; border-radius:50%; flex:none; display:grid; place-items:center;
+    font-weight:800; font-size:.78rem; color:#fff; border:1.5px solid rgba(255,255,255,.85);
+    box-shadow:0 3px 8px rgba(0,0,0,.35);
   }
-  .win-banner .wb-text{ flex:1; min-width:0; display:flex; align-items:center; gap:.42rem; }
+  .win-banner .wb-text{ flex:1; min-width:0; display:flex; align-items:center; gap:.3rem; }
   .win-banner .wb-name{
-    font-weight:800; font-style:italic; font-size:.88rem; white-space:nowrap;
+    font-weight:800; font-style:italic; font-size:.74rem; white-space:nowrap;
     overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 6px rgba(0,0,0,.45);
   }
-  .win-banner .wb-win{ font-weight:700; font-style:italic; font-size:.9rem; text-shadow:0 1px 6px rgba(0,0,0,.45); }
+  .win-banner .wb-win{ font-weight:700; font-style:italic; font-size:.74rem; text-shadow:0 1px 6px rgba(0,0,0,.45); }
   .win-banner .wb-mult{ display:flex; flex-direction:column; align-items:center; line-height:.92; flex:none; }
   .win-banner .wb-mult b{
-    font-size:1.85rem; font-weight:800; color:#ffe93d; letter-spacing:-.02em;
-    text-shadow:0 2px 0 #c77400, 0 4px 12px rgba(0,0,0,.5);
+    font-size:1.12rem; font-weight:800; color:#ffe93d; letter-spacing:-.02em;
+    text-shadow:0 1.5px 0 #c77400, 0 3px 8px rgba(0,0,0,.5);
   }
-  .win-banner .wb-mult small{ font-size:.52rem; font-weight:800; letter-spacing:.14em; color:#fff3d6;
+  .win-banner .wb-mult small{ font-size:.42rem; font-weight:800; letter-spacing:.14em; color:#fff3d6;
     text-shadow:0 1px 5px rgba(0,0,0,.6); }
-  .win-banner .wb-gift{ width:46px; height:46px; flex:none; display:grid; place-items:center; }
-  .win-banner .wb-gift svg{ width:46px; height:46px; filter:drop-shadow(0 5px 10px rgba(0,0,0,.45)); }
-  .win-banner .wb-chev{ width:17px; height:17px; flex:none; opacity:.9; }
+  .win-banner .wb-gift{ width:29px; height:29px; flex:none; display:grid; place-items:center; }
+  .win-banner .wb-gift svg{ width:29px; height:29px; filter:drop-shadow(0 3px 7px rgba(0,0,0,.45)); }
+  .win-banner .wb-chev{ width:13px; height:13px; flex:none; opacity:.9; }
 
   /* ---------- panel gift separuh bawah, semi-transparan ---------- */
   .gift-tray{
@@ -1065,7 +1065,7 @@
   .room.multi .chat{ max-height:19dvh; }
   .multi-stage{
     position:absolute; left:.6rem; right:.6rem; z-index:2; display:none;
-    top:calc(36px + 4.55rem);
+    top:calc(24px + 4.55rem);
   }
   .room.multi .multi-stage{ display:block; }
   .multi-grid{
@@ -1153,7 +1153,7 @@
   .modal .summary .line{ display:flex; justify-content:space-between; padding:.45rem 0; border-bottom:1px dashed var(--line); }
   .modal .summary .line:last-child{ border-bottom:0; }
   .toast{
-    position:fixed; left:50%; top:calc(36px + .7rem);
+    position:fixed; left:50%; top:calc(24px + .7rem);
     transform:translate(-50%,-16px); z-index:90; background:#fff; color:#1c0f33; font-weight:700; font-size:.9rem;
     padding:.7rem 1.1rem; border-radius:999px; opacity:0; pointer-events:none; transition:.3s ease;
     box-shadow:0 14px 34px rgba(0,0,0,.45); max-width:calc(100vw - 2rem); text-align:center;
