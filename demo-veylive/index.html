@@ -885,14 +885,15 @@
   .send-gift-btn:active{ transform:scale(.96); }
 
   /* ---------- gift terkirim: ikon terbang + penghitung klik x1 x2 x3 ----------
-     Setiap klik Send (lucky & biasa) ikon gift ukuran sedang (68px, cakram
-     emas menyala + badge xN menempel) muncul di atas panel, terbang ke host
-     dan melayang terlihat ±2 detik; pill di atas panel juga membawa ikon
-     gift besar di samping penghitung, hilang setelah berhenti ±4,5 detik. */
+     Setiap klik Send (lucky & biasa) ikon gift kecil (38px, cakram emas
+     menyala + badge xN menempel) muncul di atas panel, terbang ke host
+     dan melayang terlihat ±2 detik tanpa menutupi wajah host; pill kecil
+     di atas panel juga membawa ikon gift di samping penghitung, hilang
+     setelah berhenti ±4,5 detik. */
   .gift-combo{
     position:absolute; left:.7rem; bottom:96px; z-index:15; pointer-events:none;
-    display:none; align-items:center; gap:.35rem; max-width:calc(100% - 1.4rem);
-    padding:.28rem .7rem .28rem .3rem; border-radius:999px;
+    display:none; align-items:center; gap:.3rem; max-width:calc(100% - 1.4rem);
+    padding:.2rem .6rem .2rem .22rem; border-radius:999px;
     background:linear-gradient(92deg,rgba(124,29,94,.94),rgba(194,24,91,.94) 55%,rgba(232,148,10,.94));
     border:1.5px solid rgba(255,223,138,.9);
     box-shadow:0 6px 16px rgba(0,0,0,.5), 0 0 12px rgba(255,46,126,.35),
@@ -904,19 +905,19 @@
   @keyframes giftComboIn{ from{ opacity:0; transform:translateY(16px) scale(.88);} to{ opacity:1; transform:none;} }
   @keyframes giftComboOut{ to{ opacity:0; transform:translateY(10px) scale(.94);} }
   .gift-combo .gc-icon{
-    width:48px; height:48px; flex:none; display:grid; place-items:center;
+    width:34px; height:34px; flex:none; display:grid; place-items:center;
     background:radial-gradient(circle at 50% 38%,rgba(255,223,138,.95),rgba(232,148,10,.9) 58%,rgba(124,29,94,.95));
     border:2px solid rgba(255,243,214,.95); border-radius:50%;
-    box-shadow:0 0 0 3px rgba(255,207,92,.35), 0 8px 18px rgba(0,0,0,.5);
+    box-shadow:0 0 0 2px rgba(255,207,92,.35), 0 6px 14px rgba(0,0,0,.5);
   }
-  .gift-combo .gc-icon svg{ width:40px; height:40px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.55)); }
+  .gift-combo .gc-icon svg{ width:28px; height:28px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.55)); }
   .gift-combo .gc-text{ min-width:0; line-height:1.18; }
-  .gift-combo .gc-text b{ display:block; font-size:.8rem; white-space:nowrap;
+  .gift-combo .gc-text b{ display:block; font-size:.74rem; white-space:nowrap;
     overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 6px rgba(0,0,0,.5); }
-  .gift-combo .gc-text small{ display:block; font-size:.62rem; font-weight:700; color:#ffe9b0;
+  .gift-combo .gc-text small{ display:block; font-size:.6rem; font-weight:700; color:#ffe9b0;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .gift-combo .gc-count{
-    flex:none; margin-left:.15rem; font-size:1.4rem; font-weight:800; font-style:italic;
+    flex:none; margin-left:.1rem; font-size:1.15rem; font-weight:800; font-style:italic;
     line-height:1; color:#ffe93d; font-variant-numeric:tabular-nums; letter-spacing:-.02em;
     text-shadow:0 1.5px 0 #c77400, 0 3px 9px rgba(0,0,0,.6);
   }
@@ -924,19 +925,19 @@
   @keyframes gcPop{ 0%{ transform:scale(1.3) rotate(-4deg);} 100%{ transform:scale(1) rotate(0);} }
   .gift-fly-layer{ position:absolute; inset:0; z-index:17; pointer-events:none; overflow:hidden; }
   .gift-fly{
-    position:absolute; width:68px; height:68px; margin:-34px 0 0 -34px; pointer-events:none;
+    position:absolute; width:38px; height:38px; margin:-19px 0 0 -19px; pointer-events:none;
     display:grid; place-items:center; border-radius:50%;
     background:radial-gradient(circle at 50% 36%,rgba(255,243,214,.98),rgba(255,207,92,.95) 46%,rgba(232,148,10,.92) 72%,rgba(194,24,91,.9));
-    border:2.5px solid rgba(255,243,214,.98);
-    box-shadow:0 0 0 5px rgba(255,207,92,.32), 0 0 34px rgba(255,182,46,.85),
-      0 16px 30px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.85);
+    border:2px solid rgba(255,243,214,.98);
+    box-shadow:0 0 0 3px rgba(255,207,92,.32), 0 0 20px rgba(255,182,46,.85),
+      0 10px 20px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.85);
     will-change:transform,opacity;
   }
-  .gift-fly svg{ width:56px; height:56px; display:block;
-    filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
+  .gift-fly svg{ width:30px; height:30px; display:block;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
   .gift-fly .gift-fly-count{
-    position:absolute; right:-16px; bottom:-8px; z-index:1;
-    font-size:1.55rem; font-weight:800; font-style:italic; line-height:1;
+    position:absolute; right:-14px; bottom:-7px; z-index:1;
+    font-size:1.05rem; font-weight:800; font-style:italic; line-height:1;
     color:#ffe93d; font-variant-numeric:tabular-nums; letter-spacing:-.02em;
     text-shadow:0 2px 0 #c77400, 0 4px 12px rgba(0,0,0,.75);
   }
@@ -2152,9 +2153,9 @@
     /* muncul langsung di area room yang terlihat, tepat di atas panel gift
        (bukan dari dalam panel), agak ke kanan dekat tombol Send */
     var seq = (count || 1) - 1;
-    var jitter = (seq % 3 - 1) * 24, jitterY = (seq % 2) * 22;
-    var startX = Math.min(roomRect.width - 56, Math.max(56, roomRect.width * 0.66 + jitter));
-    var startY = trayOpen ? trayTop - 52 : roomRect.height - 150;
+    var jitter = (seq % 3 - 1) * 16, jitterY = (seq % 2) * 16;
+    var startX = Math.min(roomRect.width - 40, Math.max(40, roomRect.width * 0.66 + jitter));
+    var startY = trayOpen ? trayTop - 40 : roomRect.height - 150;
     /* tujuan: kursi penerima / tile host di room multi, atau sisi kanan host */
     var targetX = roomRect.width * 0.74, targetY = roomRect.height * 0.43 + jitterY;
     var tile = null;
@@ -2168,9 +2169,9 @@
       targetY = tr.top - roomRect.top + 52;
     }
     /* jangan berhenti di balik panel gift: berhenti di area yang terlihat */
-    if (trayOpen) targetY = Math.min(targetY, trayTop - 64);
+    if (trayOpen) targetY = Math.min(targetY, trayTop - 48);
     targetY = Math.max(150, targetY);
-    targetX = Math.max(56, Math.min(roomRect.width - 64, targetX + jitter));
+    targetX = Math.max(40, Math.min(roomRect.width - 48, targetX + jitter));
     while (layer.children.length >= 8) layer.removeChild(layer.firstChild);
     var el = document.createElement("div");
     el.className = "gift-fly";
@@ -2189,9 +2190,9 @@
        ±0,9 detik (ikon + badge xN) sebelum memudar — total ±2,1 detik */
     var anim = el.animate([
       { transform:"translate(0,0) scale(.55) rotate(-8deg)", opacity:0 },
-      { transform:"translate(" + (dx * 0.1) + "px," + (dy * 0.14 - 14) + "px) scale(1.14) rotate(4deg)", opacity:1, offset:0.1 },
+      { transform:"translate(" + (dx * 0.1) + "px," + (dy * 0.14 - 14) + "px) scale(1.08) rotate(4deg)", opacity:1, offset:0.1 },
       { transform:"translate(" + (dx * 0.62) + "px," + (dy * 0.68 - 26) + "px) scale(1) rotate(-4deg)", opacity:1, offset:0.34 },
-      { transform:"translate(" + dx + "px," + dy + "px) scale(1.1) rotate(0deg)", opacity:1, offset:0.5 },
+      { transform:"translate(" + dx + "px," + dy + "px) scale(1.05) rotate(0deg)", opacity:1, offset:0.5 },
       { transform:"translate(" + dx + "px," + (dy - 10) + "px) scale(1)", opacity:1, offset:0.68 },
       { transform:"translate(" + dx + "px," + (dy - 2) + "px) scale(1.07)", opacity:1, offset:0.86 },
       { transform:"translate(" + dx + "px," + (dy - 20) + "px) scale(.92)", opacity:0 }
