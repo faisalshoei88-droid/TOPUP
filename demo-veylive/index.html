@@ -447,8 +447,8 @@
             <ul>
               <li><b>Coin habis?</b> Top up lewat menu Coin di bawah.</li>
               <li><b>Mau request lagu?</b> Tulis di chat room host musik.</li>
-              <li><b>Gift biasa itu apa?</b> Gift tanpa undian, nilainya 5.000 sampai 5.000.000 coin, langsung terkirim ke host. Makin besar nilainya, makin mewah animasinya di room — gift 1.000.000 coin ke atas tampil layar penuh dengan hujan coin dan confetti.</li>
-              <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo langsung bertambah 50.000 coin — angka saldo di panel gift, header, dan profil naik otomatis dengan label +50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, lalu ringkasan hasilnya tampil.</li>
+              <li><b>Gift biasa itu apa?</b> Gift tanpa undian, nilainya 5.000 sampai 5.000.000 coin, langsung terkirim ke host. Makin besar nilainya, makin mewah animasinya di room — gift 1.000.000 coin ke atas tampil layar penuh dengan hujan coin dan confetti. Setiap klik Send, gift-nya terbang ke penerima dan penghitung x1, x2, x3… muncul di atas panel, jadi kelihatan sudah berapa kali kamu kirim.</li>
+              <li><b>Gift Lucky itu apa?</b> Gift khusus di dalam room: setelah dikirim, undian perkalian jalan — bisa 0x, bisa sampai 1.000x. Menang 500x dari gift 100 coin berarti saldo langsung bertambah 50.000 coin — angka saldo di panel gift, header, dan profil naik otomatis dengan label +50.000 coin. Perkalian besar sangat langka, kebanyakan hasil 0x atau kecil. Bisa juga kirim sekaligus pakai combo 10x, 100x, atau 1.000x — undiannya jalan untuk tiap kiriman, lalu ringkasan hasilnya tampil. Kiriman 1x bisa diklik berulang-ulang: gift terbang ke penerima tiap klik dan penghitung x1, x2, x3… di atas panel menunjukkan sudah berapa kali kamu klik.</li>
               <li><b>Room Multi itu apa?</b> Host berlabel MULTI punya room multi kursi: host besar di kiri, kursi tamu 1–5 untuk naik mic. Klik kursi kosong bertanda + untuk duduk, klik kursimu lagi untuk turun. Klik host atau kursi tamu untuk memilih penerima gift.</li>
               <li><b>Live beneran kapan?</b> Versi asli butuh server streaming; demo ini untuk melihat tampilannya dulu.</li>
             </ul>
@@ -916,6 +916,49 @@
   }
   .send-gift-btn:active{ transform:scale(.96); }
 
+  /* ---------- gift terkirim: ikon terbang + penghitung klik x1 x2 x3 ----------
+     Muncul di atas panel gift setiap klik Send (lucky & biasa), angka naik
+     terus selama klik berulang, hilang sendiri setelah berhenti ±3,5 detik. */
+  .gift-combo{
+    position:absolute; left:.7rem; bottom:96px; z-index:15; pointer-events:none;
+    display:none; align-items:center; gap:.55rem; max-width:calc(100% - 1.4rem);
+    padding:.42rem .95rem .42rem .5rem; border-radius:999px;
+    background:linear-gradient(92deg,rgba(124,29,94,.94),rgba(194,24,91,.94) 55%,rgba(232,148,10,.94));
+    border:2px solid rgba(255,223,138,.9);
+    box-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 24px rgba(255,46,126,.45),
+      inset 0 1px 0 rgba(255,255,255,.55);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .gift-combo.show{ display:flex; animation:giftComboIn .28s cubic-bezier(.2,1.5,.4,1) both; }
+  .gift-combo.out{ animation:giftComboOut .35s ease both; }
+  @keyframes giftComboIn{ from{ opacity:0; transform:translateY(16px) scale(.88);} to{ opacity:1; transform:none;} }
+  @keyframes giftComboOut{ to{ opacity:0; transform:translateY(10px) scale(.94);} }
+  .gift-combo .gc-icon{
+    width:56px; height:56px; flex:none; display:grid; place-items:center;
+    background:rgba(8,3,20,.45); border:1.5px solid rgba(255,255,255,.5); border-radius:50%;
+  }
+  .gift-combo .gc-icon svg{ width:46px; height:46px; filter:drop-shadow(0 5px 10px rgba(0,0,0,.55)); }
+  .gift-combo .gc-text{ min-width:0; line-height:1.18; }
+  .gift-combo .gc-text b{ display:block; font-size:.98rem; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 6px rgba(0,0,0,.5); }
+  .gift-combo .gc-text small{ display:block; font-size:.74rem; font-weight:700; color:#ffe9b0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gift-combo .gc-count{
+    flex:none; margin-left:.15rem; font-size:2.35rem; font-weight:800; font-style:italic;
+    line-height:1; color:#ffe93d; font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+    text-shadow:0 2.5px 0 #c77400, 0 6px 18px rgba(0,0,0,.6);
+  }
+  .gift-combo .gc-count.pop{ animation:gcPop .32s cubic-bezier(.2,1.8,.4,1); }
+  @keyframes gcPop{ 0%{ transform:scale(1.55) rotate(-4deg);} 100%{ transform:scale(1) rotate(0);} }
+  .gift-fly-layer{ position:absolute; inset:0; z-index:16; pointer-events:none; overflow:hidden; }
+  .gift-fly{
+    position:absolute; width:88px; height:88px; margin:-44px 0 0 -44px; pointer-events:none;
+    filter:drop-shadow(0 0 18px rgba(255,207,92,.85)) drop-shadow(0 14px 24px rgba(0,0,0,.55));
+    will-change:transform,opacity;
+  }
+  .gift-fly svg{ width:100%; height:100%; display:block; }
+  .gift-burst{ z-index:13; }
+
   /* ---------- saldo coin naik saat menang gift lucky ----------
      label +coin melayang di dekat saldo (panel gift, kartu combo, header,
      top up, profil); angka saldo di semua tempat dihitung naik bersamaan */
@@ -996,7 +1039,7 @@
     100%{ transform:translateY(110dvh) rotate(560deg); opacity:.9; }
   }
 
-  /* ---------- badge kemenangan besar di tengah room ---------- */
+  /* ---------- badge kemenangan ringkas di tengah room (kecil, tidak menutupi host) ---------- */
   .win-badge{
     position:absolute; left:50%; top:37%; z-index:14; pointer-events:none;
     transform:translate(-50%,-50%); display:none; text-align:center;
@@ -1013,13 +1056,13 @@
     100%{ opacity:0; transform:translate(-50%,calc(-50% - 36px)) scale(.96); }
   }
   .win-badge .wb-crown svg{ width:100%; height:auto; display:block; }
-  .win-badge .wb-crown{ display:block; margin:0 auto -14px; position:relative; z-index:2;
+  .win-badge .wb-crown{ display:block; margin:0 auto -8px; position:relative; z-index:2;
     filter:drop-shadow(0 8px 16px rgba(0,0,0,.55)); animation:crownBob .7s ease-in-out infinite alternate; }
   @keyframes crownBob{ from{ transform:translateY(0) rotate(-2deg);} to{ transform:translateY(-6px) rotate(2deg);} }
   .win-badge .wb-shield{
-    position:relative; overflow:hidden; padding:1.05rem 2.1rem .8rem;
+    position:relative; overflow:hidden; padding:.5rem 1.25rem .42rem;
     width:max-content; max-width:100%; margin:0 auto;
-    border-radius:30px 30px 42px 42px; border:3px solid rgba(255,255,255,.75);
+    border-radius:20px 20px 28px 28px; border:2.5px solid rgba(255,255,255,.75);
     box-shadow:0 24px 54px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.28);
   }
   .win-badge .wb-shield::after{
@@ -1038,46 +1081,46 @@
     color:#fff8e1; text-shadow:0 2px 10px rgba(0,0,0,.6);
   }
   .win-badge .wb-who{
-    display:inline-block; margin-top:.65rem; padding:.36rem .95rem; border-radius:999px;
+    display:inline-block; margin-top:.42rem; padding:.26rem .75rem; border-radius:999px;
     background:rgba(8,3,20,.78); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(6px);
-    font-weight:800; font-size:.92rem; color:#fff; max-width:100%;
+    font-weight:800; font-size:.8rem; color:#fff; max-width:100%;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .win-badge .wb-amount{
-    display:block; width:max-content; margin:.45rem auto 0; padding:.34rem 1rem; border-radius:999px;
+    display:block; width:max-content; margin:.34rem auto 0; padding:.26rem .8rem; border-radius:999px;
     background:linear-gradient(92deg,#e8940a,#ffcf5c); color:#4a2c00;
-    font-weight:800; font-size:1rem; box-shadow:0 10px 26px rgba(255,182,46,.5);
+    font-weight:800; font-size:.88rem; box-shadow:0 10px 26px rgba(255,182,46,.5);
   }
   /* x10 hijau · x100 merah · x500 biru-ungu · x1000 emas rainbow paling mewah */
-  .win-badge.t10 .wb-crown{ width:64px; }
+  .win-badge.t10 .wb-crown{ width:38px; }
   .win-badge.t10 .wb-shield{ background:linear-gradient(160deg,#34d399,#059669 55%,#065f46); }
-  .win-badge.t10 .wb-num{ font-size:3.1rem; }
-  .win-badge.t10 .wb-times{ font-size:.95rem; }
-  .win-badge.t100 .wb-crown{ width:78px; }
+  .win-badge.t10 .wb-num{ font-size:1.85rem; }
+  .win-badge.t10 .wb-times{ font-size:.68rem; }
+  .win-badge.t100 .wb-crown{ width:44px; }
   .win-badge.t100 .wb-shield{ background:linear-gradient(160deg,#ff6b6b,#e11d2e 52%,#8f0f1d);
     border-color:#ffd9a8; box-shadow:0 24px 54px rgba(225,29,46,.5), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.3); }
-  .win-badge.t100 .wb-num{ font-size:4rem; }
-  .win-badge.t100 .wb-times{ font-size:1.05rem; }
-  .win-badge.t500 .wb-crown{ width:92px; }
+  .win-badge.t100 .wb-num{ font-size:2.25rem; }
+  .win-badge.t100 .wb-times{ font-size:.74rem; }
+  .win-badge.t500 .wb-crown{ width:50px; }
   .win-badge.t500 .wb-shield{ background:linear-gradient(160deg,#38bdf8,#2563eb 45%,#7c3aed 85%);
     border-color:#c4b5fd; box-shadow:0 26px 60px rgba(37,99,235,.6), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -10px 22px rgba(0,0,0,.3); }
-  .win-badge.t500 .wb-num{ font-size:4.9rem; }
-  .win-badge.t500 .wb-times{ font-size:1.18rem; }
-  .win-badge.t1000 .wb-crown{ width:112px; }
+  .win-badge.t500 .wb-num{ font-size:2.65rem; }
+  .win-badge.t500 .wb-times{ font-size:.82rem; }
+  .win-badge.t1000 .wb-crown{ width:58px; }
   .win-badge.t1000 .wb-shield{
     background:linear-gradient(120deg,#ff2e7e,#ff7a1a,#ffb62e,#2fbf71,#2563eb,#7c3aed,#ff2e7e);
     background-size:300% 100%; animation:rainbowSlide 1.6s linear infinite;
-    border:4px solid #ffdf8a; padding:1.25rem 2.5rem .95rem;
+    border:3px solid #ffdf8a; padding:.6rem 1.5rem .5rem;
     box-shadow:0 30px 74px rgba(255,182,46,.65), 0 0 64px rgba(255,46,126,.55),
       inset 0 2px 0 rgba(255,255,255,.8), inset 0 -12px 26px rgba(0,0,0,.3);
   }
   @keyframes rainbowSlide{ to{ background-position:300% 0; } }
-  .win-badge.t1000 .wb-num{ font-size:5.8rem;
+  .win-badge.t1000 .wb-num{ font-size:3.05rem;
     text-shadow:0 4px 0 #b96a00, 0 10px 34px rgba(0,0,0,.65), 0 0 44px rgba(255,223,138,.9); }
-  .win-badge.t1000 .wb-times{ font-size:1.35rem; }
-  .win-badge.t1000 .wb-amount{ font-size:1.18rem; padding:.45rem 1.25rem; }
+  .win-badge.t1000 .wb-times{ font-size:.9rem; }
+  .win-badge.t1000 .wb-amount{ font-size:.98rem; padding:.32rem .95rem; }
   .win-badge .wb-rays{
-    position:absolute; left:50%; top:44%; width:430px; height:430px; z-index:-1;
+    position:absolute; left:50%; top:44%; width:250px; height:250px; z-index:-1;
     transform:translate(-50%,-50%); border-radius:50%;
     background:repeating-conic-gradient(rgba(255,207,92,.4) 0 9deg, transparent 9deg 22deg);
     -webkit-mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);
@@ -1253,6 +1296,14 @@
 
   <div class="win-badge" id="winBadge" aria-live="polite" aria-label="Badge kemenangan Gift Lucky"></div>
   <div class="multi-stage" id="multiStage" aria-label="Kursi host dan tamu naik mic"></div>
+
+  <!-- gift yang baru dikirim: ikon terbang ke penerima + penghitung klik -->
+  <div class="gift-fly-layer" id="giftFlyLayer" aria-hidden="true"></div>
+  <div class="gift-combo" id="giftCombo" role="status" aria-label="Jumlah gift terkirim">
+    <span class="gc-icon" id="gcIcon"></span>
+    <span class="gc-text"><b id="gcName"></b><small id="gcSub"></small></span>
+    <span class="gc-count" id="gcCount">x1</span>
+  </div>
 
   <div class="gift-tray" id="giftTray" aria-label="Panel gift">
     <div class="tray-to">
@@ -1873,6 +1924,8 @@
   });
 
   function openRoom(host){
+    resetGiftStreak(true);
+    $("#giftFlyLayer").innerHTML = "";
     state.room = { type:"host", host:host, seats:host.multi ? freshSeats() : null };
     state.recipientSeat = null;
     $("#room").classList.toggle("multi", !!host.multi);
@@ -1976,6 +2029,8 @@
   }
   function closeRoom(){
     clearTimers();
+    resetGiftStreak(true);
+    $("#giftFlyLayer").innerHTML = "";
     state.room = null;
     state.recipientSeat = null;
     $("#room").classList.remove("multi");
@@ -2197,6 +2252,111 @@
     clearTimeout(wrap._h);
     wrap._h = setTimeout(function(){ wrap.className = "gift-burst"; }, dur);
   }
+  /* ---------- gift terkirim terlihat: terbang ke penerima + hitung klik ----------
+     Setiap klik Send (1x) ikon gift besar terbang dari tombol Send ke
+     host/kursi penerima, dan penghitung x1, x2, x3… naik di atas panel.
+     Klik gift/penerima yang sama meneruskan hitungan; berhenti ±3,5 detik
+     penghitung hilang dan mulai lagi dari x1. Berlaku lucky & biasa. */
+  var giftStreak = { key:null, count:0, totalCoin:0, timer:null, hideTimer:null };
+  function positionGiftCombo(){
+    var combo = $("#giftCombo"), tray = $("#giftTray");
+    if (!combo.classList.contains("show")) return;
+    combo.style.bottom = tray.classList.contains("open")
+      ? (tray.offsetHeight + 12) + "px"
+      : "calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))";
+  }
+  function resetGiftStreak(immediate){
+    clearTimeout(giftStreak.timer); clearTimeout(giftStreak.hideTimer);
+    giftStreak.key = null; giftStreak.count = 0; giftStreak.totalCoin = 0;
+    var combo = $("#giftCombo");
+    if (immediate){ combo.className = "gift-combo"; return; }
+    if (!combo.classList.contains("show")) return;
+    combo.classList.add("out");
+    giftStreak.hideTimer = setTimeout(function(){ combo.className = "gift-combo"; }, 360);
+  }
+  function flyGift(gift, recipient){
+    var room = $("#room"), layer = $("#giftFlyLayer");
+    var roomRect = room.getBoundingClientRect();
+    var sendBtn = $("#sendGiftBtn"), tray = $("#giftTray");
+    var startX, startY;
+    if (tray.classList.contains("open")){
+      var sr = sendBtn.getBoundingClientRect();
+      startX = sr.left + sr.width / 2 - roomRect.left;
+      startY = sr.top + sr.height / 2 - roomRect.top;
+    } else {
+      startX = roomRect.width / 2; startY = roomRect.height - 110;
+    }
+    /* tujuan: kursi penerima / tile host di room multi, atau tengah host */
+    var targetX = roomRect.width / 2, targetY = roomRect.height * 0.3;
+    var tile = null;
+    if (isMultiRoom())
+      tile = recipient.isHost
+        ? $("#multiStage").querySelector("[data-host-tile]")
+        : $("#multiStage").querySelector('[data-seat="' + (recipient.seatNo - 1) + '"]');
+    if (tile){
+      var tr = tile.getBoundingClientRect();
+      targetX = tr.left + tr.width / 2 - roomRect.left;
+      targetY = tr.top + tr.height / 2 - roomRect.top;
+    }
+    /* jangan berhenti di balik panel gift: berhenti di area yang terlihat */
+    if (tray.classList.contains("open")){
+      var trayTop = roomRect.height - tray.offsetHeight;
+      targetY = Math.min(targetY, trayTop - 64);
+    }
+    targetY = Math.max(120, targetY);
+    while (layer.children.length >= 12) layer.removeChild(layer.firstChild);
+    var el = document.createElement("div");
+    el.className = "gift-fly";
+    el.innerHTML = gift.svg;
+    el.style.left = startX + "px"; el.style.top = startY + "px";
+    layer.appendChild(el);
+    var dx = targetX - startX, dy = targetY - startY;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !el.animate){
+      el.style.left = targetX + "px"; el.style.top = targetY + "px";
+      setTimeout(function(){ el.remove(); }, 900);
+      return;
+    }
+    var arcX = dx * 0.45 - 46, arcY = dy * 0.55 - 70;
+    var anim = el.animate([
+      { transform:"translate(0,0) scale(.55) rotate(-8deg)", opacity:0 },
+      { transform:"translate(" + (dx * 0.14) + "px," + (dy * 0.14 - 26) + "px) scale(1.12) rotate(4deg)", opacity:1, offset:0.18 },
+      { transform:"translate(" + arcX + "px," + arcY + "px) scale(1.18) rotate(-4deg)", opacity:1, offset:0.55 },
+      { transform:"translate(" + dx + "px," + dy + "px) scale(.82) rotate(0deg)", opacity:1, offset:0.86 },
+      { transform:"translate(" + dx + "px," + (dy - 14) + "px) scale(1.05)", opacity:0 }
+    ], { duration:920, easing:"cubic-bezier(.22,.8,.32,1)", fill:"forwards" });
+    anim.onfinish = function(){ el.remove(); };
+    setTimeout(function(){ if (el.parentNode) el.remove(); }, 1200);
+  }
+  function showGiftSent(gift, recipient, qty){
+    var key = gift.name + "|" + recipient.name;
+    if (giftStreak.key !== key){
+      giftStreak.key = key; giftStreak.count = 0; giftStreak.totalCoin = 0;
+    }
+    giftStreak.count += qty;
+    giftStreak.totalCoin += gift.price * qty;
+    var combo = $("#giftCombo");
+    clearTimeout(giftStreak.timer); clearTimeout(giftStreak.hideTimer);
+    combo.classList.remove("out");
+    if (!combo.classList.contains("show")){
+      combo.classList.add("show");
+    }
+    $("#gcIcon").innerHTML = gift.svg;
+    $("#gcName").textContent = gift.name;
+    $("#gcSub").textContent = "terkirim ke " + recipient.name + " · total " +
+      fmt(giftStreak.totalCoin) + " coin";
+    var countEl = $("#gcCount");
+    countEl.textContent = "x" + fmt(giftStreak.count);
+    countEl.classList.remove("pop");
+    void countEl.offsetWidth;
+    countEl.classList.add("pop");
+    combo.setAttribute("aria-label", gift.name + " terkirim " + giftStreak.count +
+      " kali ke " + recipient.name);
+    positionGiftCombo();
+    flyGift(gift, recipient);
+    giftStreak.timer = setTimeout(function(){ resetGiftStreak(false); }, 3500);
+    return giftStreak.count;
+  }
   function sendBiasa(gift, qty){
     if (!state.room || state.room.type !== "host") return;
     var host = state.room.host;
@@ -2213,18 +2373,28 @@
       gift: gift.name + (qty > 1 ? " ×" + fmt(qty) : ""), host:recipient.name, price:total
     });
     syncCoin();
-    $("#giftTray").classList.remove("open");
-    burst(gift, "Kamu mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") + " ke " + recipient.name);
-    addMsg("Kamu", "mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") +
-      " (" + fmt(total) + " coin)", "system");
-    setTimeout(function(){
-      if (state.room && state.room.host === host)
-        addMsg(recipient.name, total >= 1000000
-          ? "YA AMPUN, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak sultan!"
-          : total >= 100000
-            ? "Wah, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak ya!"
-            : "Makasih banyak gift " + gift.name + "-nya");
-    }, 1900);
+    /* gift terlihat terbang ke penerima + penghitung klik x1 x2 x3 di atas panel.
+       Kiriman 1x: panel tetap terbuka biar bisa klik Send berulang-ulang. */
+    var sentCount = showGiftSent(gift, recipient, qty);
+    if (qty > 1){
+      $("#giftTray").classList.remove("open");
+      positionGiftCombo();
+      burst(gift, "Kamu mengirim " + gift.name + " ×" + fmt(qty) + " ke " + recipient.name);
+    } else if (gift.price >= 25000){
+      burst(gift, "Kamu mengirim " + gift.name + " ke " + recipient.name);
+    }
+    if (qty > 1 || sentCount === 1){
+      addMsg("Kamu", "mengirim " + gift.name + (qty > 1 ? " ×" + fmt(qty) : "") +
+        " (" + fmt(total) + " coin)", "system");
+      setTimeout(function(){
+        if (state.room && state.room.host === host)
+          addMsg(recipient.name, total >= 1000000
+            ? "YA AMPUN, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak sultan!"
+            : total >= 100000
+              ? "Wah, gift " + gift.name + " " + fmt(total) + " coin! Makasih banyak ya!"
+              : "Makasih banyak gift " + gift.name + "-nya");
+      }, 1900);
+    }
   }
   /* tombol Send: kirim gift yang sedang dipilih; tekan berulang untuk kirim 1-1 */
   $("#sendGiftBtn").addEventListener("click", function(){
@@ -2239,6 +2409,7 @@
   });
   $("#trayClose").addEventListener("click", function(){
     $("#giftTray").classList.remove("open");
+    positionGiftCombo();
   });
   function notEnough(gift){
     $("#giftTray").classList.remove("open");
@@ -2291,7 +2462,7 @@
       onBtn:function(){ closeRoom(); go("topup"); }
     });
   }
-  /* badge kemenangan besar di tengah room, warna beda per perkalian:
+  /* badge kemenangan kecil/ringkas di tengah room, warna beda per perkalian:
      x10 hijau, x100 merah, x500 biru-ungu, x1000 emas rainbow paling mewah.
      Hanya menang 10x ke atas yang tampil; tidak menang = tidak ada tulisan. */
   var CROWN_SVG = '<svg viewBox="0 0 64 44"><path d="M6 36 10 12l13 11L32 8l9 15 13-11 4 24H6Z" fill="#ffb62e"/><rect x="6" y="36" width="52" height="6" rx="3" fill="#e8940a"/><circle cx="10" cy="9" r="4.5" fill="#ffcf5c"/><circle cx="32" cy="5" r="5" fill="#ffcf5c"/><circle cx="54" cy="9" r="4.5" fill="#ffcf5c"/><circle cx="32" cy="27" r="4.6" fill="#ff2e7e"/><circle cx="19" cy="29" r="3.4" fill="#22d3c5"/><circle cx="45" cy="29" r="3.4" fill="#7c3aed"/></svg>';
@@ -2310,7 +2481,7 @@
     var tray = $("#giftTray");
     if (tray.classList.contains("open")){
       var visible = window.innerHeight - tray.offsetHeight;
-      el.style.top = Math.max(196, visible / 2 + 34) + "px";
+      el.style.top = Math.max(168, visible / 2 + 30) + "px";
     } else {
       el.style.top = "";
     }
@@ -2363,6 +2534,9 @@
     creditLuckyWin(win, balanceBeforeWin);
     syncCoin();
 
+    /* tiap klik Send gift-nya terlihat terbang ke penerima, penghitung
+       klik x1 x2 x3… naik di atas panel — menang atau tidak tetap kelihatan */
+    showGiftSent(gift, recipient, 1);
     showWinBadge("Kamu", mult, gift, win);
 
     if (mult >= 10){
@@ -2390,6 +2564,8 @@
     state.giftTotal += totalCost; state.giftCount += combo;
     creditRecipient(recipient, totalCost);
     syncCoin();
+    /* gift terlihat terbang ke penerima sebelum panel tertutup untuk undian combo */
+    flyGift(gift, recipient);
     $("#giftTray").classList.remove("open");
     addMsg("Kamu", "mengirim " + gift.name + " " + comboName(combo) + " (" + fmt(totalCost) +
       " coin) — undian jalan" + (combo > 1 ? " " + fmt(combo) + " kali" : ""), "system");
@@ -2547,6 +2723,7 @@
     updateTrayRecipient();
     renderGiftPanel();
     $("#giftTray").classList.toggle("open");
+    positionGiftCombo();
   });
   $("#trayTopup").addEventListener("click", function(){ closeRoom(); go("topup"); });
 
